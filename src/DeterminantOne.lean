@@ -1,6 +1,8 @@
 import FamilyCharges
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Linarith
+import Mathlib.Analysis.SpecialFunctions.Exponential
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Anomaly freedom forces determinant one (premise of C1, Lie-algebra level)
@@ -69,5 +71,16 @@ theorem overall_phase_anomalous : cubicU1 1 1 1 1 1 = 75 := by
   rw [cubicU1_eq]; norm_num
 
 theorem overall_phase_mixed_anomalous : (3/2 : ℚ) * 2 + (1/2) * (-1) = 5/2 := by norm_num
+
+/-- A diagonal phase transformation with traceless charges has determinant one. -/
+theorem det_diag_phase (θ : ℝ) (y0 y1 y2 y3 y4 : ℝ) (h : y0 + y1 + y2 + y3 + y4 = 0) :
+    Complex.exp (θ * y0 * Complex.I) * Complex.exp (θ * y1 * Complex.I) *
+      Complex.exp (θ * y2 * Complex.I) * Complex.exp (θ * y3 * Complex.I) *
+      Complex.exp (θ * y4 * Complex.I) = 1 := by
+  rw [← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add, ← Complex.exp_add]
+  have : (θ : ℂ) * y0 * Complex.I + θ * y1 * Complex.I + θ * y2 * Complex.I +
+      θ * y3 * Complex.I + θ * y4 * Complex.I = θ * ((y0 + y1 + y2 + y3 + y4 : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  rw [this, h]; simp
 
 end ToE.DeterminantOne

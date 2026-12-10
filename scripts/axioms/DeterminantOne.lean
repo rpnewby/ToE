@@ -4,3 +4,4 @@ import DeterminantOne
 #print axioms ToE.DeterminantOne.block_u1_direction
 #print axioms ToE.DeterminantOne.overall_phase_anomalous
 #print axioms ToE.DeterminantOne.overall_phase_mixed_anomalous
+#print axioms ToE.DeterminantOne.det_diag_phase
