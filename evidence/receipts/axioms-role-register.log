@@ -1,0 +1,3 @@
+'ToE.SixConditions.fails_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.holds_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.failure_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
