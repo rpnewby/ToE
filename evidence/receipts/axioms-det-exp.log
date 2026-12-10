@@ -1,0 +1,3 @@
+'ToE.DetExp.det_exp_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DetExp.det_exp_smul_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DetExp.det_exp_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
