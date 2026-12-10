@@ -158,3 +158,40 @@ theorem carrier_size_not_forced (n : Nat) (h : 2 ≤ n) :
 ```
 
 For every n ≥ 2 there is a system with exactly n possibilities satisfying the six conditions. The conditions therefore cannot fix the size of a carrier.
+
+## `src/SplitSymmetry.lean`
+
+```lean
+theorem commutes_projector_iff (M : Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ) :
+    M * P3 = P3 * M ↔ M.toBlocks₁₂ = 0 ∧ M.toBlocks₂₁ = 0
+```
+
+A matrix commutes with the projector onto the three-dimensional block exactly when both off-diagonal blocks vanish. For unitaries this is U(3) × U(2).
+
+```lean
+theorem phi_mem ... : (phi A B z).1 ∈ unitaryGroup (Fin 3) ℂ ∧ (phi A B z).2 ∈ unitaryGroup (Fin 2) ℂ ∧
+    (phi A B z).1.det * (phi A B z).2.det = 1
+theorem phi_surjective (U V) (hU hV) (hdet : U.det * V.det = 1) :
+    ∃ A B z, A ∈ specialUnitaryGroup (Fin 3) ℂ ∧ B ∈ specialUnitaryGroup (Fin 2) ℂ ∧ ‖z‖ = 1 ∧ phi A B z = (U, V)
+theorem phi_kernel ... : phi A B z = (1, 1) ↔ z ^ 6 = 1 ∧ A = z ^ 2 • 1 ∧ B = (starRingEnd ℂ z) ^ 3 • 1
+```
+
+With `phi A B z = (z̄² A, z³ B)` on A ∈ SU(3), B ∈ SU(2), |z| = 1: the image lies in S(U(3) × U(2)), every element of S(U(3) × U(2)) is reached, and the kernel is the sixth roots of unity. So S(U(3) × U(2)) ≅ (SU(3) × SU(2) × U(1))/Z₆ with charges (−2, 3). The determinant-one condition is an input, as in the book.
+
+## `src/FamilyCharges.lean`
+
+```lean
+theorem cubic_anomaly_free (y0 y1 y2 y3 y4 : R) (h : y0 + y1 + y2 + y3 + y4 = 0) :
+    pairSum (fun x => x ^ 3) y0 y1 y2 y3 y4 + ((-y0) ^ 3 + (-y1) ^ 3 + (-y2) ^ 3 + (-y3) ^ 3 + (-y4) ^ 3) = 0
+theorem linear_anomaly_free ... : pairSum id y0 y1 y2 y3 y4 + (-y0 + -y1 + -y2 + -y3 + -y4) = 0
+```
+
+For any traceless diagonal charge on F, the cubic and linear anomaly sums over Λ²F ⊕ F* vanish, in any commutative ring. The identity behind it is `cubic_identity`: Σ_{i<j}(yᵢ + yⱼ)³ − Σ yᵢ³ = 3(Σ yᵢ²)(Σ yᵢ).
+
+```lean
+theorem split_charges : lam2 = [-4, -4, -4, 1, 1, 1, 1, 1, 1, 6] ∧ dual = [2, 2, 2, -3, -3]
+theorem weak_angle_three_eighths : (t3.map (· ^ 2)).sum / (q.map (· ^ 2)).sum = 3 / 8
+theorem higgs_charge_forced (h : ℤ) : (1 + -4 + h = 0 ∧ 1 + 2 - h = 0 ∧ -3 + 6 - h = 0) ↔ h = 3
+```
+
+With charges (−2, 3) the ten states of Λ²F and five of F* carry the one-family inventory. The single unweighted trace over F gives 3/8. Given the family charges, neutrality of the three Yukawa couplings forces the scalar's charge to be 3, the charge of the support block. That the scalar couples this way is C5's premise.
