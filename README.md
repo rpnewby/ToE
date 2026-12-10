@@ -35,6 +35,8 @@ The exact Lean statements, with what each one does and doesn't cover, are in [ST
 
 The setting is the programme's formal reading of 7 December 2026: a registration relation between possibilities and marks, indexed by replay. Q, the retained finite count, matches the six conditions clause by clause, so `P_iff_Q` is a characterisation of the conditions, not independent confirmation of them. Independence is proved for this formalisation of the role texts. Given separation, single-valuedness and completion at a replay, condition A amounts to the set of possibilities being finite. `src/SixConditions.lean` uses core Lean only.
 
+The status of every premise the book rests on (proved, refuted, not derivable, cited or open) is in [PREMISES.md](PREMISES.md).
+
 ## Rebuild it yourself
 
 You need [elan](https://github.com/leanprover/elan). Then:
