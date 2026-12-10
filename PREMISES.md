@@ -79,8 +79,24 @@ Two consequences have real content: anomaly freedom of the even sector forces 3a
 | L7 couplings | Gauge couplings dimensionless, [g] = (4 − D)/2 (cited) | D = 4 (`coupling_dimensionless`) | Not expressible in A0 | Power-law running of a gauge coupling |
 | L8 Yukawa | Renormalisable Q ū h, Q d̄ h̄, L ē h̄ of one scalar, formalised as U(1) neutrality only | Family charges from the modes (`family_charges`); scalar charge = support-block charge, and 3a + 2b = 0 (`yukawa_iff`) | Not expressible in A0 | Charged-fermion masses not tracking one doublet's couplings |
 | L9 burden symmetry | Υ linear, symmetric in (ΔM, ΔX, ΔE), unit-normalised | Υ = ΔM + ΔX + ΔE (`laws_imply`) | `norm_not_unique` | A burden law weighting components unequally |
+| L10 arrow | Timelike directions exist and admit a time orientation (continuous past/future choice swapping v and −v) | p = 0: no timelike vectors (`no_timelike_p0`); p ≥ 2: no orientation (`no_orientation`); p = 1: orientation exists (`orientation_p1`); with L7, signature (1, 3) (`signature_one_three`, Sylvester cited). Pointwise only: global orientability not settled; the link to A0's replay order is not formalised | A0 has formal order but no geometry | A second time direction or a non-time-orientable region |
+| L11 unification | The gauge couplings meet at one scale | SM content fails (B = 115/218, `sm_running_refuted`), so new light content exists; minimal supersymmetric content gives 5/7 (`mssm_B_value`, arithmetic). Uses the 3/5 normalisation (P3). No canon-consistent witness: Canon P1279 records native supersymmetric pairing as absent. P8 stays open | Not expressible in A0 | Weakly: couplings that fail to meet once all light content is known |
+| L12 balance | Stipulated definition: transfers are antisymmetric, W(x → y) = −W(y → x) | Σ(W) = 0 identically (trivial), with non-zero individual transfers possible (`balance`, `balance_local_nonzero`). W is linked to nothing else; the relation to the burden sum stays open | W is not defined in A0 | Physical transfers that are not antisymmetric |
+| L13 readout coarse-graining | Registrations are identified exactly when the readout cannot tell them apart | Transport is observational equivalence by definition; for a linear readout the count is the existing rank law (`readout_pairs` reuses `card_fibrePairs`). What the readout is stays open | Not expressible in A0 (A0 has no readout) | Transport between registrations the readout distinguishes |
 
-Still without a law: spacetime signature, native running (P8), balance (no definition of W), the physical coarse-graining, and P17 Step 8.
+Premise to law, with what remains open:
+- P1 carrier: L1 (register), L2 (statistics), L5 (complex amplitudes). Open: the physical identification of modes with roles is L1 itself.
+- P2 split: L4. Open: the choice of arena is the law.
+- P3 trace normalisation: no law. Open.
+- P4 local tomography: L5.
+- P5 statistics: L2 (with the spin-statistics theorem cited).
+- P6 family count: L6.
+- P7 spacetime: L7 (dimension), L10 (signature, pointwise). Open: global orientability and the identification with physical spacetime.
+- P8 running: L11 says new content exists but does not supply it. Open.
+- P9 P17 Step 8: a numerical programme obligation, not a law; tracked in the programme record.
+- Balance: L12 (stipulated). Open: relation to the burden sum.
+- Coarse-graining: L13. Open: what the readout is.
+- C2 matter content and chirality: L3. C5 scalar placement: L8.
 
 ## Chain binding
 
