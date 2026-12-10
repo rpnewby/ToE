@@ -19,6 +19,9 @@ i.e. vector-like and not chiral, exactly when nₖ = n_{N−k} for all k.
   forces n₁ = n₂ (N = 3) or n₁ = n₃ (N = 4); since Λ²ℂ³ ≅ (ℂ³)* and Λ²ℂ⁴ is real, every
   anomaly-free content is then self-conjugate and no chiral matter exists. That last step uses
   the cited conjugation rules and is not formalised.
+Encoding: anomaly freedom of a content is entered as n₁ + n₂ = n₃ + n₄. That uses
+`su5_cubic_witness` (a traceless y with Σ y³ ≠ 0) and the cited fact that the SU(5) d-symbol is
+determined by Σ y³ on the Cartan.
 Inputs: matter is built from exterior powers of F; chirality; minimality. The case N ≥ 6
 (where the least chiral anomaly-free content is larger, 27 at N = 6) is not formalised here.
 -/
@@ -48,6 +51,9 @@ theorem su5_lambda2 :
   linear_combination (3*y0^2 + 3*y1^2 + 3*y2^2 + 3*y3^2 + 3*y4^2) * h
 
 end SU5
+
+theorem su5_cubic_witness :
+    (2:ℚ) + (-1) + (-1) + 0 + 0 = 0 ∧ (2:ℚ)^3 + (-1)^3 + (-1)^3 + 0^3 + 0^3 ≠ 0 := by norm_num
 
 /-- Anomaly-free, chiral exterior contents of SU(5) have dimension at least 15, with equality
 only for Λ² ⊕ Λ⁴ and Λ¹ ⊕ Λ³. -/

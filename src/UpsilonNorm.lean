@@ -4,7 +4,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
 
 /-!
-# Υ is not fixed by its stated admissibility conditions
+# Υ is not fixed by its stated admissibility conditions (within linear forms)
 
 * `norm_not_unique` (Υ, appendix F). Every positive weighting
   Υ_w(ΔM, ΔX, ΔE) = w₁ΔM + w₂ΔX + w₃ΔE is non-negative and zero exactly on the zero triple, so it
@@ -12,8 +12,9 @@ import Mathlib.Data.Fin.VecNotation
   (1, 0, 0) and (0, 1, 0) in opposite orders. So the admissible class does not fix Υ, and
   wherever least burden decides, the choice of realisation matters. The admissibility conditions
   modelled are those the book states (appendix F): non-negative and zero only on the zero
-  triple. If permutation symmetry or a normalisation were added, symmetric linear forms would be
-  unique up to scale and this counterexample would not apply.
+  triple. Within linear forms, adding permutation symmetry (with a normalisation to fix scale)
+  would make Υ unique and remove this counterexample; a normalisation alone would not.
+  Symmetric non-linear admissible forms (for example ℓ¹ and ℓ²) can still reorder triples.
 -/
 
 

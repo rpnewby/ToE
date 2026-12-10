@@ -9,7 +9,8 @@ A U(1) acting on F = ℂ⁵ by diagonal charges y = (y₀, …, y₄) acts on Λ
 and on F* with −yᵢ. By `FamilyCharges.cubic_identity` its cubic anomaly on Λ²F ⊕ F* is
 3 (Σ yᵢ²)(Σ yᵢ), and its gravitational anomaly is 3 Σ yᵢ.
 
-* `u1_anomaly_free_iff`: a non-zero real charge vector is free of the U(1)³ anomaly on
+* `u1_anomaly_free_iff`: a non-zero rational charge vector (equivalently a closed U(1), up to
+  scale) is free of the U(1)³ anomaly on
   Λ²F ⊕ F* exactly when it is traceless. Traceless generators are those of determinant-one
   transformations, so anomaly freedom of the matter content forces the determinant-one
   condition on every U(1) (the overall phase of U(5), with anomaly 75 in units of its charge,
@@ -17,7 +18,13 @@ and on F* with −yᵢ. By `FamilyCharges.cubic_identity` its cubic anomaly on �
 * `block_u1_direction`: for a U(1) respecting the 3 + 2 split, y = (α, α, α, β, β), anomaly
   freedom holds exactly when 3α + 2β = 0, which `det_compat_primitive` turns into ±(−2, 3).
 * `overall_phase_anomalous`: the overall phase y = (1, 1, 1, 1, 1) has cubic anomaly 75.
-Input: matter is Λ²F ⊕ F* (premise C2). This settles the determinant-one premise at the level of
+* `overall_phase_mixed_anomalous`: its mixed U(1)·SU(5)² anomaly is T(10)·2 + T(5̄)·(−1) = 5/2,
+  with the cited Dynkin indices T(5̄) = ½, T(10) = 3/2. Unlike the cubic and gravitational
+  anomalies, added singlets cannot cancel it, so this is the robust exclusion.
+Every U(1) inside U(5) is conjugate into the diagonal torus and tr X³ is conjugation-invariant,
+so restricting to diagonal charges loses nothing; that step is cited, not formalised.
+Input: matter is exactly Λ²F ⊕ F* with F* the plain dual (premise C2): no det-twisted
+representation and, for the cubic statement, no extra charged singlets. This settles the determinant-one premise at the level of
 Lie algebras; the global Z₆ form additionally uses that matter is built from F.
 -/
 
@@ -60,5 +67,7 @@ theorem block_u1_direction (α β : ℚ) (hne : ¬ (α = 0 ∧ β = 0)) :
 
 theorem overall_phase_anomalous : cubicU1 1 1 1 1 1 = 75 := by
   rw [cubicU1_eq]; norm_num
+
+theorem overall_phase_mixed_anomalous : (3/2 : ℚ) * 2 + (1/2) * (-1) = 5/2 := by norm_num
 
 end ToE.DeterminantOne

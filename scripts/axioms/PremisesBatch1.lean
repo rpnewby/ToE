@@ -2,7 +2,7 @@ import MatterContent
 import FamilyCount
 import FermiMode
 import BurdenNotDetermined
-import TransportAndNorm
+import UpsilonNorm
 #print axioms ToE.MatterContent.anomaly_free_forces
 #print axioms ToE.MatterContent.minimal_family
 #print axioms ToE.FamilyCount.km_count
@@ -17,3 +17,4 @@ import TransportAndNorm
 #print axioms ToE.Upsilon.norm_not_unique
 #print axioms ToE.FermiMode.car_adjoint_sq
 #print axioms ToE.FermiMode.adjoint_eq
+#print axioms ToE.FermiMode.two_modes_anticommute

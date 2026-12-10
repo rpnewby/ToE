@@ -12,3 +12,4 @@
 'ToE.Upsilon.norm_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.FermiMode.car_adjoint_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.FermiMode.adjoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiMode.two_modes_anticommute' depends on axioms: [propext, Classical.choice, Quot.sound]
