@@ -1,0 +1,4 @@
+'ToE.DeterminantOne.cubicU1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DeterminantOne.u1_anomaly_free_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DeterminantOne.block_u1_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DeterminantOne.overall_phase_anomalous' depends on axioms: [propext, Classical.choice, Quot.sound]

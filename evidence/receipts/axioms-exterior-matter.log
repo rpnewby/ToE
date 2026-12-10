@@ -1,0 +1,7 @@
+'ToE.ExteriorMatter.su5_lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su5_lambda3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su5_lambda4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su5_minimal_chiral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su3_lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su4_lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ExteriorMatter.su4_lambda3' depends on axioms: [propext, Classical.choice, Quot.sound]

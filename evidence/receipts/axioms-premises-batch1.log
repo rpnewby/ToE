@@ -8,6 +8,7 @@
 'ToE.FamilyCount.local_tomography_selects_complex' depends on axioms: [propext]
 'ToE.FermiMode.car' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.SixConditions.burden_not_function_of_conditions' depends on axioms: [propext, Quot.sound]
-'ToE.SixConditions.coarse_graining_not_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.Upsilon.upsilon_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.Upsilon.norm_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiMode.car_adjoint_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiMode.adjoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

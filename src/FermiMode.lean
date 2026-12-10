@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Star.Basic
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Data.Complex.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Algebra.Star.Module
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Module
 
@@ -9,9 +10,10 @@ import Mathlib.Tactic.Module
 
 In any complex *-algebra, let X, Y be self-adjoint involutions (X² = Y² = 1) with the uniform
 cross-mode sign −1 (XY = −YX; `ExchangeSign.exchange_sign` shows any central sign c obeys
-c² = 1). Then a = ½(X + iY) and a† = ½(X − iY) (the adjoint of a when X and Y are self-adjoint)
-satisfy the canonical anticommutation relations a² = 0 and a a† + a† a = 1. Only the algebraic
-relations are used. That −1, rather than +1 (hard-core bosons), is the physical sign is
+c² = 1). Then a = ½(X + iY) and a† = ½(X − iY) satisfy the canonical anticommutation relations
+a² = 0, (a†)² = 0 and a a† + a† a = 1 (`car`, only the algebraic relations are used; the
+anticommutator needs only X² = Y² = 1). In a *-algebra with X and Y self-adjoint, a† is
+`star a` (`adjoint_eq`). That −1, rather than +1 (hard-core bosons), is the physical sign is
 the open premise P5.
 -/
 
@@ -44,5 +46,32 @@ theorem car (X Y : A) (hX : X * X = 1) (hY : Y * Y = 1) (hXY : X * Y = -(Y * X))
     have h4 : (4 : ℂ) ≠ 0 := by norm_num
     rw [← one_smul ℂ (1 : A)]
     module
+
+theorem car_adjoint_sq (X Y : A) (hX : X * X = 1) (hY : Y * Y = 1) (hXY : X * Y = -(Y * X)) :
+    ((1/2 : ℂ) • X - (Complex.I / 2) • Y) * ((1/2 : ℂ) • X - (Complex.I / 2) • Y) = 0 := by
+  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
+  simp only [sub_mul, mul_sub, smul_mul_smul_comm, hX, hY, hXY]
+  have e : (Complex.I / 2 * (Complex.I / 2)) = -(1/4 : ℂ) := by
+    rw [div_mul_div_comm, hI]; norm_num
+  rw [e, show ((1:ℂ)/2 * (1/2)) = 1/4 by norm_num,
+    show ((1:ℂ)/2 * (Complex.I / 2)) = Complex.I / 4 by ring,
+    show (Complex.I / 2 * (1/2)) = Complex.I / 4 by ring]
+  rw [smul_neg]
+  module
+
+end ToE.FermiMode
+
+namespace ToE.FermiMode
+
+variable {B : Type*} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
+
+/-- With X and Y self-adjoint, the explicit a† is the adjoint of a. -/
+theorem adjoint_eq (X Y : B) (hXs : star X = X) (hYs : star Y = Y) :
+    star ((1/2 : ℂ) • X + (Complex.I / 2) • Y) = (1/2 : ℂ) • X - (Complex.I / 2) • Y := by
+  rw [star_add, star_smul, star_smul, hXs, hYs]
+  have h1 : star (1/2 : ℂ) = 1/2 := by simp
+  have h2 : star (Complex.I / 2) = -(Complex.I / 2) := by
+    simp [Complex.conj_I]; ring
+  rw [h1, h2, neg_smul, sub_eq_add_neg]
 
 end ToE.FermiMode

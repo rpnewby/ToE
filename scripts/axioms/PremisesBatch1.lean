@@ -13,6 +13,7 @@ import TransportAndNorm
 #print axioms ToE.FamilyCount.local_tomography_selects_complex
 #print axioms ToE.FermiMode.car
 #print axioms ToE.SixConditions.burden_not_function_of_conditions
-#print axioms ToE.SixConditions.coarse_graining_not_selected
 #print axioms ToE.Upsilon.upsilon_admissible
 #print axioms ToE.Upsilon.norm_not_unique
+#print axioms ToE.FermiMode.car_adjoint_sq
+#print axioms ToE.FermiMode.adjoint_eq

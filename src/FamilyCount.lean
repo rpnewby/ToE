@@ -16,10 +16,11 @@ import Mathlib.Tactic.IntervalCases
 * `coupling_dimensionless`: the mass dimension of a gauge coupling, (4 − D)/2, vanishes
   exactly at D = 4.
 * `sm_running_refuted`: with the Standard Model one-loop coefficients (41/10, −19/6, −7), the
-  unification test B = (b₂ − b₃)/(b₁ − b₂) is 115/218, not 5/7.
+  unification test B = (b₂ − b₃)/(b₁ − b₂) is 115/218 ≈ 0.53, against the empirical ≈ 0.72; 5/7 is the minimal supersymmetric value.
 * `local_tomography_selects_complex`: real, complex and quaternionic state spaces of dimension
   d have d(d+1)/2, d², d(2d − 1) parameters; only the complex count is multiplicative,
-  K(mn) = K(m)K(n), which is the parameter form of local tomography.
+  K(mn) = K(m)K(n), which is the parameter form of local tomography. This selects complex
+  among the three Hermitian-matrix theories only; classical probability, K(d) = d, also passes.
 The physics behind each formula (rephasing, the β-function coefficient, the field-theory
 dimension count, the Standard Model β-coefficients, the state-space dimensions) is standard and
 stated, not formalised.
