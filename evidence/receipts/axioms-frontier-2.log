@@ -1,0 +1,11 @@
+'ToE.FockMatter.even_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FockMatter.odd_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FockMatter.even_sector_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.transport_iff_burden' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.Q_prod' depends on axioms: [propext, Quot.sound]
+'ToE.DeterminantOne.four_one_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.S_not_snapshot' depends on axioms: [propext]
+'ToE.SixConditions.A_arena' does not depend on any axioms
+'ToE.SixConditions.R_not_arena' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.C_not_arena' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.F_not_arena' depends on axioms: [propext, Quot.sound]
