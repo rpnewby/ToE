@@ -114,3 +114,47 @@ theorem embedding_charges :
 ```
 
 With a = −2 and b = 3, the traceless-embedding charges are −4, 1, 6, 2, −3, which match the anomaly-fixed inventory.
+
+## `src/SixConditions.lean`
+
+The setting: a `System` has a type `Ω` of possibilities, a type `Λ` of marks and a relation `reg x l t`, read "at replay t, possibility x carries mark l". The conditions at a replay are `RAt` (no two possibilities share a mark), `AAt` (some list contains every mark in use), `CAt` (no possibility carries two marks), `FAt` (every possibility carries a mark) and `SAt` (a mark carried at t is carried at t + 1); `CondO` says there are two different possibilities. `P` requires `CondO` and the other five from some replay on. `PBirth` requires them at every replay (F at some replay). `PAmended` requires R, A, C, S from some replay on and F at some replay.
+
+```lean
+def Q : Prop :=
+  ∃ (N : Nat) (κ : s.Ω → s.Λ),
+    (∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) ∧
+    (∀ x y, κ x = κ y → x = y) ∧
+    (∃ L : List s.Λ, ∀ x, κ x ∈ L) ∧
+    (∃ x y, κ x ≠ κ y)
+```
+
+From some replay on, the registration is one fixed injective map onto a finite list of marks, taking at least two values.
+
+```lean
+theorem P_iff_Q (s : System) : P s ↔ Q s
+```
+
+The six conditions, each from some replay on, hold exactly when the registration is a retained finite count. Q matches the conditions clause by clause, so this is a characterisation lemma.
+
+```lean
+theorem independence_S :
+    CondO mS ∧ Always (RAt mS) ∧ Always (AAt mS) ∧ Always (CAt mS) ∧ Always (FAt mS) ∧
+      ¬ Eventually (SAt mS) ∧ ¬ Q mS
+```
+
+One of six theorems of the same shape (`independence_O`, `_R`, `_A`, `_C`, `_F`, `_S`): a named system in which the other five hold at every replay, the named condition fails at every replay from some point on, and Q fails.
+
+```lean
+theorem PBirth_imp_Q (s : System) : PBirth s → Q s
+theorem Q_not_imp_PBirth : ¬ (∀ s : System, Q s → PBirth s)
+theorem PAmended_not_imp_Q : ¬ (∀ s : System, PAmended s → Q s)
+```
+
+The from-birth reading is sufficient but not necessary. The reading in which F is only required at some replay is not sufficient: a system can register everything once and nothing afterwards.
+
+```lean
+theorem carrier_size_not_forced (n : Nat) (h : 2 ≤ n) :
+    ∃ s : System, s.Ω = Fin n ∧ PBirth s ∧ P s ∧ Q s
+```
+
+For every n ≥ 2 there is a system with exactly n possibilities satisfying the six conditions. The conditions therefore cannot fix the size of a carrier.
