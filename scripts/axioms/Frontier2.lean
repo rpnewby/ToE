@@ -12,3 +12,7 @@ import RoleTyping
 #print axioms ToE.SixConditions.R_not_arena
 #print axioms ToE.SixConditions.C_not_arena
 #print axioms ToE.SixConditions.F_not_arena
+#print axioms ToE.SixConditions.ledger_length_mul
+#print axioms ToE.SixConditions.F_arena_symmetric
+#print axioms ToE.SixConditions.R_not_arena_symmetric
+#print axioms ToE.SixConditions.C_not_arena_symmetric

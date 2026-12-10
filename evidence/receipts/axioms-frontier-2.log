@@ -9,3 +9,7 @@
 'ToE.SixConditions.R_not_arena' depends on axioms: [propext, Quot.sound]
 'ToE.SixConditions.C_not_arena' depends on axioms: [propext, Quot.sound]
 'ToE.SixConditions.F_not_arena' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.ledger_length_mul' depends on axioms: [propext]
+'ToE.SixConditions.F_arena_symmetric' does not depend on any axioms
+'ToE.SixConditions.R_not_arena_symmetric' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.C_not_arena_symmetric' depends on axioms: [propext, Quot.sound]

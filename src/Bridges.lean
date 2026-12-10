@@ -4,20 +4,19 @@ import DeterminantOne
 import AnomalyForcesFive
 
 /-!
-# Transport is burden; anomalies do not select 3 + 2; the six conditions compose
+# Transport and burden; anomalies do not select a breaking; the six conditions compose
 
-* `transport_iff_burden` (construction → transport bridge, genesis §5). Transport is read through
-  the kernel pair of a coarse-graining q = g ∘ κ of an injective registration κ. The kernel pair
-  is non-trivial (some x ≠ y with q x = q y) exactly when the coarse-grained registration
-  `byMap q` fails separation R at every replay, i.e. exactly when it carries source burden
-  (merged pairs). A coarse-graining that preserves separation gives only the trivial
-  equivalence. So non-trivial transport and non-zero source burden are the same condition: the
-  book's two open gaps (which coarse-graining; where burden comes from) are one gap.
-* `four_one_anomaly_free`: the 4 + 1 split, U(1) direction (1, 1, 1, 1, −4), is free of the
-  U(1)³ anomaly, and the SU(4)³ anomaly of Λ²F ⊕ F* also vanishes. So anomaly freedom does not
-  select 3 + 2 over 4 + 1; `dim_forced` needs two non-abelian blocks, and that remains an input.
-* `Q_prod`: the product of two retained finite counts is a retained finite count, with ledger
-  size multiplicative. The six conditions therefore compose, but ledger multiplicativity holds in
+* `transport_iff_burden` (construction → transport bridge, genesis §5). With transport read as
+  the kernel pair of a coarse-graining q = g ∘ κ and source burden as merged pairs, both are
+  non-injectivity of q, and the theorem records that equivalence. It is definitional (blind
+  review, 10 Dec 2026): it holds for any κ and does not show that the book's two gaps are one;
+  that needs an argument that these definitions capture what the book means by each.
+* `four_one_anomaly_free`: the 4 + 1 split is anomaly-free, as is every subgroup of an
+  anomaly-free SU(5): anomaly freedom is inherited by subgroups, so anomalies can never select a
+  breaking. (The SU(4) restriction 6 + 4 + 4̄ is vector-like, which the chirality premise
+  N ≠ 4 already excludes.)
+* `Q_prod`: the product of two retained finite counts is a retained finite count, and
+  `ledger_length_mul` gives the product ledger list length as the product of the lengths. The six conditions therefore compose, but ledger multiplicativity holds in
   real, complex and quaternionic quantum theory alike (N(d) = d), so it does not by itself select
   complex amplitudes: local tomography concerns parameter counts, not ledger sizes.
 -/
@@ -57,6 +56,9 @@ theorem Q_prod (a b : System) (ha : Q a) (hb : Q b) : Q (prod a b) := by
     have h2 := hib _ _ (congrArg Prod.snd h)
     exact Prod.ext h1 h2
   · intro x; exact List.mem_product.2 ⟨hLa x.1, hLb x.2⟩
+
+theorem ledger_length_mul {α β : Type} (La : List α) (Lb : List β) :
+    (La ×ˢ Lb).length = La.length * Lb.length := List.length_product La Lb
 
 end ToE.SixConditions
 

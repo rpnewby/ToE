@@ -20,10 +20,17 @@ sector.
 * `odd_sector`: the odd sector has 5 + 10 + 1 states, Λ¹ ⊕ Λ³ ⊕ Λ⁵: the conjugate family.
 * `even_sector_anomaly_free`: for every traceless charge the cubic anomaly over the even
   sector vanishes.
-So the premise "matter is one Λ²F and one F*" follows, up to conjugation and a singlet, from
-"matter states are occupation states of the five carrier modes" with parity superselection,
-without a minimality principle. This is the spinor 16 of SO(10) restricted to SU(5).
-Inputs: the carrier roles are fermionic modes; matter states are their occupation states.
+So "matter is one Λ²F and one F*" follows, up to conjugation and a singlet, from: matter states
+are the occupation states of the five carrier modes, and matter keeps exactly one parity sector,
+once. Keeping one sector is the chirality (SO(10) Weyl) premise: superselection forbids
+superposing the sectors but does not remove one, and the full Fock space 16 ⊕ 16̄ is vector-like.
+Keeping it once is an irreducibility premise. What this removes is the dimension-minimisation
+over anomaly-free contents used in `minimal_family`. Anomaly freedom does not select the sector:
+the odd sector and the whole Fock space are anomaly-free too (complementing S negates the
+charge). This is the Wilczek–Zee spinor 16 of SO(10) restricted to SU(5); the mixed,
+gravitational and global anomalies hold but are cited, and the identification of occupation
+states with Weyl field components is interpretive. The link between the five carrier roles and
+`Fin 5` is not formalised.
 -/
 
 open Finset

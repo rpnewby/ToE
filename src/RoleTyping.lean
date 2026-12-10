@@ -1,7 +1,7 @@
 import SixConditions
 
 /-!
-# The 1 + 3 + 2 typing of the six conditions, from two explicit readout criteria
+# Typing the six conditions by readout criteria: the typing depends on the arena
 
 Criteria, fixed before any condition is typed (the fix asked for by the 7 December review):
 * **Snapshot criterion.** A condition is a carrier role if at each replay it is determined by
@@ -18,10 +18,15 @@ Results:
   in use.
 * `R_not_arena`, `C_not_arena`, `F_not_arena`: each changes under a change of snapshot that
   keeps the marks in use.
-So the typing is forced by the criteria: selector {S}; support {O, A}; dynamical {R, C, F}.
-This matches the owner-ruled typing (S₀ selector; Ω₀, A₀ support; R₀, F₀, C₀ dynamical with C₀
-as the closure event). Inputs: the two criteria. A different readout notion could type the
-conditions differently; the criteria are stated so that this can be checked.
+With that arena the typing is selector {S}, support {O, A}, dynamical {R, C, F}, the
+owner-ruled typing. But the arena counts marks in use and not possibilities in use:
+* `F_arena_symmetric`: with the symmetric arena (marks in use and possibilities in use), F
+  becomes arena-determined, while `R_not_arena_symmetric`, `C_not_arena_symmetric` show R and C
+  stay dynamical. The symmetric criterion gives support {O, A, F}, dynamical {R, C}: the 1 + 3 + 2
+  typing the 7 December review found most literal.
+So readout criteria do not determine the 3 + 2 split: the two natural arenas give different
+typings (blind review, 10 Dec 2026). The 3 + 2 typing remains a premise. O does not mention the
+registration at all, so its arena status is trivial.
 -/
 
 namespace ToE.SixConditions
@@ -65,8 +70,6 @@ theorem A_arena {Ω Λ : Type} (r r' : Ω → Λ → Prop) (h : sameMarks r r') 
     obtain ⟨y, hy⟩ := (h l).1 ⟨x, hx⟩
     exact hL y l hy
 
-theorem O_arena (Ω : Type) : snapO Ω ↔ snapO Ω := Iff.rfl
-
 /-- The identity snapshot on two possibilities and two marks. -/
 def idSnap : Bool → Bool → Prop := fun x l => l = x
 
@@ -89,5 +92,29 @@ theorem F_not_arena :
   refine ⟨fun x _ => x = false, ?_, fun x => ⟨x, rfl⟩, ?_⟩
   · intro l; cases l <;> simp [idSnap]
   · intro h; obtain ⟨l, hl⟩ := h true; simp at hl
+
+/-- The symmetric arena: same marks in use and same possibilities in use. -/
+def sameArena {Ω Λ : Type} (r r' : Ω → Λ → Prop) : Prop :=
+  sameMarks r r' ∧ ∀ x, (∃ l, r x l) ↔ (∃ l, r' x l)
+
+theorem F_arena_symmetric {Ω Λ : Type} (r r' : Ω → Λ → Prop) (h : sameArena r r') :
+    snapF r ↔ snapF r' :=
+  ⟨fun hF x => (h.2 x).1 (hF x), fun hF x => (h.2 x).2 (hF x)⟩
+
+theorem R_not_arena_symmetric :
+    ∃ r' : Bool → Bool → Prop, sameArena idSnap r' ∧ snapR idSnap ∧ ¬ snapR r' := by
+  refine ⟨fun x l => l = false ∨ (x = true ∧ l = true), ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro l; cases l <;> simp [idSnap]
+  · intro x; cases x <;> simp [idSnap]
+  · intro x y l hx hy; simp [idSnap] at hx hy; rw [← hx, ← hy]
+  · intro h; exact Bool.false_ne_true (h false true false (by simp) (by simp))
+
+theorem C_not_arena_symmetric :
+    ∃ r' : Bool → Bool → Prop, sameArena idSnap r' ∧ snapC idSnap ∧ ¬ snapC r' := by
+  refine ⟨fun x l => x = false ∨ l = true, ⟨?_, ?_⟩, ?_, ?_⟩
+  · intro l; cases l <;> simp [idSnap]
+  · intro x; cases x <;> simp [idSnap]
+  · intro x l m hl hm; simp [idSnap] at hl hm; rw [hl, hm]
+  · intro h; exact Bool.false_ne_true (h false false true (by simp) (by simp))
 
 end ToE.SixConditions
