@@ -44,8 +44,9 @@ The laws (each falsifiable):
   condition, is not a mode. Falsified by a fermion family not fitting five modes.
 * **L2 statistics.** Each mode is built from two Majorana involutions; distinct involutions
   anticommute (sign −1). Falsified by a commuting matter mode.
-* **L3 chirality.** Matter is the even-parity occupation sector, once. Falsified by vector-like
-  light matter.
+* **L3 chirality.** Chiral matter is the even-parity occupation sector, once. Vector-like matter
+  is not governed by L3 (amended with L15, `NewLaws3`). Falsified by a light chiral state outside
+  the even sector.
 * **L4 typing.** Support roles are those fixed by the marks-in-use arena (O, A); dynamical roles
   are R, C, F. The gauge U(1) is block-scalar on this typing (it commutes with the block
   symmetries; Schur, cited; here imposed by the definition of `modeCharge`) with primitive integer
@@ -57,11 +58,11 @@ The laws (each falsifiable):
 * **L7 couplings.** Gauge couplings are dimensionless, with the field-theory dimension count
   [g] = (4 − D)/2 (cited). Consequence: D = 4 (`coupling_dimensionless`). Falsified by power-law
   running of a gauge coupling.
-* **L8 Yukawa.** Charged-fermion masses come from renormalisable couplings Q ū h, Q d̄ h̄, L ē h̄ of
-  one scalar; formalised as U(1) charge neutrality only (no SU(2) or SU(3) structure is
+* **L8 Yukawa.** Chiral charged-fermion masses come from renormalisable couplings Q ū h, Q d̄ h̄,
+  L ē h̄ of one scalar (vector-like fermions have bare Dirac masses; amended with L15); formalised as U(1) charge neutrality only (no SU(2) or SU(3) structure is
   represented), with the family charges derived from the mode charges (`family_charges`).
-  Charges are in units of 1/6 of hypercharge. Falsified by charged-fermion masses not tracking a
-  single scalar's couplings.
+  Charges are in units of 1/6 of hypercharge. Falsified by chiral
+  charged-fermion masses not tracking a single scalar's couplings.
 * **L9 burden symmetry.** Υ is linear in (ΔM, ΔX, ΔE), symmetric under exchanging them, and
   unit-normalised. Falsified by a burden law weighting the components unequally.
 Still without a law: spacetime signature, native running (P8), balance (no definition of W), the
