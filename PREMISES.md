@@ -62,9 +62,11 @@ Every claim the book rests on, with its exact status. A status of **Lean** means
 
 This register is bound to the same chain as the programme's Reality Engine and overnight runs:
 
-- EKOS ToE authority `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`;
+- EKOS ToE authority `PG-AUTH-TOE-c70acf61cda49203-272aa0bd` (admitted 10 Dec 2026 19:57; previously `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`);
 - programme head `toe:gra-drive:reality-model:current-authority-reconstruction:20261210-v1`;
 - tightened route `TIGHTENED-ROUTE-20261208-v1`;
 - reconciliation record: EKOS checkpoint `toe-reconciliation-20261210-v2`.
 
 Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's 14 open obligations (R2 corrected selector, R3 corrected A, R3 independent B, EM63, R4, R5, R6 freeze, O22 zero refit, R7/EM55, O30, physical branch, P17 B0 source family realisation, REINF D6 margin, full native ToE).
+
+The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the 14 open obligations.
