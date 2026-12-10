@@ -22,8 +22,9 @@ i.e. vector-like and not chiral, exactly when nₖ = n_{N−k} for all k.
 Encoding: anomaly freedom of a content is entered as n₁ + n₂ = n₃ + n₄. That uses
 `su5_cubic_witness` (a traceless y with Σ y³ ≠ 0) and the cited fact that the SU(5) d-symbol is
 determined by Σ y³ on the Cartan.
-Inputs: matter is built from exterior powers of F; chirality; minimality. The case N ≥ 6
-(where the least chiral anomaly-free content is larger, 27 at N = 6) is not formalised here.
+Inputs: matter is built from exterior powers of F; chirality; minimality. For N ≥ 6 the
+least chiral anomaly-free content is larger (27 at N = 6); `ExteriorBound.exterior_bound`
+proves it is at least 16.
 -/
 
 namespace ToE.ExteriorMatter
