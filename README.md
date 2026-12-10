@@ -16,8 +16,17 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | CP-phase threshold: (N−1)(N−2)/2 is 0, 0, 1 at N = 1, 2, 3 and ≥ 1 for N ≥ 3 | `cp_phase_threshold`, `cp_phase_pos` | `src/CPPhases.lean` | none; propext, Classical.choice, Quot.sound | Loop 4 |
 | Cyclic threshold: a non-real cyclic phase needs n ≥ 3 | `nonreal_character_iff` | `src/CyclicPhase.lean` | propext, Quot.sound | Loop 4 |
 | Split step: p ≥ 3, s ≥ 2 and the cubic anomaly condition force (p, s) = (3, 2) | `split_forced` | `src/SplitForcing.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| Independence of the six conditions: for each, a system where the other five hold from birth and that one fails at every replay | `independence_O`, `_R`, `_A`, `_C`, `_F`, `_S` | `src/SixConditions.lean` | at most propext, Classical.choice, Quot.sound | Genesis, §1 |
+| P ⇔ Q, with every replay-indexed condition required from some replay on | `P_iff_Q` | `src/SixConditions.lean` | propext, Classical.choice, Quot.sound | Genesis, §2 |
+| The from-birth reading is sufficient but not necessary | `PBirth_imp_Q`, `Q_not_imp_PBirth` | `src/SixConditions.lean` | propext, Classical.choice; propext, Quot.sound | Genesis, §1 |
+| The amendment as the book first wrote it (F only at some replay) is not sufficient | `PAmended_not_imp_Q` | `src/SixConditions.lean` | propext, Quot.sound | Genesis, §1 |
+| The six conditions fix no carrier size: every n ≥ 2 has a model | `carrier_size_not_forced` | `src/SixConditions.lean` | propext, Classical.choice, Quot.sound | Loop 3 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
+
+### How to read the six-condition results
+
+The setting is the programme's formal reading of 7 December 2026: a registration relation between possibilities and marks, indexed by replay. Q, the retained finite count, matches the six conditions clause by clause, so `P_iff_Q` is a characterisation of the conditions, not independent confirmation of them. Independence is proved for this formalisation of the role texts. Given separation, single-valuedness and completion at a replay, condition A amounts to the set of possibilities being finite. `src/SixConditions.lean` uses core Lean only.
 
 ## Rebuild it yourself
 
@@ -40,8 +49,7 @@ The script checks the source hashes, fetches the Mathlib cache, builds everythin
 
 ## Still to come
 
-- Machine-checkable countermodels for the independence of the book's six conditions.
-- A formal statement and proof of the equivalence between the six conditions and an independently defined retained finite count.
+- A derivation of the five-role carrier. `carrier_size_not_forced` proves the six conditions alone cannot supply it; it needs a role register (the five non-selector roles as perfectly distinguishable pure states of one system) and complex amplitudes, both open premises.
 - The scripts and hashes for the book's exact computations: the projector commutant and Z₆ kernel, the Higgs-table invariance, the B − L check, and the one-loop running ratio and scan.
 
 ## Challenge it
