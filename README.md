@@ -21,6 +21,12 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | The from-birth reading is sufficient but not necessary | `PBirth_imp_Q`, `Q_not_imp_PBirth` | `src/SixConditions.lean` | propext, Classical.choice; propext, Quot.sound | Genesis, §1 |
 | The amendment as the book first wrote it (F only at some replay) is not sufficient | `PAmended_not_imp_Q` | `src/SixConditions.lean` | propext, Quot.sound | Genesis, §1 |
 | The six conditions fix no carrier size: every n ≥ 2 has a model | `carrier_size_not_forced` | `src/SixConditions.lean` | propext, Classical.choice, Quot.sound | Loop 3 |
+| On ℂ³ ⊕ ℂ², matrices commuting with the 3 + 2 projector are exactly the block-diagonal ones | `commutes_projector_iff` | `src/SplitSymmetry.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| (A, B, z) ↦ (z̄²A, z³B) maps SU(3) × SU(2) × U(1) onto S(U(3) × U(2)) with kernel exactly the sixth roots of unity | `phi_mem`, `phi_surjective`, `phi_kernel` | `src/SplitSymmetry.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| Λ²F ⊕ F* is free of the U(1)³ and gravitational anomalies for every traceless charge | `cubic_anomaly_free`, `linear_anomaly_free` | `src/FamilyCharges.lean` | at most propext, Quot.sound | Loop 4 |
+| With charges (−2, 3) the fifteen states of Λ²F ⊕ F* carry exactly the one-family inventory | `split_charges` | `src/FamilyCharges.lean` | propext | Loop 4 |
+| Single unweighted trace over F gives sin²θ = 3/8 | `weak_angle_three_eighths` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| Neutral Yukawa couplings force the scalar charge 3 | `higgs_charge_forced` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
