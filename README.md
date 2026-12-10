@@ -27,6 +27,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | With charges (−2, 3) the fifteen states of Λ²F ⊕ F* carry exactly the one-family inventory | `split_charges` | `src/FamilyCharges.lean` | propext | Loop 4 |
 | Single unweighted trace over F gives sin²θ = 3/8 | `weak_angle_three_eighths` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | Neutral Yukawa couplings force the scalar charge 3 | `higgs_charge_forced` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| With exactly one Λ²F and one F*, two non-abelian blocks and one block of size ≥ 3, cubic anomaly freedom forces blocks {3, 2}; Λ²F ⊕ (N − 4)F* is anomaly-free for every N, so the single F* is what selects five | `dim_forced`, `general_family_anomaly_free` | `src/AnomalyForcesFive.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 

@@ -1,0 +1,7 @@
+'ToE.AnomalyForcesFive.lam2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.anomaly_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.exists_nonzero_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.dim_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.three_two_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.lam2Cube_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalyForcesFive.general_family_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
