@@ -1,0 +1,2 @@
+'GM.UpperChain.fibrePairEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GM.UpperChain.card_fibrePairs' depends on axioms: [propext, Classical.choice, Quot.sound]

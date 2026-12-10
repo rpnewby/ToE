@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Rebuild every result from source and print its axiom report.
+# Usage: ./scripts/check.sh   (needs elan; the toolchain and Mathlib are pinned)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== Source hashes"
+sha256sum -c evidence/SOURCE-SHA256SUMS.txt
+
+echo "== Fetching the Mathlib build cache"
+lake exe cache get
+
+echo "== Building"
+lake build
+
+echo "== Axiom reports"
+mkdir -p out
+for f in scripts/axioms/*.lean; do
+  echo "-- $f"
+  lake env lean "$f" | tee "out/$(basename "$f" .lean).log"
+done
+
+echo "== Comparing with the recorded reports"
+cat out/*.log | sort > out/axioms-now.txt
+cat evidence/receipts/axioms-pass1.log evidence/receipts/axioms.log evidence/receipts/axioms[2-6].log | sort > out/axioms-recorded.txt
+diff out/axioms-recorded.txt out/axioms-now.txt && echo "Axiom reports match the recorded ones."

@@ -1,0 +1,5 @@
+'GM.CanonLinkage.det_compat' depends on axioms: [propext, Quot.sound]
+'GM.CanonLinkage.det_compat_primitive' depends on axioms: [propext, Quot.sound]
+'GM.CanonLinkage.family_anomaly_free' depends on axioms: [propext, Quot.sound]
+'GM.CanonLinkage.inventory_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GM.CanonLinkage.index_ratios' depends on axioms: [propext, Quot.sound]

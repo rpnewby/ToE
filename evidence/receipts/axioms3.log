@@ -1,0 +1,2 @@
+'GM.CanonLinkage.cp_phase_threshold' does not depend on any axioms
+'GM.CanonLinkage.cp_phase_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

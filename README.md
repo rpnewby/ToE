@@ -1,0 +1,53 @@
+# ToE: machine-checked results behind *Finished Enough to Hold Together*
+
+This repository holds the Lean 4 proofs that back the formal results in Rob Newby's book *Finished Enough to Hold Together: What it takes for a universe to exist* (Version 6, December 2026). Every file here can be rebuilt from source against a pinned toolchain and a pinned Mathlib, and every result prints the axioms it depends on.
+
+## What is proved
+
+| Result | Lean declaration | File | Axioms | Book |
+|---|---|---|---|---|
+| Rank law: pairs merged by a group homomorphism number \|V\|·\|ker q\| | `GM.UpperChain.card_fibrePairs` | `src/UpperChainRankLaw.lean` | propext, Classical.choice, Quot.sound | Genesis, §3 |
+| Charge direction: 3a + 2b = 0 forces (a, b) = c(−2, 3); primitive solutions ±(−2, 3) | `det_compat`, `det_compat_primitive` | `src/CanonLinkage.lean` | propext, Quot.sound | Loop 4 |
+| One-family anomaly identities for (1, −4, 2, −3, 6) | `family_anomaly_free` | `src/CanonLinkage.lean` | propext, Quot.sound | Loop 4 |
+| Inventory: with Q = 1 the anomaly equations leave exactly two charge assignments | `inventory_unique` | `src/CanonLinkage.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| Index sums on the carrier and on one family | `index_ratios` | `src/CanonLinkage.lean` | propext, Quot.sound | Appendix |
+| Traceless-embedding charges equal the anomaly-fixed inventory | `embedding_charges` | `src/EmbeddingEquivalence.lean` | none | Loop 4 |
+| Exchange sign: involutions commuting up to a central c give c² = 1 | `exchange_sign` | `src/ExchangeSign.lean` | propext | Loop 3 |
+| CP-phase threshold: (N−1)(N−2)/2 is 0, 0, 1 at N = 1, 2, 3 and ≥ 1 for N ≥ 3 | `cp_phase_threshold`, `cp_phase_pos` | `src/CPPhases.lean` | none; propext, Classical.choice, Quot.sound | Loop 4 |
+| Cyclic threshold: a non-real cyclic phase needs n ≥ 3 | `nonreal_character_iff` | `src/CyclicPhase.lean` | propext, Quot.sound | Loop 4 |
+| Split step: p ≥ 3, s ≥ 2 and the cubic anomaly condition force (p, s) = (3, 2) | `split_forced` | `src/SplitForcing.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+
+The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
+
+## Rebuild it yourself
+
+You need [elan](https://github.com/leanprover/elan). Then:
+
+```
+git clone https://github.com/rpnewby/ToE
+cd ToE
+./scripts/check.sh
+```
+
+The script checks the source hashes, fetches the Mathlib cache, builds everything with Lean 4.34.1 against Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, prints every axiom report and compares it with the reports recorded when the results were first compiled. The GitHub Actions workflow runs the same script on every push.
+
+## Provenance
+
+- **Original build.** 8 December 2026, Lean 4.34.1, kernel binary SHA-256 `e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550`. The build receipts and axiom logs are in `evidence/receipts/`.
+- **Source hashes.** `evidence/SOURCE-SHA256SUMS.txt` lists the files in `src/`. They are byte-identical to the archived originals listed in `evidence/ARCHIVE-SHA256SUMS.txt`.
+- **Governing record.** EKOS ToE authority, commit `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`, receipt `AUTH-RECEIPT-TOE-f6e2f600`.
+- **Original receipts note.** The first compiles ran on the author's machine with the pinned toolchain, outside the programme's proof worker. This repository's build script and CI exist to make that rebuild independent.
+
+## Still to come
+
+- Machine-checkable countermodels for the independence of the book's six conditions.
+- A formal statement and proof of the equivalence between the six conditions and an independently defined retained finite count.
+- The scripts and hashes for the book's exact computations: the projector commutant and Z₆ kernel, the Higgs-table invariance, the B − L check, and the one-loop running ratio and scan.
+
+## Challenge it
+
+If a statement here proves less than the book says it does, or a build fails, open an issue. That is exactly what this repository is for.
+
+## Licence
+
+No licence has been chosen yet, so all rights are reserved for now.

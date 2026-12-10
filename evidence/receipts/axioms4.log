@@ -1,0 +1,1 @@
+'GM.CanonLinkage.split_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
