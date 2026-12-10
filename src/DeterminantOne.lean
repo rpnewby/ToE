@@ -70,6 +70,31 @@ theorem block_u1_direction (α β : ℚ) (hne : ¬ (α = 0 ∧ β = 0)) :
 theorem overall_phase_anomalous : cubicU1 1 1 1 1 1 = 75 := by
   rw [cubicU1_eq]; norm_num
 
+/-- The same statement over ℝ, so that it applies to the (possibly irrational) eigenvalues of
+an arbitrary Hermitian generator. -/
+theorem u1_anomaly_free_iff_real (y0 y1 y2 y3 y4 : ℝ)
+    (hne : ¬ (y0 = 0 ∧ y1 = 0 ∧ y2 = 0 ∧ y3 = 0 ∧ y4 = 0)) :
+    pairSum (fun x => x ^ 3) y0 y1 y2 y3 y4 + ((-y0) ^ 3 + (-y1) ^ 3 + (-y2) ^ 3 + (-y3) ^ 3 +
+      (-y4) ^ 3) = 0 ↔ y0 + y1 + y2 + y3 + y4 = 0 := by
+  have hc := cubic_identity y0 y1 y2 y3 y4
+  have e : pairSum (fun x => x ^ 3) y0 y1 y2 y3 y4 + ((-y0) ^ 3 + (-y1) ^ 3 + (-y2) ^ 3 +
+      (-y3) ^ 3 + (-y4) ^ 3) =
+      3 * (y0 ^ 2 + y1 ^ 2 + y2 ^ 2 + y3 ^ 2 + y4 ^ 2) * (y0 + y1 + y2 + y3 + y4) := by
+    linear_combination hc
+  rw [e]
+  have hpos : 0 < y0 ^ 2 + y1 ^ 2 + y2 ^ 2 + y3 ^ 2 + y4 ^ 2 := by
+    by_contra h
+    push_neg at h
+    apply hne
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith [sq_nonneg y0, sq_nonneg y1, sq_nonneg y2,
+      sq_nonneg y3, sq_nonneg y4]
+  constructor
+  · intro h
+    rcases mul_eq_zero.1 h with h | h
+    · nlinarith
+    · exact h
+  · intro h; rw [h, mul_zero]
+
 theorem overall_phase_mixed_anomalous : (3/2 : ℚ) * 2 + (1/2) * (-1) = 5/2 := by norm_num
 
 /-- A diagonal phase transformation with traceless charges has determinant one. -/
