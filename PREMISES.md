@@ -61,6 +61,27 @@ Every claim the book rests on, with its exact status. A status of **Lean** means
 | Native running or the extra content that restores B = 5/7 | Open (P8) | |
 | P17 Step 8 (0 of 82) | Open (P9), tracked in the programme record | |
 
+## New laws
+
+The open premises above do not follow from A0, so each needs a new law. A new law is a postulate, not a theorem. `src/NewLaws.lean` states the laws as predicates on one record (`World`: block charges, scalar charge, family count, burden weights, exchange sign) with the carrier modes indexed by the five snapshot roles, and proves: the consequences (`laws_imply`); that one record, the Standard-Model values, satisfies `Laws` (`laws_consistent`), which contains L0, L4's charges, L6, L8, L9 and L2's sign, while L1 and L4's typing enter by definition (modes indexed O, R, A, C, F with charges (b, a, b, a, a)), L3 as the summation domain of the anomaly, and L5 and L7 as free-standing results; that a nontrivial Clifford algebra carries ten anticommuting Majoranas paired into five CAR modes (`clifford_nontrivial`, `five_car_modes`), with the sign built into the algebra; and, where shown, novelty. Physical truth is not proved. Charges are in units of 1/6 of hypercharge.
+
+Two consequences have real content: anomaly freedom of the even sector forces 3a + 2b = 0 (`even_anomaly_forces_direction`), and the three Yukawa couplings are neutral exactly when the scalar carries the support-block charge and 3a + 2b = 0 (`yukawa_iff`). Others (L1, L6, L7, L9) are bookkeeping once the law is assumed.
+
+| Law | Statement | Consequence (Lean) | Novelty | Falsified by |
+|---|---|---|---|---|
+| L0 gauge consistency | Matter free of the U(1)³ anomaly (cited from quantum field theory; mixed and gravitational anomalies not checked here) | With L3, 3a + 2b = 0 (`even_anomaly_forces_direction`) | Not expressible in A0 | An anomalous light spectrum |
+| L1 register | One carrier mode per snapshot role (O, R, A, C, F) | dim F = 5 (`L1_dimension`) | `carrier_size_not_forced` (size of Ω; the mode identification is L1 itself) | A family not fitting five modes |
+| L2 statistics | Each mode from two Majorana involutions; distinct involutions anticommute | CAR modes (`car`, `two_modes_anticommute`); realised (`majorana_anti`) | Not expressible in A0 | A commuting matter mode |
+| L3 chirality | Matter is the even occupation sector, once | One family 1 + 10 + 5̄; anomaly freedom forces 3a + 2b = 0 (`even_anomaly_forces_direction`) | Not expressible in A0 | Vector-like light matter |
+| L4 typing | Support roles fixed by the marks-in-use arena (O, A); U(1) block-scalar on the typing (Schur, cited), primitive charges | Blocks 3 + 2 (`typing_by_marks_arena`); ±(−2, 3) (`laws_imply`) | The symmetric arena gives 1 + 3 + 2 (`F_arena_symmetric`) | An unbroken generator mixing the blocks |
+| L5 tomography | Composite states fixed by local statistics | Complex amplitudes among ℝ, ℂ, ℍ (`local_tomography_selects_complex`) | Not expressible in A0 | An irreducibly global parameter |
+| L6 minimality | Least family count with a quark-sector KM phase | Three families (`laws_imply`) | Not expressible in A0 | A fourth sequential family |
+| L7 couplings | Gauge couplings dimensionless, [g] = (4 − D)/2 (cited) | D = 4 (`coupling_dimensionless`) | Not expressible in A0 | Power-law running of a gauge coupling |
+| L8 Yukawa | Renormalisable Q ū h, Q d̄ h̄, L ē h̄ of one scalar, formalised as U(1) neutrality only | Family charges from the modes (`family_charges`); scalar charge = support-block charge, and 3a + 2b = 0 (`yukawa_iff`) | Not expressible in A0 | Charged-fermion masses not tracking one doublet's couplings |
+| L9 burden symmetry | Υ linear, symmetric in (ΔM, ΔX, ΔE), unit-normalised | Υ = ΔM + ΔX + ΔE (`laws_imply`) | `norm_not_unique` | A burden law weighting components unequally |
+
+Still without a law: spacetime signature, native running (P8), balance (no definition of W), the physical coarse-graining, and P17 Step 8.
+
 ## Chain binding
 
 This register is bound to the same chain as the programme's Reality Engine and overnight runs:
