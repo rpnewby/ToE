@@ -56,3 +56,14 @@ Every claim the book rests on, with its exact status. A status of **Lean** means
 | Standard Model content does not unify at one loop: B_SM = 115/218 ≈ 0.53, against the empirical B ≈ 0.72 (the minimal supersymmetric value is 5/7) | Lean for the arithmetic (β-coefficients and the empirical value cited) | `sm_running_refuted` |
 | Native running or the extra content that restores B = 5/7 | Open (P8) | |
 | P17 Step 8 (0 of 82) | Open (P9), tracked in the programme record | |
+
+## Chain binding
+
+This register is bound to the same chain as the programme's Reality Engine and overnight runs:
+
+- EKOS ToE authority `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`;
+- programme head `toe:gra-drive:reality-model:current-authority-reconstruction:20261210-v1`;
+- tightened route `TIGHTENED-ROUTE-20261208-v1`;
+- reconciliation record: EKOS checkpoint `toe-reconciliation-20261210-v2`.
+
+Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's 14 open obligations (R2 corrected selector, R3 corrected A, R3 independent B, EM63, R4, R5, R6 freeze, O22 zero refit, R7/EM55, O30, physical branch, P17 B0 source family realisation, REINF D6 margin, full native ToE).
