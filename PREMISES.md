@@ -115,3 +115,32 @@ This register is bound to the same chain as the programme's Reality Engine and o
 Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's 14 open obligations (R2 corrected selector, R3 corrected A, R3 independent B, EM63, R4, R5, R6 freeze, O22 zero refit, R7/EM55, O30, physical branch, P17 B0 source family realisation, REINF D6 margin, full native ToE).
 
 The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the 14 open obligations.
+
+## Native roots of the laws
+
+The laws above are postulates. The programme's aim is to derive each from the six conditions. `src/NativeLaws.lean` derives the native root of two of them, from A0 alone.
+
+| Law | Native root, proved from A0 | Where | What stays stated |
+|---|---|---|---|
+| L10, L18 arrow | Persistence S is one-directional: the record only grows; persistence both ways freezes it; wherever the record gains a mark, the reversed replay order violates S, so exactly one direction of the replay order carries S. The six conditions from birth admit a record that gains, so the arrow is not vacuous. This is the link from A0's replay order to a time direction | `record_monotone`, `two_way_frozen`, `growth_breaks_reversal`, `arrow_unique`, `dawn_birth`, `dawn_arrow` | Geometry, signature (1, 3) and the spacetime orientation |
+| The amendment (R, A, C, S from some replay on) | Under persistence from birth the record only grows, so separation, single-valuedness and finiteness can only be kept, never acquired: if they hold from some replay on, they held from birth. Completion F is the one condition that can arrive later | `R_hereditary`, `C_hereditary`, `A_hereditary`, `persistence_protects`, `F_not_hereditary` | Nothing: this is a theorem about A0 |
+| L2 statistics (exclusion half) | At a replay, R holds exactly when no mark is carried twice; C exactly when no possibility carries two marks; with C and F the occupied marks number exactly the possibilities. Under R, C and F every mark is a two-state mode, empty or occupied once | `R_iff_exclusion`, `C_iff_single`, `total_occupancy`, `exclusion` | The exchange sign (fermionic −1 rather than hard-core +1) |
+
+## The bridge law
+
+The laws that speak of anomalies, couplings, composite systems and content cannot be derived from A0, because A0 cannot express those terms. `src/Bridge.lean` replaces their separate postulates by one bridge law built on the six conditions:
+
+> **Bridge law.** Physical observables register physical configurations, and every such registration satisfies the six conditions at every replay, where a replay is a step of resolution (scale). Among admissible realisations, the realised one carries least burden.
+
+The bridge adds no condition; it says where the six apply. Each law then follows from one condition on one physical registration. The bridge is consistent (`bridge_consistent`) and not vacuous (`anomalous_breaks_coherence`).
+
+| Law | Registration | Condition | Theorem | Cited input |
+|---|---|---|---|---|
+| L0 gauge consistency | gauge orbit ↦ effective action | C | `coherence_iff_anomaly_free` | Anomalous shift of the effective action, coefficient the cubic charge sum (Wess–Zumino) |
+| L7 couplings (and L8's renormalisability) | coupling ↦ value in units of the scale | S | `persistence_iff_marginal` | [g] = (4 − D)/2, giving D = 4 |
+| L5 tomography | composite state ↦ local statistics | R | `separation_iff_local_tomography` | None: local tomography read as injectivity of local statistics |
+| L14 one coupling metric (and L11 at the unification replay) | unified interaction ↦ normalisation of each factor | C | `coherence_iff_one_metric` | sin²θ from the metric, as in L14 |
+| L6 minimality (and L15's fewest pieces) | admissible content ↦ its count | least burden | `three_families`, `least_burden_unique` | KM phase count; L15's certified scan |
+| All five at once | | | `bridge_implies` | |
+
+Still stated after the bridge: L1 to L4 (the carrier, the exchange sign, chirality, the typing), L9, L12, L13, L16, L17 (burden and readout definitions) and the geometry of L10 and L18. Their native roots, where proved, are in `NativeLaws.lean`.

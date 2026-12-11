@@ -1,0 +1,9 @@
+'ToE.Bridge.coherence_iff_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.persistence_iff_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.separation_iff_local_tomography' does not depend on any axioms
+'ToE.Bridge.coherence_iff_one_metric' does not depend on any axioms
+'ToE.Bridge.three_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.least_burden_unique' does not depend on any axioms
+'ToE.Bridge.bridge_implies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.bridge_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.anomalous_breaks_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
