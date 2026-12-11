@@ -15,7 +15,10 @@ carried at t + 1, never the converse. So
   (`growth_breaks_reversal`), so on any window containing a gain exactly one direction of the
   replay order satisfies S (`arrow_unique`);
 * the six conditions from birth admit a record that gains (`dawn_birth`, `dawn_gains`), so the
-  arrow is not vacuous.
+  arrow is not vacuous;
+* persistence protects separation, single-valuedness and finiteness: if they hold from some
+  replay on they held from birth (`persistence_protects`); completion F alone can arrive later
+  (`F_not_hereditary`).
 This links A0's replay order to a time direction; it does not give geometry, signature or the
 spacetime orientation of L10 and L18, which remain stated.
 
@@ -99,6 +102,43 @@ theorem dawn_gains : ¬ dawn.reg true true 0 ∧ dawn.reg true true 1 :=
 theorem dawn_arrow : ¬ ∀ t, t < 1 → SAt (rev dawn 1) t :=
   growth_breaks_reversal dawn 1 0 (le_refl 1) true true dawn_gains
 
+
+/-! ## What persistence protects
+
+Under persistence the record only grows, so a merge, a double mark or a mark in use, once
+present, stays. Hence separation, single-valuedness and finiteness can only be kept, never
+acquired: if they hold from some replay on, they held from birth. Completion F is the one
+snapshot condition that can arrive later (`dawn`). -/
+
+theorem R_hereditary (hS : Always (SAt s)) (t k : Nat) (h : RAt s (t + k)) : RAt s t :=
+  fun x y l hx hy => h x y l (record_monotone s hS k t x l hx) (record_monotone s hS k t y l hy)
+
+theorem C_hereditary (hS : Always (SAt s)) (t k : Nat) (h : CAt s (t + k)) : CAt s t :=
+  fun x l m hl hm => h x l m (record_monotone s hS k t x l hl) (record_monotone s hS k t x m hm)
+
+theorem A_hereditary (hS : Always (SAt s)) (t k : Nat) (h : AAt s (t + k)) : AAt s t := by
+  obtain ⟨L, hL⟩ := h
+  exact ⟨L, fun x l hx => hL x l (record_monotone s hS k t x l hx)⟩
+
+/-- With persistence from birth, eventual separation, single-valuedness and finiteness are
+separation, single-valuedness and finiteness from birth. -/
+theorem persistence_protects (hS : Always (SAt s)) :
+    (Eventually (RAt s) → Always (RAt s)) ∧ (Eventually (CAt s) → Always (CAt s)) ∧
+      (Eventually (AAt s) → Always (AAt s)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨N, hN⟩ t
+    exact R_hereditary s hS t N (hN (t + N) (Nat.le_add_left N t))
+  · rintro ⟨N, hN⟩ t
+    exact C_hereditary s hS t N (hN (t + N) (Nat.le_add_left N t))
+  · rintro ⟨N, hN⟩ t
+    exact A_hereditary s hS t N (hN (t + N) (Nat.le_add_left N t))
+
+/-- Completion is not protected: `dawn` is complete from replay 1 but not at replay 0. -/
+theorem F_not_hereditary : FAt dawn 1 ∧ ¬ FAt dawn 0 :=
+  ⟨fun x => ⟨x, le_refl 1, rfl⟩, fun h => by
+    obtain ⟨l, hl⟩ := h true
+    exact absurd hl.1 (by decide)⟩
+
 /-! ## Exclusion -/
 
 open Classical in
@@ -158,6 +198,8 @@ end ToE.NativeLaws
 #print axioms ToE.NativeLaws.arrow_unique
 #print axioms ToE.NativeLaws.dawn_birth
 #print axioms ToE.NativeLaws.dawn_arrow
+#print axioms ToE.NativeLaws.persistence_protects
+#print axioms ToE.NativeLaws.F_not_hereditary
 #print axioms ToE.NativeLaws.R_iff_exclusion
 #print axioms ToE.NativeLaws.C_iff_single
 #print axioms ToE.NativeLaws.total_occupancy
