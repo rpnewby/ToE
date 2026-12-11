@@ -115,3 +115,12 @@ This register is bound to the same chain as the programme's Reality Engine and o
 Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's 14 open obligations (R2 corrected selector, R3 corrected A, R3 independent B, EM63, R4, R5, R6 freeze, O22 zero refit, R7/EM55, O30, physical branch, P17 B0 source family realisation, REINF D6 margin, full native ToE).
 
 The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the 14 open obligations.
+
+## Native roots of the laws
+
+The laws above are postulates. The programme's aim is to derive each from the six conditions. `src/NativeLaws.lean` derives the native root of two of them, from A0 alone.
+
+| Law | Native root, proved from A0 | Where | What stays stated |
+|---|---|---|---|
+| L10, L18 arrow | Persistence S is one-directional: the record only grows; persistence both ways freezes it; wherever the record gains a mark, the reversed replay order violates S, so exactly one direction of the replay order carries S. The six conditions from birth admit a record that gains, so the arrow is not vacuous. This is the link from A0's replay order to a time direction | `record_monotone`, `two_way_frozen`, `growth_breaks_reversal`, `arrow_unique`, `dawn_birth`, `dawn_arrow` | Geometry, signature (1, 3) and the spacetime orientation |
+| L2 statistics (exclusion half) | At a replay, R holds exactly when no mark is carried twice; C exactly when no possibility carries two marks; with C and F the occupied marks number exactly the possibilities. Under R, C and F every mark is a two-state mode, empty or occupied once | `R_iff_exclusion`, `C_iff_single`, `total_occupancy`, `exclusion` | The exchange sign (fermionic −1 rather than hard-core +1) |
