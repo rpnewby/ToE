@@ -1,0 +1,13 @@
+'ToE.RoleSplit.single_replay_O' does not depend on any axioms
+'ToE.RoleSplit.single_replay_R' does not depend on any axioms
+'ToE.RoleSplit.single_replay_A' does not depend on any axioms
+'ToE.RoleSplit.single_replay_C' does not depend on any axioms
+'ToE.RoleSplit.single_replay_F' does not depend on any axioms
+'ToE.RoleSplit.S_not_single_replay' depends on axioms: [propext]
+'ToE.RoleSplit.image_determined_O' does not depend on any axioms
+'ToE.RoleSplit.image_determined_A' does not depend on any axioms
+'ToE.RoleSplit.R_not_image_determined' does not depend on any axioms
+'ToE.RoleSplit.C_not_image_determined' does not depend on any axioms
+'ToE.RoleSplit.F_not_image_determined' does not depend on any axioms
+'ToE.RoleSplit.structure_iff_embedding' depends on axioms: [Classical.choice]
+'ToE.RoleSplit.role_split' depends on axioms: [propext]
