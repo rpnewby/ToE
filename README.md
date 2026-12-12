@@ -30,6 +30,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | With exactly one Λ²F and one F*, two non-abelian blocks and one block of size ≥ 3, cubic anomaly freedom forces blocks {3, 2}; Λ²F ⊕ (N − 4)F* is anomaly-free for every N, so the single F* is what selects five | `dim_forced`, `general_family_anomaly_free` | `src/AnomalyForcesFive.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | Re-entry: an injective κ : Ω → Λ and an injective re-entry Λ → Ω force both to be bijections; with a spare mark no re-entry exists | `reentry_forces_bijection`, `no_reentry_if_spare_marks` | `src/TauReentry.lean` | propext, Classical.choice, Quot.sound | Genesis, τ |
 | Replay fixed point: with persistence and finite Ω, Λ the registration state stops changing and each later replay maps it to itself | `replay_state_stabilises`, `replay_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | R_ω, re-entry |
+| Finiteness A from the small change Δ₀ and completion F; with S and C the completed state is the fixed point | `finite_of_small_change`, `completion_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | A, R_ω |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
