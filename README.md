@@ -32,6 +32,10 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Replay fixed point: with persistence and finite Ω, Λ the registration state stops changing and each later replay maps it to itself | `replay_state_stabilises`, `replay_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | R_ω, re-entry |
 | Finiteness A from the small change Δ₀ and completion F; with S and C the completed state is the fixed point | `finite_of_small_change`, `completion_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | A, R_ω |
 | Spine join: at closure the counting κ are exactly the settled states of κ + σ (Birkhoff–von Neumann); κ self-action is a skew τ that vanishes there, so the completed registration is a zero of κ + τ + σ and a fixed point of ω | `exists_completed_zero`, `completed_unique_zero`, `tau_skew`, `completed_zero_full` | `src/SpineJoin.lean` | propext, Classical.choice, Quot.sound | κ, τ, σ, ω |
+| Re-entry derived: unused marks are invisible; at completion κ is a bijection onto issued marks, so ρ = κ⁻¹ exists and is unique | `reentry_exists`, `reentry_unique`, `restrict_R` | `src/ReentryDerived.lean` | propext, Classical.choice, Quot.sound | Re-entry, R_ω |
+| τ and U(1): κ self-action's group is the m-th roots of unity; U(1) itself is never realised on a finite set | `tau_embeds_in_circle`, `circle_not_in_tau` | `src/TauCircle.lean` | propext, Classical.choice, Quot.sound | τ, U(1)_Y |
+| Carrier patterns: exactly 20 of 32 truth patterns of (O, R, A, C, F) occur; each fails alone | `realisable_iff`, `card_allowed`, `each_fails_alone` | `src/CarrierPatterns.lean` | propext, Classical.choice, Quot.sound | P1, L1 |
+| ω exists: at closure the resolvent has exactly one image for 0 < λ < 1/2 (no Minty) | `resolvent_exists`, `spine_resolvent_exists` | `src/OmegaExists.lean` | propext, Classical.choice, Quot.sound | ω |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 

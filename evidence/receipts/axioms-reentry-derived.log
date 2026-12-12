@@ -1,0 +1,10 @@
+'ToE.ReentryDerived.restrict_O' does not depend on any axioms
+'ToE.ReentryDerived.restrict_R' does not depend on any axioms
+'ToE.ReentryDerived.restrict_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReentryDerived.restrict_C' does not depend on any axioms
+'ToE.ReentryDerived.restrict_F' does not depend on any axioms
+'ToE.ReentryDerived.restrict_S' does not depend on any axioms
+'ToE.ReentryDerived.reentry_at_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReentryDerived.reentry_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReentryDerived.reentry_unique' depends on axioms: [Quot.sound]
+'ToE.ReentryDerived.card_eq_at_completion' depends on axioms: [propext, Classical.choice, Quot.sound]

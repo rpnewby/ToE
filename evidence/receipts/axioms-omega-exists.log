@@ -1,0 +1,5 @@
+'ToE.OmegaExists.proj_nonexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.resolvent_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.K_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.tau_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.spine_resolvent_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
