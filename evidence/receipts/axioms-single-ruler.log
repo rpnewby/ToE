@@ -1,0 +1,2 @@
+'ToE.Bridge.single_ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.no_fundamental_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
