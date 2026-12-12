@@ -31,6 +31,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Re-entry: an injective κ : Ω → Λ and an injective re-entry Λ → Ω force both to be bijections; with a spare mark no re-entry exists | `reentry_forces_bijection`, `no_reentry_if_spare_marks` | `src/TauReentry.lean` | propext, Classical.choice, Quot.sound | Genesis, τ |
 | Replay fixed point: with persistence and finite Ω, Λ the registration state stops changing and each later replay maps it to itself | `replay_state_stabilises`, `replay_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | R_ω, re-entry |
 | Finiteness A from the small change Δ₀ and completion F; with S and C the completed state is the fixed point | `finite_of_small_change`, `completion_fixed_point` | `src/ReplayFixed.lean` | propext, Classical.choice, Quot.sound | A, R_ω |
+| Spine join: at closure the counting κ are exactly the settled states of κ + σ (Birkhoff–von Neumann); κ self-action is a skew τ that vanishes there, so the completed registration is a zero of κ + τ + σ and a fixed point of ω | `exists_completed_zero`, `completed_unique_zero`, `tau_skew`, `completed_zero_full` | `src/SpineJoin.lean` | propext, Classical.choice, Quot.sound | κ, τ, σ, ω |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
