@@ -1,0 +1,13 @@
+'ToE.ScaleSpaces.toSystem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.toSystem_C' does not depend on any axioms
+'ToE.ScaleSpaces.toSystem_F' does not depend on any axioms
+'ToE.ScaleSpaces.toSystem_history' does not depend on any axioms
+'ToE.ScaleSpaces.toSystem_not_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.toSystem_not_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.comap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.spacetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleSpaces.states' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -44,6 +44,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | F is separation from NULL; least burden then selects C, R and F | `separates_withNull_iff`, `least_with_null` | `src/NullSeparation.lean` | see receipt | F, starting conditions |
 | The continuum barrier: the six conditions on a registration force a finite domain (also in the history reading), so U(1) cannot be registered | `finite_of_RAF`, `finite_of_history`, `circle_unregistrable` | `src/ContinuumBarrier.lean` | see receipt | bridge, τ → U(1)_Y, L5, L10 |
 | The bridge's scale reading registers U(1): dyadic arcs satisfy O, A, C, F at every replay, refine across replays and separate in the limit; R and literal S fail at finite replays | `scale_refines`, `scale_history_separates`, `scale_not_R`, `scale_not_S` | `src/ScaleRegistration.lean` | see receipt | τ → U(1)_Y limit premise |
+| Scale registration of ℝ, ℝ⁴, ℂ and the pure states of ℂⁿ: A, C, F at every scale, separation by history; R and literal S fail on any continuum | `dyadic`, `pi`, `comap`, `spacetime`, `states`, `toSystem_not_R` | `src/ScaleSpaces.lean` | see receipt | L5, L10, L18 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
