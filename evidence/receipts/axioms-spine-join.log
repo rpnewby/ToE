@@ -1,0 +1,8 @@
+'ToE.SpineJoin.zero_linear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.exists_completed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.unique_zero_is_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.completed_unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.tau_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.tau_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.tau_vanishes_at_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.completed_zero_full' depends on axioms: [propext, Classical.choice, Quot.sound]

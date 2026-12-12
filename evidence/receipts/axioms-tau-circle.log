@@ -1,0 +1,4 @@
+'ToE.TauCircle.rootGen_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauCircle.tau_embeds_in_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauCircle.circle_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauCircle.circle_not_in_tau' depends on axioms: [propext, Classical.choice, Quot.sound]

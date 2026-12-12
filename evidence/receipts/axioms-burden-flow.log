@@ -1,0 +1,5 @@
+'ToE.BurdenFlow.coord_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFlow.flow_transfer_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFlow.burden_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFlow.total_burden_conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFlow.closure_burden_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

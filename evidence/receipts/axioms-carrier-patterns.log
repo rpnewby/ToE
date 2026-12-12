@@ -1,0 +1,6 @@
+'ToE.CarrierPatterns.notO_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.notO_C_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.notO_notF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.realisable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.card_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.each_fails_alone' does not depend on any axioms
