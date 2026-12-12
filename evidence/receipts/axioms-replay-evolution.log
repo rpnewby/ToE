@@ -1,0 +1,4 @@
+'ToE.ReplayEvolution.resolvent_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayEvolution.resolvent_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayEvolution.replay_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayEvolution.scale_limit_conserves' depends on axioms: [propext, Classical.choice, Quot.sound]

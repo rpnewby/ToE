@@ -1,0 +1,5 @@
+'ToE.ContinuumBarrier.finite_of_RAF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ContinuumBarrier.persist' does not depend on any axioms
+'ToE.ContinuumBarrier.finite_of_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ContinuumBarrier.circle_unregistrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ContinuumBarrier.circle_unregistrable_history' depends on axioms: [propext, Classical.choice, Quot.sound]
