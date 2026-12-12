@@ -39,6 +39,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | L12 from τ: transfers through the skew τ are antisymmetric and sum to zero | `transfer_antisymm`, `transfer_balance` | `src/TransferBalance.lean` | propext, Classical.choice, Quot.sound | L12, L17 |
 | L17 from τ: along ẋ = τx the burden x_q² changes only by antisymmetric transfers; total burden is conserved | `burden_transfer`, `total_burden_conserved` | `src/BurdenFlow.lean` | propext, Classical.choice, Quot.sound | L17, L12 |
 | L9 from τ: a conserved weighted burden has equal weights on τ-coupled components, so Υ = ΔM + ΔX + ΔE | `weights_equal_of_coupled`, `three_component_weights` | `src/BurdenSymmetry.lean` | propext, Classical.choice, Quot.sound | L9 |
+| L10 from the arrow: a record growing along every timelike direction, at a linear rate, orients the cone, so p = 1 | `arrow_orientation`, `arrow_signature` | `src/ArrowSignature.lean` | propext, Classical.choice, Quot.sound | L10, L18 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
