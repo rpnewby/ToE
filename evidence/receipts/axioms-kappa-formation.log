@@ -1,0 +1,3 @@
+'ToE.KappaFormation.kappa_formation' depends on axioms: [propext, Classical.choice]
+'ToE.KappaFormation.kappa_countable' depends on axioms: [propext, Classical.choice]
+'ToE.KappaFormation.same_kappa_different_origins' does not depend on any axioms
