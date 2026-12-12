@@ -37,6 +37,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Carrier patterns: exactly 20 of 32 truth patterns of (O, R, A, C, F) occur; each fails alone | `realisable_iff`, `card_allowed`, `each_fails_alone` | `src/CarrierPatterns.lean` | propext, Classical.choice, Quot.sound | P1, L1 |
 | ω exists: at closure the resolvent has exactly one image for 0 < λ < 1/2 (no Minty) | `resolvent_exists`, `spine_resolvent_exists` | `src/OmegaExists.lean` | propext, Classical.choice, Quot.sound | ω |
 | L12 from τ: transfers through the skew τ are antisymmetric and sum to zero | `transfer_antisymm`, `transfer_balance` | `src/TransferBalance.lean` | propext, Classical.choice, Quot.sound | L12, L17 |
+| L17 from τ: along ẋ = τx the burden x_q² changes only by antisymmetric transfers; total burden is conserved | `burden_transfer`, `total_burden_conserved` | `src/BurdenFlow.lean` | propext, Classical.choice, Quot.sound | L17, L12 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
