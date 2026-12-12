@@ -1,0 +1,4 @@
+'ToE.TransferBalance.skew_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TransferBalance.transfer_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TransferBalance.transfer_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TransferBalance.transfer_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
