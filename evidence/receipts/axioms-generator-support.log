@@ -1,0 +1,5 @@
+'ToE.GeneratorSupport.directed_difference_iff_O' does not depend on any axioms
+'ToE.GeneratorSupport.nontrivial_action_iff_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GeneratorSupport.substrate_of_O' does not depend on any axioms
+'ToE.GeneratorSupport.substrate_not_imp_O' does not depend on any axioms
+'ToE.GeneratorSupport.grain_iff_A' does not depend on any axioms

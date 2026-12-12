@@ -124,6 +124,11 @@ The six generators are described in three places: the EKOS ToE records, the GM m
 - "Terminal realised form" and "unique fixed-point selection" (ToE F₀; GM S₀; ToE S₀ "retains one survivor") are completion. With persistence and single-valuedness, completion at a replay gives a total registration that is a fixed point from then on (`terminal_form_of_completion`). A total fixed point is completion (`completion_of_terminal_form`). The fixed point is unique (`terminal_form_unique`).
 - "Replay and recoverability" (ToE R₀) is separation: possibilities can be decoded from their marks exactly when registration separates (`recoverable_iff_separation`).
 - "Containment and composability" (ToE C₀) is single-valuedness: single-valued registrations compose (`single_valued_compose`), and without it composition can fail (`compose_needs_single_valued`).
+- "Directed difference and nontrivial admissible action" (ToE A₀) is O, not A: an asymmetric relation on the possibilities exists exactly when there are two of them (`directed_difference_iff_O`), and so does a nontrivial permutation (`nontrivial_action_iff_O`). `src/GeneratorSupport.lean`.
+- "A continuing substrate or persistence domain" (ToE Ω₀) is strictly weaker than O: O gives an inhabited domain (`substrate_of_O`), and the formal setting keeps one domain across every replay, but one possibility is a substrate without O (`substrate_not_imp_O`).
+- "Admissibility grain" (GM A₀) is A (`grain_iff_A`, definitional).
+
+So under the ToE texts O is carried by A₀, Ω₀ adds only an inhabited continuing domain that the formal setting builds in, and finiteness A has no ToE generator text: it comes only from the GM text of A₀. Under the GM texts, A₀ is A. No theorem changes; only the generator name each predicate carries.
 
 So both letterings name the same six predicates. Every theorem is about the predicates, so none changes. Only the names in `role_split` move: under the GM letters the cross-replay condition is F₀ and completion is S₀.
 
