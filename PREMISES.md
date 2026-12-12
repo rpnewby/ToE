@@ -146,6 +146,10 @@ The 3 + 2 + 1 typing (R, F, C dynamical; O, A support; S selector) was recorded 
 
 `src/TauSelfAction.lean` reads the owner definition "τ is κ self-action" as κ iterated on itself, which needs κ to map possibilities to possibilities (re-entry). On a finite set an injective self-map is a bijection (`tau_bijective`), some iterate is the identity (`tau_periodic`), and all iterates commute (`tau_abelian`): κ self-action generates a cyclic, hence abelian, group. So τ alone can realise only an abelian gauge factor; of the three factors it can match only U(1), which agrees with the recorded assignment τ → U(1)_Y and excludes τ → SU(3) and τ → SU(2). Stays open: that self-action is iteration of κ as a self-map, and the passage from the cyclic Z_n to the continuous U(1). Bears on: RTP_UPPER_LINKS (τ link).
 
+## One ruler
+
+`src/SingleRuler.lean` derives the Single Ruler law (owner statement, 10 Dec) from the bridge clause on S. A family of nonzero couplings all persist across replays exactly when every one is dimensionless (`single_ruler`), so no persistent coupling carries a scale of its own and the only dimensionful quantity is the replay step, ℓ₀. A nonzero mass-squared parameter does not persist (`no_fundamental_mass`): there is no fundamental mass scale, and every mass, the Higgs scale included (REC_G01), must come out of ℓ₀ with no fitted dimensionful parameter. Stays a reading: the bridge's registration of a coupling by its value in scale units. Bears on: RTP_SINGLE_RULER.
+
 ## Coupling dimensions
 
 `src/Dimension.lean` removes the citation [g] = (4 − D)/2 from L7: by power counting with a dimensionless action, the gauge coupling has dimension (4 − D)/2 (`gauge_coupling_dimension`), the Yukawa coupling (4 − D)/2 (`yukawa_dimension`) and the quartic 4 − D (`quartic_dimension`); all three are dimensionless exactly when D = 4 (`all_marginal_iff_four`). With the bridge clause on S (persistent couplings are marginal) this gives D = 4. The inputs are the definitions of dimensional analysis (derivatives carry dimension 1, the action is dimensionless). Stays open under P7: that D counts spacetime dimensions, and the signature.
