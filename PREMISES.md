@@ -146,9 +146,9 @@ The 3 + 2 + 1 typing (R, F, C dynamical; O, A support; S selector) was recorded 
 
 `src/TauSelfAction.lean` reads the owner definition "τ is κ self-action" as κ iterated on itself, which needs κ to map possibilities to possibilities (re-entry). On a finite set an injective self-map is a bijection (`tau_bijective`), some iterate is the identity (`tau_periodic`), and all iterates commute (`tau_abelian`): κ self-action generates a cyclic, hence abelian, group. So τ alone can realise only an abelian gauge factor; of the three factors it can match only U(1), which agrees with the recorded assignment τ → U(1)_Y and excludes τ → SU(3) and τ → SU(2). Stays open: that self-action is iteration of κ as a self-map, and the passage from the cyclic Z_n to the continuous U(1). Bears on: RTP_UPPER_LINKS (τ link).
 
-## One ruler
+## Toward one ruler (conditional)
 
-`src/SingleRuler.lean` derives the Single Ruler law (owner statement, 10 Dec) from the bridge clause on S. A family of nonzero couplings all persist across replays exactly when every one is dimensionless (`single_ruler`), so no persistent coupling carries a scale of its own and the only dimensionful quantity is the replay step, ℓ₀. A nonzero mass-squared parameter does not persist (`no_fundamental_mass`): there is no fundamental mass scale, and every mass, the Higgs scale included (REC_G01), must come out of ℓ₀ with no fitted dimensionful parameter. Stays a reading: the bridge's registration of a coupling by its value in scale units. Bears on: RTP_SINGLE_RULER.
+`src/SingleRuler.lean` supplies the step to the Single Ruler law (owner statement, 10 Dec) from the bridge clause on S, conditionally. A given family of nonzero couplings all persist exactly when every one is dimensionless (`single_ruler`), and a nonzero mass-squared parameter registered this way does not persist (`no_fundamental_mass`). If (1) every dimensionful parameter of the theory is registered as a coupling in this way and (2) the replay step is a dimensionful scale ℓ₀, then ℓ₀ is the only scale and no mass, the Higgs scale included (REC_G01), can enter as a fundamental parameter. Neither premise is proved, so RTP_SINGLE_RULER stays open; what remains is a scale model establishing (1) and (2).
 
 ## Coupling dimensions
 
