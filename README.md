@@ -40,6 +40,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | L17 from τ: along ẋ = τx the burden x_q² changes only by antisymmetric transfers; total burden is conserved | `burden_transfer`, `total_burden_conserved` | `src/BurdenFlow.lean` | propext, Classical.choice, Quot.sound | L17, L12 |
 | L9 from τ: a conserved weighted burden has equal weights on τ-coupled components, so Υ = ΔM + ΔX + ΔE | `weights_equal_of_coupled`, `three_component_weights` | `src/BurdenSymmetry.lean` | propext, Classical.choice, Quot.sound | L9 |
 | Drop-one classification: without S no settling; without R no separation; without C no count; without F an unrecorded possibility; without A a coherent infinite structure; without O a point | `drop_S`, `drop_R`, `drop_C`, `drop_F`, `drop_A`, `drop_O` | `src/GeneratorDrops.lean` | see receipt | GEN1C |
+| Least record burden with separation and F is an injective count (selects C and R); without F the minimum leaves one possibility unrecorded; A is presupposed | `least_is_kappa`, `burden_ge_pred`, `unrecorded_attains` | `src/RecordBurden.lean` | see receipt | bridge least burden |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
