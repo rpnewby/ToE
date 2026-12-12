@@ -138,7 +138,8 @@ theorem structure_iff_embedding (s : System) (t : Nat) :
     · intro a b hab
       have ha := Classical.choose_spec (hF a)
       have hb := Classical.choose_spec (hF b)
-      rw [hab] at ha
+      have hab' : Classical.choose (hF a) = Classical.choose (hF b) := hab
+      rw [hab'] at ha
       exact hR a b _ ha hb
     · intro x l
       constructor
