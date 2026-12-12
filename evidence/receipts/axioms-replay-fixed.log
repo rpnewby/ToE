@@ -1,0 +1,3 @@
+'ToE.ReplayFixed.state_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayFixed.replay_state_stabilises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayFixed.replay_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
