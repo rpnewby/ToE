@@ -43,6 +43,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Least record burden with separation and F is an injective count (selects C and R); without F the minimum leaves one possibility unrecorded; A is presupposed | `least_is_kappa`, `burden_ge_pred`, `unrecorded_attains` | `src/RecordBurden.lean` | see receipt | bridge least burden |
 | F is separation from NULL; least burden then selects C, R and F | `separates_withNull_iff`, `least_with_null` | `src/NullSeparation.lean` | see receipt | F, starting conditions |
 | The continuum barrier: the six conditions on a registration force a finite domain (also in the history reading), so U(1) cannot be registered | `finite_of_RAF`, `finite_of_history`, `circle_unregistrable` | `src/ContinuumBarrier.lean` | see receipt | bridge, τ → U(1)_Y, L5, L10 |
+| The bridge's scale reading registers U(1): dyadic arcs satisfy O, A, C, F at every replay, refine across replays and separate in the limit; R and literal S fail at finite replays | `scale_refines`, `scale_history_separates`, `scale_not_R`, `scale_not_S` | `src/ScaleRegistration.lean` | see receipt | τ → U(1)_Y limit premise |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
