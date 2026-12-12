@@ -28,6 +28,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Single unweighted trace over F gives sin²θ = 3/8 | `weak_angle_three_eighths` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | Neutral Yukawa couplings force the scalar charge 3 | `higgs_charge_forced` | `src/FamilyCharges.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | With exactly one Λ²F and one F*, two non-abelian blocks and one block of size ≥ 3, cubic anomaly freedom forces blocks {3, 2}; Λ²F ⊕ (N − 4)F* is anomaly-free for every N, so the single F* is what selects five | `dim_forced`, `general_family_anomaly_free` | `src/AnomalyForcesFive.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
+| Re-entry: an injective κ : Ω → Λ and an injective re-entry Λ → Ω force both to be bijections; with a spare mark no re-entry exists | `reentry_forces_bijection`, `no_reentry_if_spare_marks` | `src/TauReentry.lean` | propext, Classical.choice, Quot.sound | Genesis, τ |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
@@ -53,7 +54,7 @@ The script checks the source hashes, fetches the Mathlib cache, builds everythin
 
 - **Original build.** 8 December 2026, Lean 4.34.1, kernel binary SHA-256 `e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550`. The build receipts and axiom logs are in `evidence/receipts/`.
 - **Source hashes.** `evidence/SOURCE-SHA256SUMS.txt` lists the files in `src/`. They are byte-identical to the archived originals listed in `evidence/ARCHIVE-SHA256SUMS.txt`.
-- **Governing record.** EKOS ToE authority, commit `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`, receipt `AUTH-RECEIPT-TOE-f6e2f600`.
+- **Governing record.** At the original build: EKOS ToE authority, commit `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`, receipt `AUTH-RECEIPT-TOE-f6e2f600`. Current: `PG-AUTH-TOE-3a7c209120a3202e-e3af3163` (11 Dec 2026), as bound in [PREMISES.md](PREMISES.md).
 - **Original receipts note.** The first compiles ran on the author's machine with the pinned toolchain, outside the programme's proof worker. This repository's build script and CI exist to make that rebuild independent.
 
 ## Still to come

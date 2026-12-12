@@ -9,7 +9,7 @@ null-separating realised norm of the burden triple (Δ_M, Δ_X, Δ_E); the state
 symmetric and unit-normalised. With the burden family read as the residuals of C, R and F
 (`BurdenFamily.lean`), on a finite set of possibilities:
 
-* `upsilon`: the unit-normalised count, |Δ_M| + |Δ_X| + |Δ_E| (pairs counted ordered for Δ_X).
+* `upsilonCount`: the unit-normalised count, |Δ_M| + |Δ_X| + |Δ_E| (pairs counted ordered for Δ_X).
 * `upsilon_eq_E`: with persistence from birth and C, R from some replay on, Υ = |Δ_E| at every replay.
 * `upsilon_antitone`: with persistence, |Δ_E| never increases, so Υ never increases along a history.
 * `upsilon_zero_iff_kappa`: in that regime Υ = 0 at a replay exactly when the registration there is an
@@ -34,10 +34,10 @@ noncomputable def cardM (t : Nat) : ℕ := (Finset.univ.filter fun x => resM s t
 noncomputable def cardX (t : Nat) : ℕ :=
   (Finset.univ.filter fun p : s.Ω × s.Ω => resX s t p.1 p.2).card
 
-noncomputable def upsilon (t : Nat) : ℕ := cardM s t + cardX s t + cardE s t
+noncomputable def upsilonCount (t : Nat) : ℕ := cardM s t + cardX s t + cardE s t
 
 theorem upsilon_eq_E (hS : Always (SAt s)) (hC : Eventually (CAt s)) (hR : Eventually (RAt s))
-    (t : Nat) : upsilon s t = cardE s t := by
+    (t : Nat) : upsilonCount s t = cardE s t := by
   obtain ⟨hM, hX⟩ := only_E_under_birth_persistence s hS hC hR t
   have h1 : cardM s t = 0 := by
     simp only [cardM, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
@@ -45,7 +45,7 @@ theorem upsilon_eq_E (hS : Always (SAt s)) (hC : Eventually (CAt s)) (hR : Event
   have h2 : cardX s t = 0 := by
     simp only [cardX, Finset.card_eq_zero, Finset.filter_eq_empty_iff]
     exact fun p _ => hX p.1 p.2
-  simp [upsilon, h1, h2]
+  simp [upsilonCount, h1, h2]
 
 theorem cardE_antitone (hS : Always (SAt s)) (t : Nat) : cardE s (t + 1) ≤ cardE s t := by
   apply Finset.card_le_card
@@ -54,13 +54,13 @@ theorem cardE_antitone (hS : Always (SAt s)) (t : Nat) : cardE s (t + 1) ≤ car
   exact resE_shrinks s (hS t) x hx
 
 theorem upsilon_antitone (hS : Always (SAt s)) (hC : Eventually (CAt s)) (hR : Eventually (RAt s))
-    (t : Nat) : upsilon s (t + 1) ≤ upsilon s t := by
+    (t : Nat) : upsilonCount s (t + 1) ≤ upsilonCount s t := by
   rw [upsilon_eq_E s hS hC hR, upsilon_eq_E s hS hC hR]
   exact cardE_antitone s hS t
 
 theorem upsilon_zero_iff_kappa (hS : Always (SAt s)) (hC : Eventually (CAt s))
     (hR : Eventually (RAt s)) (t : Nat) :
-    upsilon s t = 0 ↔
+    upsilonCount s t = 0 ↔
       ∃ κ : s.Ω → s.Λ, (∀ a b, κ a = κ b → a = b) ∧ ∀ x l, s.reg x l t ↔ κ x = l := by
   rw [upsilon_eq_E s hS hC hR, ← burden_zero_iff_kappa s t]
   obtain ⟨hM, hX⟩ := only_E_under_birth_persistence s hS hC hR t

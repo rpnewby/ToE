@@ -108,7 +108,7 @@ Premise to law, with what remains open:
 This register is bound to the same chain as the programme's Reality Engine and overnight runs:
 
 - EKOS ToE authority `PG-AUTH-TOE-3a7c209120a3202e-e3af3163` (11 Dec 2026 20:04; previously `PG-AUTH-TOE-c70acf61cda49203-272aa0bd`), GM authority `PG-AUTH-GM-b23f761a5b265584-e3af3163`;
-- programme head `toe:gra-drive:reality-model:rec-source-binding:20261212-v1` (12 Dec 2026; carries the 21 reconciliation-register obligations approved 11 Dec);
+- programme head `toe:gra-drive:reality-model:ruling-to-proof:20261212-v1` (12 Dec 2026; carries the 21 reconciliation-register obligations approved 11 Dec and the 15 ruling-to-proof obligations of 12 Dec; previously `rec-source-binding:20261212-v1`);
 - tightened route `TIGHTENED-ROUTE-20261208-v1`;
 - reconciliation record: EKOS checkpoint `toe-reconciliation-20261212-v1`.
 
@@ -145,6 +145,8 @@ The 3 + 2 + 1 typing (R, F, C dynamical; O, A support; S selector) was recorded 
 ## τ as κ self-action
 
 `src/TauSelfAction.lean` reads the owner definition "τ is κ self-action" as κ iterated on itself, which needs κ to map possibilities to possibilities (re-entry). On a finite set an injective self-map is a bijection (`tau_bijective`), some iterate is the identity (`tau_periodic`), and all iterates commute (`tau_abelian`): κ self-action generates a cyclic, hence abelian, group. So τ alone can realise only an abelian gauge factor; of the three factors it can match only U(1), which agrees with the recorded assignment τ → U(1)_Y and excludes τ → SU(3) and τ → SU(2). Stays open: that self-action is iteration of κ as a self-map, and the passage from the cyclic Z_n to the continuous U(1). Bears on: RTP_UPPER_LINKS (τ link).
+
+Re-entry (the type gap). κ maps possibilities to marks (Ω → Λ), while `TauSelfAction` needs a self-map of Ω, so it presupposes a re-entry map from marks back to possibilities. `src/TauReentry.lean` makes re-entry an explicit hypothesis ρ : Λ → Ω: with ρ injective, ρ ∘ κ is an injective self-map and the τ results apply (`reentry_selfmap_injective`, `reentry_tau_abelian`). On finite sets an injective κ and an injective re-entry force both to be bijections (`reentry_forces_bijection`), and if κ leaves any mark unused no injective re-entry exists (`no_reentry_if_spare_marks`). So τ as κ self-action requires κ to use every mark: marks and possibilities are equinumerous at closure. Stays open: which ρ is physical, and the definitions of σ, ω and R_ω, which no source supplies.
 
 ## Υ, the realised norm
 
