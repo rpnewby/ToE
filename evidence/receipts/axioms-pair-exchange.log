@@ -1,0 +1,4 @@
+'ToE.PairExchange.exchange_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PairExchange.pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PairExchange.no_bosonic_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PairExchange.exchange_sign_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
