@@ -38,6 +38,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | ω exists: at closure the resolvent has exactly one image for 0 < λ < 1/2 (no Minty) | `resolvent_exists`, `spine_resolvent_exists` | `src/OmegaExists.lean` | propext, Classical.choice, Quot.sound | ω |
 | L12 from τ: transfers through the skew τ are antisymmetric and sum to zero | `transfer_antisymm`, `transfer_balance` | `src/TransferBalance.lean` | propext, Classical.choice, Quot.sound | L12, L17 |
 | L17 from τ: along ẋ = τx the burden x_q² changes only by antisymmetric transfers; total burden is conserved | `burden_transfer`, `total_burden_conserved` | `src/BurdenFlow.lean` | propext, Classical.choice, Quot.sound | L17, L12 |
+| L9 from τ: a conserved weighted burden has equal weights on τ-coupled components, so Υ = ΔM + ΔX + ΔE | `weights_equal_of_coupled`, `three_component_weights` | `src/BurdenSymmetry.lean` | propext, Classical.choice, Quot.sound | L9 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 

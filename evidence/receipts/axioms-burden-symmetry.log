@@ -1,0 +1,4 @@
+'ToE.BurdenSymmetry.coupled_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenSymmetry.weights_equal_of_coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenSymmetry.weights_equal_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenSymmetry.three_component_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
