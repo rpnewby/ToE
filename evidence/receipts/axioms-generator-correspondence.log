@@ -1,0 +1,7 @@
+'ToE.GeneratorCorrespondence.continuation_iff_persistence' depends on axioms: [propext]
+'ToE.GeneratorCorrespondence.terminal_form_of_completion' depends on axioms: [propext]
+'ToE.GeneratorCorrespondence.completion_of_terminal_form' does not depend on any axioms
+'ToE.GeneratorCorrespondence.terminal_form_unique' depends on axioms: [propext]
+'ToE.GeneratorCorrespondence.recoverable_iff_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GeneratorCorrespondence.single_valued_compose' does not depend on any axioms
+'ToE.GeneratorCorrespondence.compose_needs_single_valued' does not depend on any axioms

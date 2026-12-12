@@ -116,6 +116,19 @@ Every proof added here should name the programme obligation or open premise it b
 
 The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the programme's unclosed obligations.
 
+## The generator texts and the formal conditions
+
+The six generators are described in three places: the EKOS ToE records, the GM meanings (owner note, 20 Oct 2026) and the formal conditions used here. Their letters disagree: GM calls continuation F₀ and fixed-point selection S₀, while the formal file calls persistence S and completion F. `src/GeneratorCorrespondence.lean` states each text as its own predicate, without the formal letters, and proves which condition it is.
+
+- "Ordered lawful continuation" (GM F₀; ToE S₀ "fixation") is persistence at every replay (`continuation_iff_persistence`).
+- "Terminal realised form" and "unique fixed-point selection" (ToE F₀; GM S₀; ToE S₀ "retains one survivor") are completion. With persistence and single-valuedness, completion at a replay gives a total registration that is a fixed point from then on (`terminal_form_of_completion`). A total fixed point is completion (`completion_of_terminal_form`). The fixed point is unique (`terminal_form_unique`).
+- "Replay and recoverability" (ToE R₀) is separation: possibilities can be decoded from their marks exactly when registration separates (`recoverable_iff_separation`).
+- "Containment and composability" (ToE C₀) is single-valuedness: single-valued registrations compose (`single_valued_compose`), and without it composition can fail (`compose_needs_single_valued`).
+
+So both letterings name the same six predicates. Every theorem is about the predicates, so none changes. Only the names in `role_split` move: under the GM letters the cross-replay condition is F₀ and completion is S₀.
+
+Not matched: the ToE Ω₀ text ("a continuing substrate") gives a non-empty continuing domain, not two possibilities. The two possibilities come from the requirement that something differs from nothing. The ToE A₀ text ("directed difference") is a theorem about persistence (`arrow_unique`), not the finite grain. The GM texts for Ω₀ (support possibility) and A₀ (admissibility grain) match O and A.
+
 ## Native roots of the laws
 
 The laws above are postulates. The programme's aim is to derive each from the six conditions. `src/NativeLaws.lean` derives the native root of two of them, from A0 alone.
