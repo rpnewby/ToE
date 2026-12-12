@@ -60,6 +60,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | NULL and O: the ¬O models are the empty system and a registered point, not NULL; NULL is closed under conservative generation; O for the world with NULL is exactly existence, which the other five cannot supply | `classify_notO_five`, `null_closed_gen`, `condO_withNull_iff`, `O3_main`, `nonempty_not_derivable` | `src/NullAndO.lean` | see receipt | step 0, O1–O3 |
 | The scale bridge's structural clauses from re-entry: depth-t future readouts give A, C, F per scale, S as refinement and R in the limit; counts are unit-independent; the scale form is the strongest consistent form | `Tower.reentry_bridge`, `ratio_relabel`, `relabel_of_same_kernels`, `not_R_at_scale` | `src/BridgeFromReentry.lean` | see receipt | bridge, B1–B3 |
 | The carrier count without Standard Model input: 20 single-replay statuses are realised, so two-state modes keeping them apart number at least five, and five suffice | `realised_iff_ok`, `card_realised`, `lower_bound`, `nstar_eq_five` | `src/CarrierDistinctions.lean` | see receipt | L1, step 14 |
+| One parity sector of Λ•(ℂ³ ⊕ ℂ²) is exactly one family with ν^c, anomaly-free; the other is its conjugate; bilinear dynamics keeps irreducible matter in one sector; Y is unique given 3 + 2 | `even_sector_is_one_family`, `anomaly_mixed`, `matter_one_sector_dGamma`, `Y_unique` | `src/ParitySector.lean` | see receipt | L3, L14 |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
