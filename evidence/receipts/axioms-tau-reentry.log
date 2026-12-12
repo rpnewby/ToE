@@ -1,0 +1,4 @@
+'ToE.TauReentry.reentry_selfmap_injective' does not depend on any axioms
+'ToE.TauReentry.reentry_tau_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauReentry.reentry_forces_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauReentry.no_reentry_if_spare_marks' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -108,13 +108,31 @@ Premise to law, with what remains open:
 This register is bound to the same chain as the programme's Reality Engine and overnight runs:
 
 - EKOS ToE authority `PG-AUTH-TOE-3a7c209120a3202e-e3af3163` (11 Dec 2026 20:04; previously `PG-AUTH-TOE-c70acf61cda49203-272aa0bd`), GM authority `PG-AUTH-GM-b23f761a5b265584-e3af3163`;
-- programme head `toe:gra-drive:reality-model:rec-source-binding:20261212-v1` (12 Dec 2026; carries the 21 reconciliation-register obligations approved 11 Dec);
+- programme head `toe:gra-drive:reality-model:ruling-to-proof:20261212-v1` (12 Dec 2026; carries the 21 reconciliation-register obligations approved 11 Dec and the 15 ruling-to-proof obligations of 12 Dec; previously `rec-source-binding:20261212-v1`);
 - tightened route `TIGHTENED-ROUTE-20261208-v1`;
 - reconciliation record: EKOS checkpoint `toe-reconciliation-20261212-v1`.
 
 Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's unclosed obligations. On 12 Dec 2026 the programme carries 35 (28 open, 7 blocked on the owner), of which 21 are reconciliation-register items (REC_C01 to REC_H05); the full list, with states, is the programme head named above.
 
 The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the programme's unclosed obligations.
+
+## The generator texts and the formal conditions
+
+The six generators are described in three places: the EKOS ToE records, the GM meanings (owner note, 20 Oct 2026) and the formal conditions used here. Their letters disagree: GM calls continuation F₀ and fixed-point selection S₀, while the formal file calls persistence S and completion F. `src/GeneratorCorrespondence.lean` states each text as its own predicate, without the formal letters, and proves which condition it is.
+
+- "Ordered lawful continuation" (GM F₀; ToE S₀ "fixation") is persistence at every replay (`continuation_iff_persistence`).
+- "Terminal realised form" and "unique fixed-point selection" (ToE F₀; GM S₀; ToE S₀ "retains one survivor") are completion. With persistence and single-valuedness, completion at a replay gives a total registration that is a fixed point from then on (`terminal_form_of_completion`). A total fixed point is completion (`completion_of_terminal_form`). The fixed point is unique (`terminal_form_unique`).
+- "Replay and recoverability" (ToE R₀) is separation: possibilities can be decoded from their marks exactly when registration separates (`recoverable_iff_separation`).
+- "Containment and composability" (ToE C₀) is single-valuedness: single-valued registrations compose (`single_valued_compose`), and without it composition can fail (`compose_needs_single_valued`).
+- "Directed difference and nontrivial admissible action" (ToE A₀) is O, not A: an asymmetric relation on the possibilities exists exactly when there are two of them (`directed_difference_iff_O`), and so does a nontrivial permutation (`nontrivial_action_iff_O`). `src/GeneratorSupport.lean`.
+- "A continuing substrate or persistence domain" (ToE Ω₀) is strictly weaker than O: O gives an inhabited domain (`substrate_of_O`), and the formal setting keeps one domain across every replay, but one possibility is a substrate without O (`substrate_not_imp_O`).
+- "Admissibility grain" (GM A₀) is A (`grain_iff_A`, definitional).
+
+So under the ToE texts O is carried by A₀, Ω₀ adds only an inhabited continuing domain that the formal setting builds in, and finiteness A has no ToE generator text: it comes only from the GM text of A₀. Under the GM texts, A₀ is A. No theorem changes; only the generator name each predicate carries.
+
+So both letterings name the same six predicates. Every theorem is about the predicates, so none changes. Only the names in `role_split` move: under the GM letters the cross-replay condition is F₀ and completion is S₀.
+
+Not matched: the ToE Ω₀ text ("a continuing substrate") gives a non-empty continuing domain, not two possibilities. The two possibilities come from the requirement that something differs from nothing. The ToE A₀ text ("directed difference") is a theorem about persistence (`arrow_unique`), not the finite grain. The GM texts for Ω₀ (support possibility) and A₀ (admissibility grain) match O and A.
 
 ## Native roots of the laws
 
@@ -146,9 +164,15 @@ The 3 + 2 + 1 typing (R, F, C dynamical; O, A support; S selector) was recorded 
 
 `src/TauSelfAction.lean` reads the owner definition "τ is κ self-action" as κ iterated on itself, which needs κ to map possibilities to possibilities (re-entry). On a finite set an injective self-map is a bijection (`tau_bijective`), some iterate is the identity (`tau_periodic`), and all iterates commute (`tau_abelian`): κ self-action generates a cyclic, hence abelian, group. So τ alone can realise only an abelian gauge factor; of the three factors it can match only U(1), which agrees with the recorded assignment τ → U(1)_Y and excludes τ → SU(3) and τ → SU(2). Stays open: that self-action is iteration of κ as a self-map, and the passage from the cyclic Z_n to the continuous U(1). Bears on: RTP_UPPER_LINKS (τ link).
 
+Re-entry (the type gap). κ maps possibilities to marks (Ω → Λ), while `TauSelfAction` needs a self-map of Ω, so it presupposes a re-entry map from marks back to possibilities. `src/TauReentry.lean` makes re-entry an explicit hypothesis ρ : Λ → Ω: with ρ injective, ρ ∘ κ is an injective self-map and the τ results apply (`reentry_selfmap_injective`, `reentry_tau_abelian`). On finite sets an injective κ and an injective re-entry force both to be bijections (`reentry_forces_bijection`), and if κ leaves any mark unused no injective re-entry exists (`no_reentry_if_spare_marks`). So τ as κ self-action requires κ to use every mark: marks and possibilities are equinumerous at closure. Stays open: which ρ is physical, and the definitions of σ, ω and R_ω, which no source supplies.
+
 ## Υ, the realised norm
 
 `src/Upsilon.lean` takes Υ as the unit-normalised count |Δ_M| + |Δ_X| + |Δ_E| of the burden residuals on a finite set of possibilities. With persistence from birth and C, R from some replay on, Υ equals |Δ_E| at every replay (`upsilon_eq_E`), never increases along a history (`upsilon_antitone`), and is zero exactly when the registration is an injective κ (`upsilon_zero_iff_kappa`): a null-separating Lyapunov function that reaches zero at closure. In that regime only Δ_E is ever nonzero, so L9's linear symmetric weights are not tested there: any null-separating increasing function of the counts has the same zero set and ordering. The weights matter only in a pre-persistence epoch, where they remain the stated law L9. Bears on: RTP_UPPER_LINKS (Υ link) and L9.
+
+## The operator spine κ, τ, σ → ω
+
+The EKOS operator records (`toe:operator:kappa`, `tau`, `sigma`, `omega`, status `CURRENT_OPERATOR_SPINE`) define the spine in monotone-operator terms: κ is a normal cone (feasibility), τ a linear coupling through A and A*, σ forcing through a subgradient ∂Φ, and ω the resolvent J_{λ𝒯} of the combined operator, "not a free selector". `src/OperatorSpine.lean` proves the structure those definitions claim, on any real inner product space. The normal cone, the subdifferential and a skew coupling (⟪Lx, x⟫ = 0) are each monotone (`normalCone_monotone`, `subdiff_monotone`, `skew_monotone`), so their sum 𝒯 is monotone (`add_monotone`). For λ > 0 the resolvent is firmly nonexpansive (`resolvent_firm`), so it returns at most one image (`resolvent_single_valued`: ω is not a free selector) and never increases distances (`resolvent_nonexpansive`). The images it fixes are exactly the zeros of κ + τ + σ (`resolvent_fixed_iff_zero`). Cited, not formalised: that an image exists for every input (Minty's theorem, which needs maximality); where none exists the source's typed failure applies. Stays a reading: that the registration-level κ of `KappaFormation` is this feasibility operator, and that the source's τ (a coupling) and the 7 December reading of τ (κ self-action, `TauSelfAction`) describe the same operator. R_ω and re-entry have no source definition. Bears on: RTP_UPPER_LINKS (σ and ω links).
 
 ## Toward one ruler (conditional)
 

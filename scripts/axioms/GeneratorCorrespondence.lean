@@ -1,0 +1,8 @@
+import GeneratorCorrespondence
+#print axioms ToE.GeneratorCorrespondence.continuation_iff_persistence
+#print axioms ToE.GeneratorCorrespondence.terminal_form_of_completion
+#print axioms ToE.GeneratorCorrespondence.completion_of_terminal_form
+#print axioms ToE.GeneratorCorrespondence.terminal_form_unique
+#print axioms ToE.GeneratorCorrespondence.recoverable_iff_separation
+#print axioms ToE.GeneratorCorrespondence.single_valued_compose
+#print axioms ToE.GeneratorCorrespondence.compose_needs_single_valued
