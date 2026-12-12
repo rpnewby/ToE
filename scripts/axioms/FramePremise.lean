@@ -1,0 +1,24 @@
+import FramePremise
+#print axioms ToE.FramePremise.res_R
+#print axioms ToE.FramePremise.res_C
+#print axioms ToE.FramePremise.res_A
+#print axioms ToE.FramePremise.res_F_iff
+#print axioms ToE.FramePremise.snapO_sub
+#print axioms ToE.FramePremise.snapO_univ
+#print axioms ToE.FramePremise.realises_iff
+#print axioms ToE.FramePremise.circularity_does_not_discriminate
+#print axioms ToE.FramePremise.sameMarks_res
+#print axioms ToE.FramePremise.possPattern_res
+#print axioms ToE.FramePremise.sameArena_res
+#print axioms ToE.FramePremise.witness_realises
+#print axioms ToE.FramePremise.witness_meet
+#print axioms ToE.FramePremise.least_mark_frame
+#print axioms ToE.FramePremise.usedPoss_realises_iff
+#print axioms ToE.FramePremise.no_least_poss_frame
+#print axioms ToE.FramePremise.no_least_example
+#print axioms ToE.FramePremise.swap_preserves
+#print axioms ToE.FramePremise.symmetric_poss_frame
+#print axioms ToE.FramePremise.usedMarks_symm
+#print axioms ToE.FramePremise.canonical_frame
+#print axioms ToE.FramePremise.canonical_arena_iff_sameMarks
+#print axioms ToE.FramePremise.typing_from_attainment

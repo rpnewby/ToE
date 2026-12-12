@@ -1,0 +1,21 @@
+import BurdenAdditivity
+#print axioms ToE.BurdenAdditivity.card_stateRecord
+#print axioms ToE.BurdenAdditivity.recordBurden_stateRecord
+#print axioms ToE.BurdenAdditivity.scaleBurden_eq
+#print axioms ToE.BurdenAdditivity.limit_additive
+#print axioms ToE.BurdenAdditivity.scale_burden_additive
+#print axioms ToE.BurdenAdditivity.sqMarks_tendsto
+#print axioms ToE.BurdenAdditivity.sq_scale_burden
+#print axioms ToE.BurdenAdditivity.skewGen_skew
+#print axioms ToE.BurdenAdditivity.planeRot_zero
+#print axioms ToE.BurdenAdditivity.planeRot_hasDerivAt
+#print axioms ToE.BurdenAdditivity.rot_invariant_of_flow_conserved
+#print axioms ToE.BurdenAdditivity.sum_sub_planeRot
+#print axioms ToE.BurdenAdditivity.pair_rotation
+#print axioms ToE.BurdenAdditivity.pair_quad
+#print axioms ToE.BurdenAdditivity.additive_invariant_quadratic
+#print axioms ToE.BurdenAdditivity.quadratic_invariant
+#print axioms ToE.BurdenAdditivity.derived_burden
+#print axioms ToE.BurdenAdditivity.tau_independent_conserved
+#print axioms ToE.BurdenAdditivity.tau_independent_quadratic
+#print axioms ToE.BurdenAdditivity.single_tau_insufficient
