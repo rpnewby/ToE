@@ -107,14 +107,14 @@ Premise to law, with what remains open:
 
 This register is bound to the same chain as the programme's Reality Engine and overnight runs:
 
-- EKOS ToE authority `PG-AUTH-TOE-c70acf61cda49203-272aa0bd` (admitted 10 Dec 2026 19:57; previously `PG-AUTH-TOE-96e8b4bd39b85fb9-f6e2f600`);
-- programme head `toe:gra-drive:reality-model:current-authority-reconstruction:20261210-v1`;
+- EKOS ToE authority `PG-AUTH-TOE-3a7c209120a3202e-e3af3163` (11 Dec 2026 20:04; previously `PG-AUTH-TOE-c70acf61cda49203-272aa0bd`), GM authority `PG-AUTH-GM-b23f761a5b265584-e3af3163`;
+- programme head `toe:gra-drive:reality-model:rec-source-binding:20261212-v1` (12 Dec 2026; carries the 21 reconciliation-register obligations approved 11 Dec);
 - tightened route `TIGHTENED-ROUTE-20261208-v1`;
-- reconciliation record: EKOS checkpoint `toe-reconciliation-20261210-v2`.
+- reconciliation record: EKOS checkpoint `toe-reconciliation-20261212-v1`.
 
-Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's 14 open obligations (R2 corrected selector, R3 corrected A, R3 independent B, EM63, R4, R5, R6 freeze, O22 zero refit, R7/EM55, O30, physical branch, P17 B0 source family realisation, REINF D6 margin, full native ToE).
+Every proof added here should name the programme obligation or open premise it bears on. On the current register the results bear on A0 and Δ₀, and on open premises P1 (sharpened by `dim_forced` and `carrier_size_not_forced`), P2, P3, P4, P6 and P8. They close none of the programme's unclosed obligations. On 12 Dec 2026 the programme carries 35 (28 open, 7 blocked on the owner), of which 21 are reconciliation-register items (REC_C01 to REC_H05); the full list, with states, is the programme head named above.
 
-The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the 14 open obligations.
+The results added after the binding (FockMatter, Bridges, RoleTyping) bear on P1 and C2 (matter content from fermionic modes, given chirality), P2 (role typing depends on the arena; anomalies cannot select a breaking), P4 (composition does not select complex amplitudes) and the transport bridge (definitional only). They close none of the programme's unclosed obligations.
 
 ## Native roots of the laws
 
@@ -132,7 +132,7 @@ The laws that speak of anomalies, couplings, composite systems and content canno
 
 > **Bridge law.** Physical observables register physical configurations, and every such registration satisfies the six conditions at every replay, where a replay is a step of resolution (scale). Among admissible realisations, the realised one carries least burden.
 
-The bridge adds no condition; it says where the six apply. Each law then follows from one condition on one physical registration. The bridge is consistent (`bridge_consistent`) and not vacuous (`anomalous_breaks_coherence`).
+Five separate laws reduce to one stated bridge law. The bridge law is itself a law of the theory (a postulate, not derived from A0): it says where the six conditions apply, and adds the least-burden clause. Each of the five then follows from one condition, or from least burden, on one physical registration. The bridge is consistent (`bridge_consistent`) and not vacuous (`anomalous_breaks_coherence`).
 
 | Law | Registration | Condition | Theorem | Cited input |
 |---|---|---|---|---|
@@ -140,7 +140,8 @@ The bridge adds no condition; it says where the six apply. Each law then follows
 | L7 couplings (and L8's renormalisability) | coupling ↦ value in units of the scale | S | `persistence_iff_marginal` | [g] = (4 − D)/2, giving D = 4 |
 | L5 tomography | composite state ↦ local statistics | R | `separation_iff_local_tomography` | None: local tomography read as injectivity of local statistics |
 | L14 one coupling metric (and L11 at the unification replay) | unified interaction ↦ normalisation of each factor | C | `coherence_iff_one_metric` | sin²θ from the metric, as in L14 |
-| L6 minimality (and L15's fewest pieces) | admissible content ↦ its count | least burden | `three_families`, `least_burden_unique` | KM phase count; L15's certified scan |
-| All five at once | | | `bridge_implies` | |
+| L6 minimality (and L15's fewest pieces) | admissible content ↦ its count | least burden | `three_families`, `least_burden_unique` | KM phase count; CP violation as an empirical input (admissible content must carry a CP-violating phase); L15's certified scan |
+| L0, L5, L7 and L14 together | | | `bridge_implies` | |
+| L6, given CP violation: three families | | | `three_families` | |
 
 Still stated after the bridge: L1 to L4 (the carrier, the exchange sign, chirality, the typing), L9, L12, L13, L16, L17 (burden and readout definitions) and the geometry of L10 and L18. Their native roots, where proved, are in `NativeLaws.lean`.

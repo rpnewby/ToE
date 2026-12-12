@@ -13,8 +13,11 @@ law**, built on the six conditions:
 > registration satisfies the six conditions at every replay, where a replay is a step of
 > resolution (scale). Among admissible realisations, the realised one carries least burden.
 
-The bridge adds no new condition. It says where the six conditions apply. Each law below then
-follows from one of the six conditions applied to one physical registration:
+Five separate laws reduce to one stated bridge law. The bridge law is itself a law of the theory
+(a postulate, not derived from the six conditions): it says where the six conditions apply and adds
+the least-burden clause. Each law below then follows from one of the six conditions, or from least
+burden, applied to one physical registration (`bridge_implies` gives L0, L5, L7 and L14;
+`three_families` gives L6, given CP violation as an empirical input):
 
 | Law | Registration | Condition | Theorem |
 |---|---|---|---|
