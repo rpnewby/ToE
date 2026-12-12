@@ -1,0 +1,53 @@
+'ToE.NullAndO.isNull_iff_record_empty' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.traceless_iff' does not depend on any axioms
+'ToE.NullAndO.null_withNull' does not depend on any axioms
+'ToE.NullAndO.some_withNull_isNull_iff' does not depend on any axioms
+'ToE.NullAndO.point_registered' does not depend on any axioms
+'ToE.NullAndO.point_not_null' does not depend on any axioms
+'ToE.NullAndO.not_condO_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.five_of_isEmpty' does not depend on any axioms
+'ToE.NullAndO.classify_notO_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.classify_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.single_null_iff_not_F' does not depend on any axioms
+'ToE.NullAndO.not_FAt_withNull' does not depend on any axioms
+'ToE.NullAndO.RAt_withNull' does not depend on any axioms
+'ToE.NullAndO.CAt_withNull' does not depend on any axioms
+'ToE.NullAndO.SAt_withNull' does not depend on any axioms
+'ToE.NullAndO.AAt_withNull' does not depend on any axioms
+'ToE.NullAndO.nullPoint_profile' does not depend on any axioms
+'ToE.NullAndO.hist_subsingleton_of_notO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.condO_of_hist_nontrivial' does not depend on any axioms
+'ToE.NullAndO.hist_nontrivial_of_condO' depends on axioms: [propext]
+'ToE.NullAndO.condO_iff_hist_nontrivial' depends on axioms: [propext]
+'ToE.NullAndO.shared_condO_hist_trivial' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.conservative_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.conservative_preimage' does not depend on any axioms
+'ToE.NullAndO.conservative_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.conservative_iUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.conservative_comp' does not depend on any axioms
+'ToE.NullAndO.conservative_of_subset_biUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.conservative_iterate' does not depend on any axioms
+'ToE.NullAndO.creates_imp_not_conservative' does not depend on any axioms
+'ToE.NullAndO.conservative_shift' does not depend on any axioms
+'ToE.NullAndO.conservative_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.linear_conservative' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.record_genSys' does not depend on any axioms
+'ToE.NullAndO.null_closed_gen' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.null_closed_iterate' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.null_closed_local' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.registers_null_not_conservative' depends on axioms: [propext, Quot.sound]
+'ToE.NullAndO.seed_not_conservative' does not depend on any axioms
+'ToE.NullAndO.seed_registers_null' does not depend on any axioms
+'ToE.NullAndO.condO_withNull_iff' does not depend on any axioms
+'ToE.NullAndO.condO_withNull_of_condO' does not depend on any axioms
+'ToE.NullAndO.condO_of_regDistinction' does not depend on any axioms
+'ToE.NullAndO.registered_of_regDistinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.regDistinctAt_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.regDistinction_withNull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.nonempty_iff_registered_of_F' does not depend on any axioms
+'ToE.NullAndO.O3_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.emptySys_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.nonempty_not_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.condO_withNull_not_derivable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.point_O_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NullAndO.condO_not_of_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,40 @@
+'ToE.FutureQuotient.futureEquiv_refl' does not depend on any axioms
+'ToE.FutureQuotient.futureEquiv_equivalence' does not depend on any axioms
+'ToE.FutureQuotient.futureEquiv_step' does not depend on any axioms
+'ToE.FutureQuotient.futureEquiv_readout' does not depend on any axioms
+'ToE.FutureQuotient.le_futureEquiv' does not depend on any axioms
+'ToE.FutureQuotient.futureEquiv_iff_exists_congr' does not depend on any axioms
+'ToE.FutureQuotient.Recipient.step_mk' depends on axioms: [Quot.sound]
+'ToE.FutureQuotient.Recipient.readout_mk' does not depend on any axioms
+'ToE.FutureQuotient.Recipient.mk_eq_iff' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.Recipient.mk_surjective' does not depend on any axioms
+'ToE.FutureQuotient.Recipient.step_iterate_mk' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.Recipient.reduced' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.gauge_futureEquiv' depends on axioms: [propext]
+'ToE.FutureQuotient.gauge_descends_to_id' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.gauge_preserves' depends on axioms: [propext]
+'ToE.FutureQuotient.nat_initial' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.orbit_initial' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.succ_iterate' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.SuccCongr.shift' does not depend on any axioms
+'ToE.FutureQuotient.tailRel_congr' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.tailRel_rep' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.tailRel_rep_unique' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.futureEquiv_nat_iff' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.succCongr_futureEquiv' does not depend on any axioms
+'ToE.FutureQuotient.separates_iff_not_eventuallyPeriodic' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.recipient_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.recipient_dichotomy_exclusive' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.recipient_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.finiteState_eventuallyPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.finite_states_not_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.single_replay_RAF_not_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.powTwo_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.powTwo_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.scale_futureEquiv_iff' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.scale_separates_iff' depends on axioms: [propext, Quot.sound]
+'ToE.FutureQuotient.first_run_scale_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.single_scale_closed_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.single_scale_finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureQuotient.dyadicMod_both' depends on axioms: [propext, Classical.choice, Quot.sound]
