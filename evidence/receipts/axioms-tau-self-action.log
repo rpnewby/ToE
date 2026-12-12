@@ -1,0 +1,3 @@
+'ToE.TauSelfAction.tau_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauSelfAction.tau_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TauSelfAction.tau_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
