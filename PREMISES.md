@@ -152,4 +152,6 @@ Five separate laws reduce to one stated bridge law. The bridge law is itself a l
 | L0, L5, L7 and L14 together | | | `bridge_implies` | |
 | L6, given CP violation: three families | | | `three_families` | |
 
+The bridge is no stronger than the laws it gives: on every choice of registrations it holds exactly when L0, L5, L7 and L14 hold (`bridge_iff_laws`), so any statement that yields those laws yields the bridge (`bridge_weakest`). It is the least statement, in the order of implication, from which they follow, relative to the registration readings above; those readings are its content, and A0 alone has no vocabulary for them. Bears on: RTP_BRIDGE_LAW.
+
 Still stated after the bridge: L1 to L4 (the carrier, the exchange sign, chirality, the typing), L9, L12, L13, L16, L17 (burden and readout definitions) and the geometry of L10 and L18. Their native roots, where proved, are in `NativeLaws.lean`.

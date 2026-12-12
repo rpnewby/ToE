@@ -1,0 +1,3 @@
+'ToE.Bridge.laws_imply_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.bridge_iff_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Bridge.bridge_weakest' depends on axioms: [propext, Classical.choice, Quot.sound]
