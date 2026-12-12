@@ -1,0 +1,3 @@
+'ToE.ChiralSector.bilinear_commutes' depends on axioms: [propext]
+'ToE.ChiralSector.one_sector' depends on axioms: [propext, Quot.sound]
+'ToE.ChiralSector.relabel_sector' depends on axioms: [propext]
