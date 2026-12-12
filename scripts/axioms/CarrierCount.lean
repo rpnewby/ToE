@@ -1,0 +1,23 @@
+import CarrierCount
+#print axioms ToE.CarrierCount.single_replay_iff
+#print axioms ToE.CarrierCount.single_replay_eq_snapshotRoles
+#print axioms ToE.CarrierCount.single_replay_count
+#print axioms ToE.CarrierCount.modes_card
+#print axioms ToE.CarrierCount.support_count
+#print axioms ToE.CarrierCount.dynamical_count
+#print axioms ToE.CarrierCount.symSupport_count
+#print axioms ToE.CarrierCount.symDynamical_count
+#print axioms ToE.CarrierCount.blocks_both_arenas
+#print axioms ToE.CarrierCount.typing_blocks_anomaly_free
+#print axioms ToE.CarrierCount.perm_of_balanced
+#print axioms ToE.CarrierCount.no_chiral_two
+#print axioms ToE.CarrierCount.no_chiral_three
+#print axioms ToE.CarrierCount.no_chiral_four
+#print axioms ToE.CarrierCount.five_bound
+#print axioms ToE.CarrierCount.least_chiral_exterior
+#print axioms ToE.CarrierCount.five_attains
+#print axioms ToE.CarrierCount.carrier_forced_by_least_matter
+#print axioms ToE.CarrierCount.minimality_needed
+#print axioms ToE.CarrierCount.chirality_needed
+#print axioms ToE.CarrierCount.anomaly_needed
+#print axioms ToE.CarrierCount.five_three_ways
