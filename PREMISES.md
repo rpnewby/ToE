@@ -192,6 +192,12 @@ The laws that speak of anomalies, couplings, composite systems and content canno
 
 > **Bridge law.** Physical observables register physical configurations, and every such registration satisfies the six conditions at every replay, where a replay is a step of resolution (scale). Among admissible realisations, the realised one carries least burden.
 
+**Correction: the bridge in scale form (12 Dec 2026).** As stated, the bridge cannot hold for any registration of a continuum. The six conditions at every replay force every registered domain to be finite (`ContinuumBarrier.finite_of_RAF`, and in the history reading `finite_of_history`). So the bridge as written excludes U(1), continuous state spaces and ℝ⁴. Its own reading of a replay as a step of resolution resolves this (`ScaleRegistration`, `ScaleSpaces`). The bridge is restated:
+
+> **Bridge law (scale form).** Physical observables register physical configurations by scale: at each replay, a step of resolution, the registration satisfies O, A, C and F; persistence S holds as refinement (each replay's registration is determined by the next); separation R holds in the limit (configurations with the same registration at every scale are equal). On finite domains this is the bridge as first stated. Among admissible realisations, the realised one carries least burden.
+
+The theorems in `Bridge.lean` apply each condition to a registration with a finite or discrete mark set. They are unchanged by the restatement, because on such registrations the two forms agree.
+
 Five separate laws reduce to one stated bridge law. The bridge law is itself a law of the theory (a postulate, not derived from A0): it says where the six conditions apply, and adds the least-burden clause. Each of the five then follows from one condition, or from least burden, on one physical registration. The bridge is consistent (`bridge_consistent`) and not vacuous (`anomalous_breaks_coherence`).
 
 | Law | Registration | Condition | Theorem | Cited input |
