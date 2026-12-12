@@ -1,0 +1,4 @@
+'ToE.Dimension.gauge_coupling_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Dimension.yukawa_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Dimension.quartic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Dimension.all_marginal_iff_four' depends on axioms: [propext, Classical.choice, Quot.sound]

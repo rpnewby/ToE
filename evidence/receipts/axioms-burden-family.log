@@ -1,0 +1,7 @@
+'ToE.BurdenFamily.burden_zero_iff_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFamily.resE_shrinks' does not depend on any axioms
+'ToE.BurdenFamily.resM_grows' does not depend on any axioms
+'ToE.BurdenFamily.resX_grows' does not depend on any axioms
+'ToE.BurdenFamily.only_E_under_birth_persistence' does not depend on any axioms
+'ToE.BurdenFamily.mx_needs_late_persistence' depends on axioms: [propext, Quot.sound]
+'ToE.BurdenFamily.same_kappa_different_burden' does not depend on any axioms
