@@ -1,0 +1,14 @@
+'ToE.ArenaTyping.F_is_null_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.sep_nullExt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.withNull_snapshot' does not depend on any axioms
+'ToE.ArenaTyping.sameArena_iff_marks_and_null_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.sameMarks_iff_transpose_null_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.R_iff_C_transpose' does not depend on any axioms
+'ToE.ArenaTyping.null_test_does_not_discriminate' depends on axioms: [propext, Quot.sound]
+'ToE.ArenaTyping.A_can_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.restrictMarks_coF' does not depend on any axioms
+'ToE.ArenaTyping.restrictPoss_visible' does not depend on any axioms
+'ToE.ArenaTyping.F_iff_usedPoss_univ' depends on axioms: [propext, Quot.sound]
+'ToE.ArenaTyping.A_iff_usedMarks_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.visibility_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.typing_under_frame_premise' depends on axioms: [propext, Classical.choice, Quot.sound]
