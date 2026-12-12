@@ -1,0 +1,3 @@
+'ToE.Closure.complete_absorbing' depends on axioms: [propext]
+'ToE.Closure.absorbing_needs_C' does not depend on any axioms
+'ToE.Closure.absorbing_needs_S' does not depend on any axioms
