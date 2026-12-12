@@ -126,6 +126,10 @@ The laws above are postulates. The programme's aim is to derive each from the si
 | The amendment (R, A, C, S from some replay on) | Under persistence from birth the record only grows, so separation, single-valuedness and finiteness can only be kept, never acquired: if they hold from some replay on, they held from birth. Completion F is the one condition that can arrive later | `R_hereditary`, `C_hereditary`, `A_hereditary`, `persistence_protects`, `F_not_hereditary` | Nothing: this is a theorem about A0 |
 | L2 statistics (exclusion half) | At a replay, R holds exactly when no mark is carried twice; C exactly when no possibility carries two marks; with C and F the occupied marks number exactly the possibilities. Under R, C and F every mark is a two-state mode, empty or occupied once | `R_iff_exclusion`, `C_iff_single`, `total_occupancy`, `exclusion` | The exchange sign (fermionic −1 rather than hard-core +1) |
 
+## Closure (replaces the 7 December ruling on C₀)
+
+The role typing used C₀ as "the closure event" by owner ruling. `src/Closure.lean` proves it from A0. With persistence S and single-valuedness C at every replay, once the record is complete (F at some replay N) it never changes again (`complete_absorbing`). Both conditions are needed: without C a complete record keeps gaining marks (`absorbing_needs_C`), and without S it keeps moving (`absorbing_needs_S`). The closure event is the onset of F, the one condition that can arrive late (`F_not_hereditary`), and C is what makes it absorbing. For the P17 law this settles the no-change reading (REC_C07): after closure there is no further move, so K₀ is absorbing. Bears on: RTP_C0_CLOSURE and REC_C07. Still open under RTP_ROLE_SPLIT: that the dynamical block is exactly R, F, C.
+
 ## The bridge law
 
 The laws that speak of anomalies, couplings, composite systems and content cannot be derived from A0, because A0 cannot express those terms. `src/Bridge.lean` replaces their separate postulates by one bridge law built on the six conditions:
