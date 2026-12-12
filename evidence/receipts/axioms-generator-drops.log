@@ -1,0 +1,8 @@
+'ToE.GeneratorDrops.separates_of_R_F' does not depend on any axioms
+'ToE.GeneratorDrops.counted_of_C_F' depends on axioms: [Classical.choice]
+'ToE.GeneratorDrops.drop_S' depends on axioms: [propext, Quot.sound]
+'ToE.GeneratorDrops.drop_R' depends on axioms: [propext]
+'ToE.GeneratorDrops.drop_C' depends on axioms: [propext]
+'ToE.GeneratorDrops.drop_F' depends on axioms: [propext]
+'ToE.GeneratorDrops.drop_A' depends on axioms: [propext]
+'ToE.GeneratorDrops.drop_O' depends on axioms: [propext]
