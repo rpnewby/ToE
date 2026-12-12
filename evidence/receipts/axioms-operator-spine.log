@@ -1,0 +1,8 @@
+'ToE.OperatorSpine.normalCone_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.subdiff_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.skew_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.add_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.resolvent_firm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.resolvent_single_valued' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.resolvent_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OperatorSpine.resolvent_fixed_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
