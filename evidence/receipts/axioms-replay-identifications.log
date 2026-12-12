@@ -1,0 +1,5 @@
+'ToE.ReplayIdentifications.replay_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayIdentifications.replay_amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayIdentifications.rotation_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayIdentifications.quadratic_of_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReplayIdentifications.burden_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]

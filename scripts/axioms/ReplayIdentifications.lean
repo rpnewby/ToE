@@ -1,0 +1,6 @@
+import ReplayIdentifications
+#print axioms ToE.ReplayIdentifications.replay_first_order
+#print axioms ToE.ReplayIdentifications.replay_amplitude
+#print axioms ToE.ReplayIdentifications.rotation_condition
+#print axioms ToE.ReplayIdentifications.quadratic_of_deriv
+#print axioms ToE.ReplayIdentifications.burden_quadratic
