@@ -1,0 +1,4 @@
+'ToE.Upsilon.upsilon_eq_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Upsilon.cardE_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Upsilon.upsilon_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Upsilon.upsilon_zero_iff_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
