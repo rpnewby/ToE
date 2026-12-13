@@ -40,6 +40,21 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   S never. Each failure has a model in which only the weakened condition flickers (`fR`, `fC`,
   `fF`, `fA1`, `fA2`, `fA3`, `stutter`).
 
+* What removing conditions makes possible (GCPU-05). Sort models into four kinds: static or
+  moving, finite or infinite. Every subset permits static finite. Static infinite is permitted
+  exactly without one of R, A, F (`static_infinite_iff`); moving finite exactly without S or
+  without C (`moving_finite_iff`, from `finite_static_iff`: among finite models S and C alone
+  force stasis); moving infinite exactly when neither stasis nor finiteness is guaranteed
+  (`moving_infinite_iff`). The kinds do not combine independently: the 8 subsets with S and C
+  but not F permit infinite motion and forbid finite motion. Five patterns occur, on 42, 8, 6,
+  6 and 2 subsets (`kind_pattern_counts`).
+* Rulesets are not outcomes. Up to isomorphism (`NullAndO.Iso`), every configuration has
+  infinitely many distinct universes (`infinitely_many_universes`), and no bound on their size:
+  for every type `K`, each configuration has a model whose registered marks contain a copy of
+  `K` (`unbounded_universes`). The variety sits in the replays before the conditions take hold,
+  which the eventual reading leaves free. Counting universes therefore needs a coarser
+  identification, such as eventual behaviour; that count is not attempted here.
+
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
 the retained finite count Q by all six. Within the 64, no two configurations are equivalent
@@ -648,5 +663,300 @@ theorem weaken_exact (T W : Finset Cond) (hWT : W ⊆ T) :
         · exact (h c hc).2 hcW
       · intro h c hc
         exact ⟨fun _ => holdsFr_of_holds c s (h c hc), fun _ => h c hc⟩
+
+/-! ## What removing conditions makes possible (GCPU-05, GCPU-06)
+
+Four kinds of model: static or moving (never eventually static), finite or infinite (number of
+possibilities). Every subset permits the static finite kind (`static_finite_permitted`). The
+other three are permitted exactly as below; they do not combine independently. -/
+
+/-- **Among finite models, S and C alone force stasis.** Under S a registration persists and
+under C each possibility has at most one mark, so with finitely many possibilities only finitely
+many registrations can ever be added. F is not needed. -/
+theorem finite_static_of_SC {s : System} [Finite s.Ω] (hS : Eventually (SAt s))
+    (hC : Eventually (CAt s)) : EventuallyStatic s := by
+  classical
+  obtain ⟨N1, h1⟩ := hS
+  obtain ⟨N2, h2⟩ := hC
+  have : Fintype s.Ω := Fintype.ofFinite _
+  let M := N1 + N2
+  let tx : s.Ω → ℕ := fun x =>
+    if h : ∃ t, M ≤ t ∧ ∃ l, s.reg x l t then Classical.choose h else M
+  refine ⟨M + Finset.univ.sup tx, fun x l t ht => ⟨fun hr => ?_, fun hr => ?_⟩⟩
+  · have hp : ∃ t, M ≤ t ∧ ∃ l, s.reg x l t := ⟨t, by omega, l, hr⟩
+    obtain ⟨hM1, m, hm⟩ := Classical.choose_spec hp
+    have htx : tx x = Classical.choose hp := dif_pos hp
+    have hle : tx x ≤ Finset.univ.sup tx := Finset.le_sup (Finset.mem_univ x)
+    have hmN : s.reg x m (M + Finset.univ.sup tx) :=
+      persist (N := N1) h1 (by omega) (by omega) hm
+    have hmt : s.reg x m t := persist (N := N1) h1 (by omega) ht hmN
+    rw [h2 t (by omega) x l m hr hmt]
+    exact hmN
+  · exact persist (N := N1) h1 (by omega) ht hr
+
+theorem mS_finite_moving : Finite mS.Ω ∧ ¬ EventuallyStatic mS := ⟨inferInstance, mS_not_static⟩
+
+/-- **Finite stasis is exactly S and C.** Every finite model of `T` is eventually static exactly
+when S and C are in `T`. -/
+theorem finite_static_iff (T : Finset Cond) :
+    (∀ s, SatSet T s → Finite s.Ω → EventuallyStatic s) ↔ Cond.S ∈ T ∧ Cond.C ∈ T := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_⟩
+    · by_contra hS
+      exact mS_not_static (h _ (satSet_wit hS) inferInstance)
+    · by_contra hC
+      exact accum_not_static (h _ (satSet_of_all_but accum_all_but_C hC) inferInstance)
+  · rintro ⟨hS, hC⟩ s hs hfin
+    exact finite_static_of_SC (hs _ hS) (hs _ hC)
+
+theorem static_of_const {s : System} (h : ∀ x l t, s.reg x l t ↔ s.reg x l 0) :
+    EventuallyStatic s := ⟨0, fun x l t _ => h x l t⟩
+
+/-- Only the possibility 0 is ever registered, on mark 0: every condition but F. -/
+abbrev lone : System := ⟨ℕ, ℕ, fun x l _ => x = 0 ∧ l = 0⟩
+
+theorem lone_all_but_F : ∀ d, d ≠ Cond.F → Holds d lone := by
+  intro d hd
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.1.trans h'.1.symm⟩
+  · exact ⟨0, fun _ _ => ⟨[0], fun _ l h => by rw [h.2]; exact List.mem_singleton_self 0⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.2.trans h'.2.symm⟩
+  · exact absurd rfl hd
+  · exact ⟨0, fun _ _ _ _ h => h⟩
+
+/-- **Static infinite models are permitted exactly without one of R, A, F.** -/
+theorem static_infinite_iff (T : Finset Cond) :
+    (∃ s, SatSet T s ∧ EventuallyStatic s ∧ Infinite s.Ω) ↔
+      ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T) := by
+  constructor
+  · rintro ⟨s, hs, -, hinf⟩ hRAF
+    exact not_finite_iff_infinite.2 hinf ((finite_iff T).2 hRAF s hs)
+  · intro h
+    by_cases hR : Cond.R ∈ T
+    · by_cases hA : Cond.A ∈ T
+      · have hF : Cond.F ∉ T := fun hF => h ⟨hR, hA, hF⟩
+        exact ⟨lone, satSet_of_all_but lone_all_but_F hF,
+          static_of_const fun _ _ _ => Iff.rfl, inferInstance⟩
+      · exact ⟨wit .A, satSet_wit hA, static_of_const fun _ _ _ => Iff.rfl,
+          (inferInstance : Infinite ℕ)⟩
+    · exact ⟨mRinf, satSet_of_all_but mRinf_all_but_R hR,
+        static_of_const fun _ _ _ => Iff.rfl, (inferInstance : Infinite ℕ)⟩
+
+/-- **Moving finite models are permitted exactly without S or without C.** -/
+theorem moving_finite_iff (T : Finset Cond) :
+    (∃ s, SatSet T s ∧ ¬ EventuallyStatic s ∧ Finite s.Ω) ↔
+      ¬ (Cond.S ∈ T ∧ Cond.C ∈ T) := by
+  constructor
+  · rintro ⟨s, hs, hmov, hfin⟩ hSC
+    exact hmov ((finite_static_iff T).2 hSC s hs hfin)
+  · intro h
+    by_cases hS : Cond.S ∈ T
+    · have hC : Cond.C ∉ T := fun hC => h ⟨hS, hC⟩
+      exact ⟨accum, satSet_of_all_but accum_all_but_C hC, accum_not_static,
+        (inferInstance : Finite Bool)⟩
+    · exact ⟨wit .S, satSet_wit hS, mS_not_static, (inferInstance : Finite Bool)⟩
+
+/-- All possibilities share one mark, which alternates: every condition but R and S. -/
+abbrev altSR : System := ⟨ℕ, Bool, fun _ l t => l = decide (t % 2 = 0)⟩
+
+/-- Possibility `x` on mark `2x + (t mod 2)`: every condition but A and S. -/
+abbrev altSA : System := ⟨ℕ, ℕ, fun x l t => l = 2 * x + t % 2⟩
+
+/-- Every possibility on mark `false`, and also on `true` once `x < t`: every condition but
+R and C. -/
+abbrev accCR : System := ⟨ℕ, Bool, fun x l t => l = false ∨ (l = true ∧ x < t)⟩
+
+/-- Possibility `x` on mark `2x`, and also on `2x + 1` once `x < t`: every condition but A and
+C. -/
+abbrev accCA : System := ⟨ℕ, ℕ, fun x l t => l = 2 * x ∨ (l = 2 * x + 1 ∧ x < t)⟩
+
+theorem altSR_holds : ∀ d, d ≠ Cond.R → d ≠ Cond.S → Holds d altSR := by
+  intro d h1 h2
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact absurd rfl h1
+  · exact ⟨0, fun _ _ => ⟨[false, true], fun _ l _ => by cases l <;> simp⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.trans h'.symm⟩
+  · exact ⟨0, fun _ _ _ => ⟨_, rfl⟩⟩
+  · exact absurd rfl h2
+
+theorem altSA_holds : ∀ d, d ≠ Cond.A → d ≠ Cond.S → Holds d altSA := by
+  intro d h1 h2
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact ⟨0, fun t _ (x y : ℕ) (l : ℕ) h h' => by
+      have e1 : l = 2 * x + t % 2 := h
+      have e2 : l = 2 * y + t % 2 := h'
+      show @Eq ℕ x y
+      omega⟩
+  · exact absurd rfl h1
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.trans h'.symm⟩
+  · exact ⟨0, fun _ _ _ => ⟨_, rfl⟩⟩
+  · exact absurd rfl h2
+
+theorem accCR_holds : ∀ d, d ≠ Cond.R → d ≠ Cond.C → Holds d accCR := by
+  intro d h1 h2
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact absurd rfl h1
+  · exact ⟨0, fun _ _ => ⟨[false, true], fun _ l _ => by cases l <;> simp⟩⟩
+  · exact absurd rfl h2
+  · exact ⟨0, fun _ _ _ => ⟨false, Or.inl rfl⟩⟩
+  · exact ⟨0, fun _ _ x l h => by
+      rcases h with h | ⟨h, h'⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h, by omega⟩⟩
+
+theorem accCA_holds : ∀ d, d ≠ Cond.A → d ≠ Cond.C → Holds d accCA := by
+  intro d h1 h2
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact ⟨0, fun t _ (x y : ℕ) (l : ℕ) h h' => by
+      have e1 : l = 2 * x ∨ (l = 2 * x + 1 ∧ x < t) := h
+      have e2 : l = 2 * y ∨ (l = 2 * y + 1 ∧ y < t) := h'
+      show @Eq ℕ x y
+      omega⟩
+  · exact absurd rfl h1
+  · exact absurd rfl h2
+  · exact ⟨0, fun _ _ x => ⟨2 * x, Or.inl rfl⟩⟩
+  · exact ⟨0, fun _ _ x l h => by
+      rcases h with h | ⟨h, h'⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨h, by omega⟩⟩
+
+theorem altSR_moving : ¬ EventuallyStatic altSR := by
+  rintro ⟨N, hN⟩
+  have h1 := hN 0 (decide (N % 2 = 0)) N le_rfl
+  have h2 := hN 0 (decide (N % 2 = 0)) (N + 1) (by omega)
+  have : ¬ (decide (N % 2 = 0) = decide ((N + 1) % 2 = 0)) := by
+    rcases Nat.mod_two_eq_zero_or_one N with h | h <;> simp [h, Nat.succ_mod_two_eq_zero_iff]
+  exact this ((h2.2 rfl))
+
+theorem altSA_moving : ¬ EventuallyStatic altSA := by
+  rintro ⟨N, hN⟩
+  have h := (hN 0 (N % 2) (N + 1) (by omega)).2 (by simp)
+  simp only at h
+  omega
+
+theorem accCR_moving : ¬ EventuallyStatic accCR := by
+  rintro ⟨N, hN⟩
+  have h := (hN N true (N + 1) (by omega)).1 (Or.inr ⟨rfl, by omega⟩)
+  rcases h with h | ⟨-, h⟩
+  · exact absurd h (by decide)
+  · omega
+
+theorem accCA_moving : ¬ EventuallyStatic accCA := by
+  rintro ⟨N, hN⟩
+  have h := (hN N (2 * N + 1) (N + 1) (by omega)).1 (Or.inr ⟨rfl, by omega⟩)
+  rcases h with h | ⟨-, h⟩ <;> omega
+
+/-- **Moving infinite models are permitted exactly when neither stasis nor finiteness is
+guaranteed.** -/
+theorem moving_infinite_iff (T : Finset Cond) :
+    (∃ s, SatSet T s ∧ ¬ EventuallyStatic s ∧ Infinite s.Ω) ↔
+      ¬ (Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T) ∧ ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T) := by
+  constructor
+  · rintro ⟨s, hs, hmov, hinf⟩
+    exact ⟨fun h => hmov ((static_iff T).2 h s hs),
+      fun h => not_finite_iff_infinite.2 hinf ((finite_iff T).2 h s hs)⟩
+  · rintro ⟨hSCF, hRAF⟩
+    have hinfN : Infinite ℕ := inferInstance
+    by_cases hF : Cond.F ∈ T
+    · have hSC : Cond.S ∉ T ∨ Cond.C ∉ T := by
+        by_contra h; push Not at h; exact hSCF ⟨h.1, h.2, hF⟩
+      have hRA : Cond.R ∉ T ∨ Cond.A ∉ T := by
+        by_contra h; push Not at h; exact hRAF ⟨h.1, h.2, hF⟩
+      rcases hSC with hS | hC <;> rcases hRA with hR | hA
+      · exact ⟨altSR, fun d hd => altSR_holds d (fun e => hR (e ▸ hd)) (fun e => hS (e ▸ hd)),
+          altSR_moving, hinfN⟩
+      · exact ⟨altSA, fun d hd => altSA_holds d (fun e => hA (e ▸ hd)) (fun e => hS (e ▸ hd)),
+          altSA_moving, hinfN⟩
+      · exact ⟨accCR, fun d hd => accCR_holds d (fun e => hR (e ▸ hd)) (fun e => hC (e ▸ hd)),
+          accCR_moving, hinfN⟩
+      · exact ⟨accCA, fun d hd => accCA_holds d (fun e => hA (e ▸ hd)) (fun e => hC (e ▸ hd)),
+          accCA_moving, hinfN⟩
+    · exact ⟨growing, satSet_of_all_but growing_all_but_F hF, growing_not_static, hinfN⟩
+
+/-- The five patterns of permitted kinds, counted over the 64 subsets: all four kinds (42); all
+but moving finite (8); static finite and moving finite only (6); static finite and static
+infinite only (6); static finite only (2). -/
+theorem kind_pattern_counts :
+    (Finset.univ.filter fun T : Finset Cond =>
+        ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T) ∧ ¬ (Cond.S ∈ T ∧ Cond.C ∈ T)).card = 42 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+        (Cond.S ∈ T ∧ Cond.C ∈ T) ∧ Cond.F ∉ T).card = 8 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+        (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T) ∧ ¬ (Cond.S ∈ T ∧ Cond.C ∈ T)).card = 6 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+        (Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T) ∧ ¬ (Cond.R ∈ T ∧ Cond.A ∈ T)).card = 6 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+        Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T ∧ Cond.R ∈ T ∧ Cond.A ∈ T).card = 2 := by
+  decide
+
+/-! ## How many universes: rulesets are not outcomes
+
+Two systems are the same universe when a bijection of possibilities and a bijection of marks
+carry one registration onto the other at every replay (`NullAndO.Iso`). Under that reading the
+count is not a finite number for any configuration, and not bounded at all. -/
+
+theorem canon_all (n : ℕ) (hn : 2 ≤ n) : ∀ c, Holds c (canon n) := by
+  obtain ⟨hO, hR, hA, hC, -, hS⟩ := PBirth_canon n hn
+  intro c
+  cases c
+  · exact hO
+  · exact ev_of_always hR
+  · exact ev_of_always hA
+  · exact ev_of_always hC
+  · exact ⟨0, fun _ _ x => ⟨x, rfl⟩⟩
+  · exact ev_of_always hS
+
+/-- **Every configuration has infinitely many distinct universes**, even the two that guarantee
+both stasis and finiteness: `canon (k + 2)` for each `k`, pairwise not isomorphic. -/
+theorem infinitely_many_universes (T : Finset Cond) :
+    ∃ f : ℕ → System, (∀ k, SatSet T (f k)) ∧
+      ∀ i j, Nonempty (ToE.NullAndO.Iso (f i) (f j)) → i = j := by
+  refine ⟨fun k => canon (k + 2), fun k c _ => canon_all (k + 2) (by omega) c, ?_⟩
+  rintro i j ⟨e⟩
+  have := Fintype.card_congr e.eΩ
+  simp at this
+  exact this
+
+/-- A system that registers every element of `K` once, at replay 0, and then behaves as
+`canon 2`. -/
+abbrev big (K : Type) : System :=
+  ⟨Bool, Bool ⊕ K, fun x l t =>
+    if t = 0 then l = Sum.inl x ∨ (x = false ∧ l.isRight) else l = Sum.inl x⟩
+
+theorem big_all (K : Type) : ∀ c, Holds c (big K) := by
+  intro c
+  cases c
+  · exact ⟨false, true, Bool.false_ne_true⟩
+  · refine ⟨1, fun t ht x y l h h' => ?_⟩
+    simp only [show t ≠ 0 by omega, ite_false] at h h'
+    exact Sum.inl_injective (h.symm.trans h')
+  · refine ⟨1, fun t ht => ⟨[Sum.inl false, Sum.inl true], fun x l h => ?_⟩⟩
+    simp only [show t ≠ 0 by omega, ite_false] at h
+    subst h
+    cases x <;> simp
+  · refine ⟨1, fun t ht x l m h h' => ?_⟩
+    simp only [show t ≠ 0 by omega, ite_false] at h h'
+    exact h.trans h'.symm
+  · refine ⟨1, fun t ht x => ⟨Sum.inl x, ?_⟩⟩
+    simp [show t ≠ 0 by omega]
+  · refine ⟨1, fun t ht x l h => ?_⟩
+    simp only [show t ≠ 0 by omega, show t + 1 ≠ 0 by omega, ite_false] at h ⊢
+    exact h
+
+/-- **No bound on the size of a universe, in any configuration.** For every type `K`, every
+subset has a model whose registered marks include a copy of `K`. The difference lies in what
+happens before the conditions take hold: the eventual reading leaves early replays free. So the
+universes of a configuration, up to `Iso`, are not counted by any cardinal; a count needs a
+coarser identification (for example, by eventual behaviour). -/
+theorem unbounded_universes (T : Finset Cond) (K : Type) :
+    ∃ s, SatSet T s ∧ ∃ f : K → s.Λ, Function.Injective f ∧ ∀ k, ∃ x t, s.reg x (f k) t :=
+  ⟨big K, fun c _ => big_all K c, Sum.inr, Sum.inr_injective,
+    fun _ => ⟨false, 0, by simp⟩⟩
 
 end ToE.ConditionLattice

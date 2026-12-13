@@ -17,3 +17,10 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.A_of_freq
 #print axioms ToE.ConditionLattice.weaken_exact
 #print axioms ToE.ConditionLattice.static_finite_permitted
+#print axioms ToE.ConditionLattice.finite_static_iff
+#print axioms ToE.ConditionLattice.static_infinite_iff
+#print axioms ToE.ConditionLattice.moving_finite_iff
+#print axioms ToE.ConditionLattice.moving_infinite_iff
+#print axioms ToE.ConditionLattice.kind_pattern_counts
+#print axioms ToE.ConditionLattice.infinitely_many_universes
+#print axioms ToE.ConditionLattice.unbounded_universes
