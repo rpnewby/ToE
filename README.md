@@ -107,6 +107,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | The cycle-type table for n ≤ 5: single frequency for σ⁴ = 1 or σ⁶ = 1, two for a 5-cycle; ranges, J and U(d) commutants per row; row, column and joint breaking for n = 3 and the 4-cycle | `finrank_div6`, `finrank_div4`, `two_freq_n5`, `commutant_of_int`, `U_n311`, `rows_cols_n3`, `joint_n4c4` | `src/CycleTable.lean` | see receipt | J, symmetry |
 | Exact cone stabilisers U(2) × ℤ₃ (n = 3) and U(2) × ℤ₂ (4-cycle); the 5-cycle commutant is U(5) × U(5); native-invariant quartics are quadratic in the four norms | `stab_iff3`, `stab_iff4`, `I_not_K`, `commutant_n5`, `quartic_schur` | `src/Remaining.lean` | see receipt | cycle table, scalar |
 | Every homogeneous quartic polynomial on the scalar space is the diagonal of a 4-linear form, so every native-invariant quartic is quadratic in the four norms | `exists_multilinear_of_homogeneous`, `quartic_schur_poly` | `src/QuarticPolar.lean` | see receipt | scalar |
+| SU(3) dichotomy: in every record dynamics only the centre of SU(3) survives; for any condition set containing the six σ is free, J depends only on σ, eventual S, C and F force stasis, and native lasting motion requires giving up S | `su3_record_dichotomy`, `su3_incompatible_records`, `any_superset_leaves_sigma_free`, `native_motion_needs_not_S`, `chain_closure_any_condition` | `src/ChainClosure.lean` | see receipt | SU(3), conditions |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 
