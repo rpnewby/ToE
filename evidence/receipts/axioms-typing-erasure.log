@@ -1,0 +1,72 @@
+'ToE.TypingErasure.typeOf_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.typeOf_dynamical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.trivial_arena_all_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.support_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.O_support_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.snapA_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.A_support_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.no_arena_all_dynamical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.total_arena_moves_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.total_arena_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.arenaInvariant_iff_local' does not depend on any axioms
+'ToE.TypingErasure.localTyping_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.localTyping_dynamical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.tSwap_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.not_collapsed_tRole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.not_collapsed_tSwap' depends on axioms: [propext]
+'ToE.TypingErasure.sameMarks_refl' does not depend on any axioms
+'ToE.TypingErasure.not_localInv_of' does not depend on any axioms
+'ToE.TypingErasure.localInv_of_usedMarks' depends on axioms: [propext, Quot.sound]
+'ToE.TypingErasure.sameMarks_allOn' does not depend on any axioms
+'ToE.TypingErasure.sameMarks_everyOn' does not depend on any axioms
+'ToE.TypingErasure.allOn_R' does not depend on any axioms
+'ToE.TypingErasure.allOn_not_C' does not depend on any axioms
+'ToE.TypingErasure.allOn_not_F' does not depend on any axioms
+'ToE.TypingErasure.everyOn_F' does not depend on any axioms
+'ToE.TypingErasure.everyOn_not_R' depends on axioms: [Classical.choice]
+'ToE.TypingErasure.R_local_dyn' depends on axioms: [Classical.choice]
+'ToE.TypingErasure.F_local_dyn' does not depend on any axioms
+'ToE.TypingErasure.C_local_dyn' does not depend on any axioms
+'ToE.TypingErasure.C_local_inv_subsingleton' depends on axioms: [propext, Quot.sound]
+'ToE.TypingErasure.R_of_not_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.C_iff_of_not_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.F_iff_of_not_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.F_iff_of_empty' does not depend on any axioms
+'ToE.TypingErasure.R_of_empty' does not depend on any axioms
+'ToE.TypingErasure.C_of_empty' does not depend on any axioms
+'ToE.TypingErasure.localTyping_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.localTyping_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.all_support_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.local_collapse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.world_no_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.collapse_no_world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.local_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.world_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.local_one_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.marksTyping_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.marksTyping_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.marksTyping_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.marksTyping_dyn_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.marksTyping_eq_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.global_collapse_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.global_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.point_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.no_marks_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.bool_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.fin3_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.oneMark_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.realises_moves_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.realises_typing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.scaleSnap_C' does not depend on any axioms
+'ToE.TypingErasure.scaleSnap_F' does not depend on any axioms
+'ToE.TypingErasure.split_persists' does not depend on any axioms
+'ToE.TypingErasure.scale_never_collapses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.scale_fine_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.scale_global_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.scale_coarse_one_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.coarse_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.collapsed_const' depends on axioms: [propext, Quot.sound]
+'ToE.TypingErasure.collapsed_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.standard_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.standard_not_all_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TypingErasure.L14_verdict' depends on axioms: [propext, Classical.choice, Quot.sound]
