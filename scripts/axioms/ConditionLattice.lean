@@ -16,3 +16,4 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.weaken_iff
 #print axioms ToE.ConditionLattice.A_of_freq
 #print axioms ToE.ConditionLattice.weaken_exact
+#print axioms ToE.ConditionLattice.static_finite_permitted

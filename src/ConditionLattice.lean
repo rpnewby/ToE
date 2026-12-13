@@ -24,6 +24,10 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   `Q_fails_below_univ`: every proper subset has a model in which `Q` fails.
 * `static_iff` (GCPU-06, stasis): every model of `T` is eventually static exactly when S, C and F
   are all in `T`. Removing any one of the three admits a model whose registration never settles.
+  This is the guarantee reading: the forward direction needs a countermodel for each missing
+  condition (`mS`, `accum`, `growing`). Permitting a static model is a different and empty
+  property: every subset, the empty one included, has an eventually static, finite model
+  (`static_finite_permitted`).
 * `finite_iff` (GCPU-06, finiteness): every model of `T` has finitely many possibilities exactly
   when R, A and F are all in `T`.
 * `weaken_iff` (GCPU-07, a family of equivalences): in every subset containing S, reading any of
@@ -40,6 +44,10 @@ Responsibility. Each property above is forced by an exact set of conditions, and
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
 the retained finite count Q by all six. Within the 64, no two configurations are equivalent
 (`classes_injective`); the equivalences between readings are exactly those of `weaken_exact`.
+
+Independence covers all six, O included: `wit c` fails exactly `c` and satisfies the other five,
+for each of the six (`wit_fails`, `wit_holds`). With five independent atoms there would be 32
+classes; `implies_iff` and `classes_injective` quantify over all six atoms.
 
 All of this rests on the six independence models of `SixConditions` (each satisfies five
 conditions from birth and fails the sixth even eventually), and on the non-static models of
@@ -219,6 +227,28 @@ theorem static_iff (T : Finset Cond) :
       exact growing_not_static (h _ (satSet_of_all_but growing_all_but_F hF))
   · rintro ⟨hS, hC, hF⟩ s hs
     exact static_of_SCF (hs _ hS) (hs _ hC) (hs _ hF)
+
+/-- The reference model `canon 2` (two possibilities, each on its own mark, from birth) satisfies
+every condition, so it is a model of every subset. -/
+theorem canon_holds : ∀ c, Holds c (canon 2) := by
+  obtain ⟨hO, -, hR, hA, hC, hF, hS⟩ := fits_canon
+  intro c
+  cases c
+  · exact hO.2 rfl
+  · exact ev_of_always hR
+  · exact ev_of_always hA
+  · exact ev_of_always hC
+  · exact ev_of_always hF
+  · exact ev_of_always hS
+
+/-- **Permitting is not guaranteeing.** Every one of the 64 subsets, the empty set included, has a
+model that is eventually static and has finitely many possibilities. So `static_iff` and
+`finite_iff` are about what a subset guarantees in all its models; that a subset admits a static
+or finite model says nothing. -/
+theorem static_finite_permitted (T : Finset Cond) :
+    ∃ s, SatSet T s ∧ EventuallyStatic s ∧ Finite s.Ω :=
+  ⟨canon 2, fun c _ => canon_holds c,
+    P_eventually_static _ ((satSet_univ_iff_P _).1 fun c _ => canon_holds c), inferInstance⟩
 
 /-- Of the 64 subsets, exactly 8 force stasis (those containing S, C and F). -/
 theorem card_static_subsets :

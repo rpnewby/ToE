@@ -15,3 +15,4 @@
 'ToE.ConditionLattice.weaken_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.A_of_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.weaken_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.static_finite_permitted' depends on axioms: [propext, Classical.choice, Quot.sound]
