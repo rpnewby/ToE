@@ -1,0 +1,20 @@
+import TypeAdmissibility
+#print axioms ToE.TypeAdmissibility.comm_diagonal_iff'
+#print axioms ToE.TypeAdmissibility.comm_typeProj_iff
+#print axioms ToE.TypeAdmissibility.typeObs_eq_proj
+#print axioms ToE.TypeAdmissibility.typeObs_isHermitian
+#print axioms ToE.TypeAdmissibility.comm_typeObs_iff
+#print axioms ToE.TypeAdmissibility.commute_of_commute_exp
+#print axioms ToE.TypeAdmissibility.presType_conjTranspose
+#print axioms ToE.TypeAdmissibility.star_exp_mul_exp
+#print axioms ToE.TypeAdmissibility.heisenberg_iff
+#print axioms ToE.TypeAdmissibility.typeObs_conserved_iff_admissible
+#print axioms ToE.TypeAdmissibility.typeProj_conserved_iff_admissible
+#print axioms ToE.TypeAdmissibility.typeFunctions_conserved_iff
+#print axioms ToE.TypeAdmissibility.presType_of_presType_exp
+#print axioms ToE.TypeAdmissibility.presType_exp_iff
+#print axioms ToE.TypeAdmissibility.admissible_tfae
+#print axioms ToE.TypeAdmissibility.unitary_log
+#print axioms ToE.TypeAdmissibility.corr_sum
+#print axioms ToE.TypeAdmissibility.exp_traceless_admissible
+#print axioms ToE.TypeAdmissibility.special_presType_iff_exp

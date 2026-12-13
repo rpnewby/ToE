@@ -1,0 +1,22 @@
+import ParityAndReversibility
+#print axioms ToE.ParityAndReversibility.prod_sq_sum
+#print axioms ToE.ParityAndReversibility.prod_sq
+#print axioms ToE.ParityAndReversibility.parity_mul_self
+#print axioms ToE.ParityAndReversibility.parity_anticommutes
+#print axioms ToE.ParityAndReversibility.parity_anticommutes_modes
+#print axioms ToE.ParityAndReversibility.one_sector_majorana
+#print axioms ToE.ParityAndReversibility.step_apply
+#print axioms ToE.ParityAndReversibility.step_norm_sq
+#print axioms ToE.ParityAndReversibility.step_injective
+#print axioms ToE.ParityAndReversibility.step_bijective
+#print axioms ToE.ParityAndReversibility.replay_spec
+#print axioms ToE.ParityAndReversibility.replay_unique
+#print axioms ToE.ParityAndReversibility.replay_bijective
+#print axioms ToE.ParityAndReversibility.replay_injective
+#print axioms ToE.ParityAndReversibility.replay_decomposition
+#print axioms ToE.ParityAndReversibility.proj_self
+#print axioms ToE.ParityAndReversibility.proj_not_injective
+#print axioms ToE.ParityAndReversibility.omega_step_inside
+#print axioms ToE.ParityAndReversibility.completed_mem_K
+#print axioms ToE.ParityAndReversibility.proj_completed
+#print axioms ToE.ParityAndReversibility.spine_proj_not_injective
