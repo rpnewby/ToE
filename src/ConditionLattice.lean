@@ -71,6 +71,12 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   the variety is in which replays change the registration (`not_countable_classes_moving`, from
   the families `swapping` and `gaining`). Together: countably many eventual classes exactly for
   the 2 subsets containing R, A, C, F and S (`countable_classes_iff`).
+* Exact sizes. Measured by the least family of systems meeting every eventual class: countably
+  infinite for the 2 settled subsets; exactly continuum for the 6 finite moving ones, since
+  each model is eventually a code in `ℕ × Set (ℕ × ℕ × ℕ)` and every covering family has at
+  least `𝔠` members (`continuum_classes`); for the 56 permitting infinite models no family
+  indexed by a type in `Type` suffices (`no_index_classes`). The last is a statement within
+  `Type`.
 
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
@@ -1251,7 +1257,7 @@ of R, A, F, then for every countable family of systems `f`, some model of `T` ha
 behaviour different from every member: its possibility space is too large (Cantor). So no
 countable list of eventual universes is complete. (Within `Type`.) -/
 theorem not_countable_classes (T : Finset Cond) (h : ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T))
-    (f : ℕ → System) : ∃ s, SatSet T s ∧ ∀ n, ¬ EvEquiv s (f n) := by
+    {K : Type} (f : K → System) : ∃ s, SatSet T s ∧ ∀ n, ¬ EvEquiv s (f n) := by
   let α := Σ n, (f n).Ω
   have key : ∀ s : System, s.Ω = (Bool × Set α) → ∀ n, ¬ EvEquiv s (f n) := by
     intro s hΩ n ⟨N, N', ⟨e⟩⟩
@@ -1311,19 +1317,22 @@ theorem not_countable_seq : ¬ Countable (ℕ → Bool) := fun _ => by
   obtain ⟨n, hn⟩ := hg fun n => !(g n n)
   exact Bool.not_ne_self _ (congrFun hn n).symm
 
+/-- Each class meets such a family in countably many members. -/
+theorem meets_countable {m : (ℕ → Bool) → System} (hm : ∀ b t, Grows (m b) t ↔ b t = true)
+    (s' : System) : {b | EvEquiv (m b) s'}.Countable := by
+  by_cases hne : ∃ b0, EvEquiv (m b0) s'
+  · obtain ⟨b0, h0⟩ := hne
+    refine (countable_class hm b0).mono fun b hb => ?_
+    exact evEquiv_equivalence.trans h0 (evEquiv_equivalence.symm hb)
+  · convert Set.countable_empty
+    ext b
+    exact ⟨fun hb => hne ⟨b, hb⟩, fun hb => hb.elim⟩
+
 /-- A family of models indexed by every sequence meets uncountably many classes. -/
 theorem family_not_countable {m : (ℕ → Bool) → System}
     (hm : ∀ b t, Grows (m b) t ↔ b t = true) (f : ℕ → System) :
     ∃ b, ∀ n, ¬ EvEquiv (m b) (f n) := by
-  have hc : ∀ n, {b | EvEquiv (m b) (f n)}.Countable := by
-    intro n
-    by_cases hne : ∃ b0, EvEquiv (m b0) (f n)
-    · obtain ⟨b0, h0⟩ := hne
-      refine (countable_class hm b0).mono fun b hb => ?_
-      exact evEquiv_equivalence.trans h0 (evEquiv_equivalence.symm hb)
-    · convert Set.countable_empty
-      ext b
-      exact ⟨fun hb => hne ⟨b, hb⟩, fun hb => hb.elim⟩
+  have hc : ∀ n, {b | EvEquiv (m b) (f n)}.Countable := fun n => meets_countable hm (f n)
   by_contra hall
   push Not at hall
   apply not_countable_seq
@@ -1439,6 +1448,114 @@ theorem countable_classes_iff (T : Finset Cond) :
   · exact not_countable_classes_moving T (fun ⟨hS, hC⟩ =>
       h ⟨hRAF.1, hRAF.2.1, hC, hRAF.2.2, hS⟩) f
   · exact not_countable_classes T hRAF f
+
+/-! ### How many eventual universes, exactly -/
+
+open Cardinal in
+theorem mk_seq : #(ℕ → Bool) = 𝔠 := by
+  rw [← power_def, mk_bool, mk_nat, two_power_aleph0]
+
+open Cardinal in
+/-- Any family meeting every class of such a family of models has at least continuum many
+members. -/
+theorem continuum_le_of_cover {m : (ℕ → Bool) → System} (hm : ∀ b t, Grows (m b) t ↔ b t = true)
+    {K : Type} (f : K → System) (hcov : ∀ b, ∃ k, EvEquiv (m b) (f k)) : 𝔠 ≤ #K := by
+  choose g hg using hcov
+  have hfib : ∀ k, #(g ⁻¹' {k}) ≤ ℵ₀ := fun k =>
+    mk_le_aleph0_iff.2 ((meets_countable hm (f k)).mono fun b hb => by
+      have : g b = k := hb
+      exact this ▸ hg b).to_subtype
+  have h1 := mk_le_mk_mul_of_mk_preimage_le g hfib
+  rw [mk_seq] at h1
+  by_contra hlt
+  push Not at hlt
+  exact absurd h1 (not_le.2 (mul_lt_of_lt aleph0_le_continuum hlt aleph0_lt_continuum))
+
+/-- The marks used from a replay on, under eventual A, are countably many. -/
+theorem countable_usedFrom {s : System} {N : ℕ} (hA : ∀ t, N ≤ t → AAt s t) :
+    Countable (usedFrom s N) := by
+  classical
+  let L : ℕ → List s.Λ := fun t => if h : N ≤ t then Classical.choose (hA t h) else []
+  have hS : (⋃ t, {l | l ∈ L t}).Countable :=
+    Set.countable_iUnion fun t => (List.finite_toSet (L t)).countable
+  have hsub : {l | ∃ x t, N ≤ t ∧ s.reg x l t} ⊆ ⋃ t, {l | l ∈ L t} := by
+    rintro l ⟨x, t, ht, hr⟩
+    refine Set.mem_iUnion.2 ⟨t, ?_⟩
+    change l ∈ L t
+    simp only [L, dif_pos ht]
+    exact Classical.choose_spec (hA t ht) x l hr
+  exact (hS.mono hsub).to_subtype
+
+/-- The canonical system with possibilities `Fin n`, marks `ℕ` and registration `S`. -/
+abbrev code (q : ℕ × Set (ℕ × ℕ × ℕ)) : System :=
+  ⟨Fin q.1, ℕ, fun i k t => (i.val, k, t) ∈ q.2⟩
+
+/-- **Countable data suffices.** A system with finitely many possibilities and eventual A has
+identical eventual behaviour to one of the codes. -/
+theorem evEquiv_code {s : System} [Finite s.Ω] (hA : Eventually (AAt s)) :
+    ∃ q, EvEquiv s (code q) := by
+  obtain ⟨N, hN⟩ := hA
+  have := countable_usedFrom hN
+  obtain ⟨enc, henc⟩ := exists_injective_nat (usedFrom s N)
+  let e := Finite.equivFin s.Ω
+  let S : Set (ℕ × ℕ × ℕ) := {p | ∃ (h : p.1 < Nat.card s.Ω) (l : usedFrom s N),
+    enc l = p.2.1 ∧ s.reg (e.symm ⟨p.1, h⟩) l.1 (N + p.2.2)}
+  have hreg : ∀ i k t, (code (Nat.card s.Ω, S)).reg i k t ↔
+      ∃ l : usedFrom s N, enc l = k ∧ s.reg (e.symm i) l.1 (N + t) := by
+    intro i k t
+    exact ⟨fun ⟨_, l, h1, h2⟩ => ⟨l, h1, h2⟩, fun ⟨l, h1, h2⟩ => ⟨i.isLt, l, h1, h2⟩⟩
+  let φ : usedFrom s N → usedFrom (code (Nat.card s.Ω, S)) 0 := fun l =>
+    ⟨enc l, by
+      obtain ⟨x, t, ht, hr⟩ := l.2
+      refine ⟨e x, t - N, Nat.zero_le _, (hreg _ _ _).2 ⟨l, rfl, ?_⟩⟩
+      rw [Equiv.symm_apply_apply, show N + (t - N) = t by omega]
+      exact hr⟩
+  have hφ : Function.Bijective φ := by
+    refine ⟨fun l l' h => henc (congrArg Subtype.val h), fun ⟨k, i, t, _, hr⟩ => ?_⟩
+    obtain ⟨l, hl, _⟩ := (hreg i k t).1 hr
+    exact ⟨l, Subtype.ext hl⟩
+  refine ⟨(Nat.card s.Ω, S), N, 0, ⟨e, Equiv.ofBijective φ hφ, fun x l t => ?_⟩⟩
+  rw [Nat.zero_add]
+  change _ ↔ (code (Nat.card s.Ω, S)).reg (e x) (enc l) t
+  rw [hreg]
+  constructor
+  · intro h
+    exact ⟨l, rfl, by rw [Equiv.symm_apply_apply]; exact h⟩
+  · rintro ⟨l', hl', h⟩
+    rw [Equiv.symm_apply_apply, henc hl'] at h
+    exact h
+
+open Cardinal in
+theorem mk_codes : #(ℕ × Set (ℕ × ℕ × ℕ)) = 𝔠 := by
+  simp [mk_set, two_power_aleph0]
+
+open Cardinal in
+/-- **Exactly continuum many eventual universes when finiteness is guaranteed but stasis is
+not.** For the 6 subsets with R, A, F and without both S and C: a family of continuum many
+systems meets every eventual class of models, and every family meeting every class has at
+least continuum many members. -/
+theorem continuum_classes (T : Finset Cond) (hR : Cond.R ∈ T) (hA : Cond.A ∈ T)
+    (hF : Cond.F ∈ T) (h : ¬ (Cond.S ∈ T ∧ Cond.C ∈ T)) :
+    (∀ s, SatSet T s → ∃ q, EvEquiv s (code q)) ∧ #(ℕ × Set (ℕ × ℕ × ℕ)) = 𝔠 ∧
+    (∀ {K : Type} (f : K → System), (∀ s, SatSet T s → ∃ k, EvEquiv s (f k)) → 𝔠 ≤ #K) := by
+  refine ⟨fun s hs => ?_, mk_codes, fun f hcov => ?_⟩
+  · have := (finite_iff T).2 ⟨hR, hA, hF⟩ s hs
+    exact evEquiv_code (hs _ hA)
+  · by_cases hS : Cond.S ∈ T
+    · have hC : Cond.C ∉ T := fun hC => h ⟨hS, hC⟩
+      exact continuum_le_of_cover gaining_grows f fun b =>
+        hcov _ (satSet_of_all_but (gaining_holds b) hC)
+    · exact continuum_le_of_cover swapping_grows f fun b =>
+        hcov _ (satSet_of_all_but (swapping_holds b) hS)
+
+/-- **No type indexes the eventual universes when infinite models are permitted.** For the 56
+subsets lacking one of R, A, F, every family of systems indexed by a type `K : Type` misses some
+class. (A statement within `Type`; families indexed beyond it are not considered.) -/
+theorem no_index_classes (T : Finset Cond) (h : ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T))
+    {K : Type} (f : K → System) : ¬ ∀ s, SatSet T s → ∃ k, EvEquiv s (f k) := fun hcov => by
+  obtain ⟨s, hs, hn⟩ := not_countable_classes T h f
+  obtain ⟨k, hk⟩ := hcov s hs
+  exact hn k hk
 
 theorem card_settled_subsets :
     (Finset.univ.filter fun T : Finset Cond =>

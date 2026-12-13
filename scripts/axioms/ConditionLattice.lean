@@ -37,3 +37,8 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.family_not_countable
 #print axioms ToE.ConditionLattice.not_countable_classes_moving
 #print axioms ToE.ConditionLattice.countable_classes_iff
+#print axioms ToE.ConditionLattice.continuum_le_of_cover
+#print axioms ToE.ConditionLattice.evEquiv_code
+#print axioms ToE.ConditionLattice.mk_codes
+#print axioms ToE.ConditionLattice.continuum_classes
+#print axioms ToE.ConditionLattice.no_index_classes

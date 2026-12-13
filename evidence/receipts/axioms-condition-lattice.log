@@ -36,3 +36,8 @@
 'ToE.ConditionLattice.family_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.not_countable_classes_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.countable_classes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.continuum_le_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.evEquiv_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.mk_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.continuum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.no_index_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
