@@ -106,6 +106,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | Without F the closure set is K or its sub-stochastic version with symmetry ℤ₃ only; without C σ and J are undefined in the lasting regime; without A complex structure is contingent; without R σ is irreducible extra data | `KF_eq_K`, `stab_Ksub_iff`, `minusC_eventually_no_map`, `shift_no_sector`, `zcyc_sector`, `minusR_irreducible` | `src/NeighbourhoodCases.lean` | see receipt | conditions |
 | The cycle-type table for n ≤ 5: single frequency for σ⁴ = 1 or σ⁶ = 1, two for a 5-cycle; ranges, J and U(d) commutants per row; row, column and joint breaking for n = 3 and the 4-cycle | `finrank_div6`, `finrank_div4`, `two_freq_n5`, `commutant_of_int`, `U_n311`, `rows_cols_n3`, `joint_n4c4` | `src/CycleTable.lean` | see receipt | J, symmetry |
 | Exact cone stabilisers U(2) × ℤ₃ (n = 3) and U(2) × ℤ₂ (4-cycle); the 5-cycle commutant is U(5) × U(5); native-invariant quartics are quadratic in the four norms | `stab_iff3`, `stab_iff4`, `I_not_K`, `commutant_n5`, `quartic_schur` | `src/Remaining.lean` | see receipt | cycle table, scalar |
+| Every homogeneous quartic polynomial on the scalar space is the diagonal of a 4-linear form, so every native-invariant quartic is quadratic in the four norms | `exists_multilinear_of_homogeneous`, `quartic_schur_poly` | `src/QuarticPolar.lean` | see receipt | scalar |
 
 The exact Lean statements, with what each one does and doesn't cover, are in [STATEMENTS.md](STATEMENTS.md).
 

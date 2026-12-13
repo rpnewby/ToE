@@ -1,0 +1,7 @@
+'ToE.QuarticPolar.coord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.monoForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.prod_getD_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.monoForm_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.exists_multilinear_of_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.quartic_schur_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.QuarticPolar.quartic_schur_poly_full' depends on axioms: [propext, Classical.choice, Quot.sound]
