@@ -1,0 +1,23 @@
+import TypeConservation
+#print axioms ToE.TypeConservation.fix_invariant
+#print axioms ToE.TypeConservation.orth_invariant
+#print axioms ToE.TypeConservation.orth_support
+#print axioms ToE.TypeConservation.admissible_of_equivariant
+#print axioms ToE.TypeConservation.comm_typeProj_of_equivariant
+#print axioms ToE.TypeConservation.equivariant_conserves
+#print axioms ToE.TypeConservation.permMat_fixes_dynIndicator
+#print axioms ToE.TypeConservation.relabellings_insufficient
+#print axioms ToE.TypeConservation.phaseRep_unitary
+#print axioms ToE.TypeConservation.fix_phaseGroup
+#print axioms ToE.TypeConservation.equivariant_phaseGroup_iff
+#print axioms ToE.TypeConservation.phase_admissible_iff
+#print axioms ToE.TypeConservation.signFlip_unitary
+#print axioms ToE.TypeConservation.fix_signGroup
+#print axioms ToE.TypeConservation.signGroup_offdiag
+#print axioms ToE.TypeConservation.τRot_admissible
+#print axioms ToE.TypeConservation.τRot_not_signEquivariant
+#print axioms ToE.TypeConservation.X₀_conserved_by_sign
+#print axioms ToE.TypeConservation.X₀_trace
+#print axioms ToE.TypeConservation.X₀_not_Y
+#print axioms ToE.TypeConservation.equivariant_conserves_hypercharge
+#print axioms ToE.TypeConservation.phase_conserved_traceless_iff
