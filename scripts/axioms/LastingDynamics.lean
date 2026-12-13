@@ -1,0 +1,27 @@
+import LastingDynamics
+#print axioms ToE.LastingDynamics.skew_adjoint
+#print axioms ToE.LastingDynamics.replay_zero
+#print axioms ToE.LastingDynamics.iterate_sub
+#print axioms ToE.LastingDynamics.replay_eq_self_iff
+#print axioms ToE.LastingDynamics.tau_replay_comm
+#print axioms ToE.LastingDynamics.tau_iterate_comm
+#print axioms ToE.LastingDynamics.tau_iterate_ne_zero
+#print axioms ToE.LastingDynamics.lasting_motion
+#print axioms ToE.LastingDynamics.burden_step
+#print axioms ToE.LastingDynamics.strict_decrease
+#print axioms ToE.LastingDynamics.tau_orbit_tendsto_zero
+#print axioms ToE.LastingDynamics.replay_mem_orthogonal
+#print axioms ToE.LastingDynamics.replay_tendsto_projection
+#print axioms ToE.LastingDynamics.projection_fixed
+#print axioms ToE.LastingDynamics.tau_ne_zero_iff
+#print axioms ToE.LastingDynamics.three_le_card_of_not_involution
+#print axioms ToE.LastingDynamics.exists_tau_ne_zero
+#print axioms ToE.LastingDynamics.spine_lasting_iff
+#print axioms ToE.LastingDynamics.spine_moves_iff
+#print axioms ToE.LastingDynamics.involution_static
+#print axioms ToE.LastingDynamics.identity_static
+#print axioms ToE.LastingDynamics.fin_two_static
+#print axioms ToE.LastingDynamics.three_cycle_lasting
+#print axioms ToE.LastingDynamics.burden_blind
+#print axioms ToE.LastingDynamics.identity_unique_zero
+#print axioms ToE.LastingDynamics.from_point_to_lasting

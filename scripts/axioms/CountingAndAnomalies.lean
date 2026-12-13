@@ -1,0 +1,24 @@
+import CountingAndAnomalies
+#print axioms ToE.CountingAndAnomalies.canonical_fits_dimension
+#print axioms ToE.CountingAndAnomalies.gauge_dims
+#print axioms ToE.CountingAndAnomalies.yukawa_dim
+#print axioms ToE.CountingAndAnomalies.quartic_dim
+#print axioms ToE.CountingAndAnomalies.phi3_dim
+#print axioms ToE.CountingAndAnomalies.phi6_dim
+#print axioms ToE.CountingAndAnomalies.four_fermi_dim
+#print axioms ToE.CountingAndAnomalies.yukawa_sq_dim
+#print axioms ToE.CountingAndAnomalies.sm_nonneg_iff
+#print axioms ToE.CountingAndAnomalies.sm_marginal_iff
+#print axioms ToE.CountingAndAnomalies.sm_marginal_iff'
+#print axioms ToE.CountingAndAnomalies.sm_marginal_unique_nat
+#print axioms ToE.CountingAndAnomalies.sm_nonneg_nat
+#print axioms ToE.CountingAndAnomalies.d4_cdim
+#print axioms ToE.CountingAndAnomalies.d4_negative_of_dim_gt
+#print axioms ToE.CountingAndAnomalies.d4_nonrenormalisable_examples
+#print axioms ToE.CountingAndAnomalies.d4_classification
+#print axioms ToE.CountingAndAnomalies.four_fermi_negative_iff
+#print axioms ToE.CountingAndAnomalies.evenStates_eq
+#print axioms ToE.CountingAndAnomalies.even_linear_trace
+#print axioms ToE.CountingAndAnomalies.even_cubic_trace
+#print axioms ToE.CountingAndAnomalies.trace_sums
+#print axioms ToE.CountingAndAnomalies.witten_even
