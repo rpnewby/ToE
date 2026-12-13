@@ -26,3 +26,9 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.unbounded_universes
 #print axioms ToE.ConditionLattice.six_evEquiv_iff
 #print axioms ToE.ConditionLattice.six_eventual_classes
+#print axioms ToE.ConditionLattice.evEquiv_equivalence
+#print axioms ToE.ConditionLattice.evEquiv_of_hist
+#print axioms ToE.ConditionLattice.settled_evEquiv_iff
+#print axioms ToE.ConditionLattice.minusO_eventual_classes
+#print axioms ToE.ConditionLattice.not_countable_classes
+#print axioms ToE.ConditionLattice.card_settled_subsets

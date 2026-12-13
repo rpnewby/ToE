@@ -55,6 +55,19 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   levels). The variety sits in the replays before the conditions take hold. Under identical
   eventual behaviour (`EvEquiv`) the six have exactly one class for each `n ≥ 2`, the number of
   possibilities (`six_eventual_classes`).
+* Two identifications (GCPU-09). Historical equivalence `HistEquiv`: the whole registration
+  history equal up to relabelling. Eventual equivalence `EvEquiv`: the futures equal up to
+  relabelling and a shift of the start, keeping every possibility (registered or not) and
+  every mark used from the start on. `EvEquiv` is an equivalence relation
+  (`evEquiv_equivalence`) and is implied by `HistEquiv` (`evEquiv_of_hist`). Keeping
+  unregistered possibilities is what keeps removing F visible.
+* Eventual classes by configuration. The 2 subsets containing R, A, C, F and S: models are
+  eventually equivalent exactly when they have equally many possibilities
+  (`settled_evEquiv_iff`); countably many classes, one per `n ≥ 2` with O
+  (`six_eventual_classes`), one per `n ≥ 0` without (`minusO_eventual_classes`). The 56 subsets
+  lacking one of R, A, F: no countable family of systems meets every class, so the classes are
+  uncountable (`not_countable_classes`, within `Type`). The remaining 6 (R, A, F present, not
+  both S and C) are open.
 
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
@@ -971,27 +984,133 @@ at every later replay; marks never used from that replay on are dropped. -/
 def usedFrom (s : System) (N : ℕ) : Type := {l : s.Λ // ∃ x t, N ≤ t ∧ s.reg x l t}
 
 /-- `s` from replay `N` and `s'` from replay `N'` are the same system: a bijection of all
-possibilities, a bijection of the marks used from then on, and registration matched at every
-later replay. -/
-structure EvIso (s s' : System) where
-  N : ℕ
-  N' : ℕ
+possibilities (registered or not), a bijection of the marks used from then on, and registration
+matched at every later replay. -/
+structure EvIsoAt (s s' : System) (N N' : ℕ) where
   eΩ : s.Ω ≃ s'.Ω
   eΛ : usedFrom s N ≃ usedFrom s' N'
   reg_iff : ∀ x (l : usedFrom s N) t, s.reg x l.1 (N + t) ↔ s'.reg (eΩ x) (eΛ l).1 (N' + t)
 
-/-- Identical eventual behaviour. -/
-def EvEquiv (s s' : System) : Prop := Nonempty (EvIso s s')
+/-- Identical eventual behaviour: equal futures up to relabelling and a shift of the start. -/
+def EvEquiv (s s' : System) : Prop := ∃ N N', Nonempty (EvIsoAt s s' N N')
+
+/-- Identical histories: equal registration at every replay up to relabelling. -/
+def HistEquiv (s s' : System) : Prop := Nonempty (ToE.NullAndO.Iso s s')
+
+/-- A mark used from replay `M` on is used from any earlier replay `N` on. -/
+def usedFrom.mono {s : System} {N M : ℕ} (h : N ≤ M) (l : usedFrom s M) : usedFrom s N :=
+  ⟨l.1, by obtain ⟨x, t, ht, hr⟩ := l.2; exact ⟨x, t, by omega, hr⟩⟩
+
+namespace EvIsoAt
+
+variable {s s' s'' : System} {N N' K : ℕ}
+
+def refl (s : System) (N : ℕ) : EvIsoAt s s N N :=
+  ⟨Equiv.refl _, Equiv.refl _, fun _ _ _ => Iff.rfl⟩
+
+def symm (e : EvIsoAt s s' N N') : EvIsoAt s' s N' N where
+  eΩ := e.eΩ.symm
+  eΛ := e.eΛ.symm
+  reg_iff x l t := by
+    have := e.reg_iff (e.eΩ.symm x) (e.eΛ.symm l) t
+    rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply] at this
+    exact this.symm
+
+def comp (a : EvIsoAt s s' N N') (b : EvIsoAt s' s'' N' K) : EvIsoAt s s'' N K where
+  eΩ := a.eΩ.trans b.eΩ
+  eΛ := a.eΛ.trans b.eΛ
+  reg_iff x l t := (a.reg_iff x l t).trans (b.reg_iff (a.eΩ x) (a.eΛ l) t)
+
+theorem fwd (e : EvIsoAt s s' N N') (k : ℕ) (l : usedFrom s (N + k)) :
+    ∃ x t, N' + k ≤ t ∧ s'.reg x (e.eΛ (usedFrom.mono (by omega) l)).1 t := by
+  obtain ⟨x, t, ht, hr⟩ := l.2
+  refine ⟨e.eΩ x, N' + (t - N), by omega, ?_⟩
+  have := (e.reg_iff x (usedFrom.mono (by omega) l) (t - N)).1
+  exact this (by rw [show N + (t - N) = t by omega]; exact hr)
+
+/-- Starting both sides `k` replays later. -/
+def shift (e : EvIsoAt s s' N N') (k : ℕ) : EvIsoAt s s' (N + k) (N' + k) where
+  eΩ := e.eΩ
+  eΛ :=
+    { toFun := fun l => ⟨_, e.fwd k l⟩
+      invFun := fun l => ⟨_, e.symm.fwd k l⟩
+      left_inv := fun l => by
+        apply Subtype.ext
+        change (e.eΛ.symm (usedFrom.mono _ ⟨(e.eΛ (usedFrom.mono _ l)).1, _⟩)).1 = l.1
+        have : (usedFrom.mono (by omega) ⟨(e.eΛ (usedFrom.mono (by omega) l)).1, e.fwd k l⟩ :
+            usedFrom s' N') = e.eΛ (usedFrom.mono (by omega) l) := Subtype.ext rfl
+        rw [this, Equiv.symm_apply_apply]
+        rfl
+      right_inv := fun l => by
+        apply Subtype.ext
+        change (e.eΛ (usedFrom.mono _ ⟨(e.eΛ.symm (usedFrom.mono _ l)).1, _⟩)).1 = l.1
+        have : (usedFrom.mono (by omega) ⟨(e.eΛ.symm (usedFrom.mono (by omega) l)).1,
+            e.symm.fwd k l⟩ : usedFrom s N) = e.eΛ.symm (usedFrom.mono (by omega) l) :=
+          Subtype.ext rfl
+        rw [this, Equiv.apply_symm_apply]
+        rfl }
+  reg_iff x l t := by
+    have := e.reg_iff x (usedFrom.mono (by omega) l) (k + t)
+    rw [← Nat.add_assoc, ← Nat.add_assoc] at this
+    exact this
+
+end EvIsoAt
+
+/-- **Eventual equivalence is an equivalence relation**, so its classes are well defined. -/
+theorem evEquiv_equivalence : Equivalence EvEquiv where
+  refl s := ⟨0, 0, ⟨EvIsoAt.refl s 0⟩⟩
+  symm := fun ⟨N, N', ⟨e⟩⟩ => ⟨N', N, ⟨e.symm⟩⟩
+  trans := @fun _ s' s'' ⟨N1, N1', ⟨a⟩⟩ ⟨N2, N2', ⟨b⟩⟩ => by
+    have b' : EvIsoAt s' s'' (N1' + N2) (N2' + N1') := by
+      rw [Nat.add_comm N1' N2]; exact b.shift N1'
+    exact ⟨N1 + N2, N2' + N1', ⟨(a.shift N2).comp b'⟩⟩
+
+/-- Identical histories imply identical eventual behaviour. -/
+theorem evEquiv_of_hist {s s' : System} (h : HistEquiv s s') : EvEquiv s s' := by
+  obtain ⟨e⟩ := h
+  refine ⟨0, 0, ⟨e.eΩ, ?_, fun x l t => ?_⟩⟩
+  · exact
+      { toFun := fun l => ⟨e.eΛ l.1, by
+          obtain ⟨x, t, ht, hr⟩ := l.2; exact ⟨e.eΩ x, t, ht, (e.reg_iff x l.1 t).1 hr⟩⟩
+        invFun := fun l => ⟨e.eΛ.symm l.1, by
+          obtain ⟨x, t, ht, hr⟩ := l.2
+          refine ⟨e.eΩ.symm x, t, ht, (e.reg_iff _ _ t).2 ?_⟩
+          rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]; exact hr⟩
+        left_inv := fun l => Subtype.ext (e.eΛ.symm_apply_apply l.1)
+        right_inv := fun l => Subtype.ext (e.eΛ.apply_symm_apply l.1) }
+  · exact e.reg_iff x l.1 (0 + t)
 
 theorem finite_of_P {s : System} (h : P s) : Finite s.Ω :=
   (finite_iff Finset.univ).2 ⟨Finset.mem_univ _, Finset.mem_univ _, Finset.mem_univ _⟩ s
     ((satSet_univ_iff_P s).2 h)
 
-theorem two_le_card_of_P {s : System} (h : P s) : 2 ≤ Nat.card s.Ω := by
-  have := finite_of_P h
-  obtain ⟨a, b, hab⟩ := h.1
+theorem two_le_card_of_O {s : System} [Finite s.Ω] (h : CondO s) : 2 ≤ Nat.card s.Ω := by
+  obtain ⟨a, b, hab⟩ := h
   have : Nontrivial s.Ω := ⟨⟨a, b, hab⟩⟩
   exact Finite.one_lt_card_iff_nontrivial.2 this
+
+theorem two_le_card_of_P {s : System} (h : P s) : 2 ≤ Nat.card s.Ω := by
+  have := finite_of_P h
+  exact two_le_card_of_O h.1
+
+/-- Under eventual S, C, F and R the registration settles into one mark per possibility, the marks
+of different possibilities different. -/
+theorem settle {s : System} (hS : Eventually (SAt s)) (hC : Eventually (CAt s))
+    (hF : Eventually (FAt s)) (hR : Eventually (RAt s)) :
+    ∃ N, ∃ κ : s.Ω → s.Λ, (∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) ∧
+      ∀ x y, κ x = κ y → x = y := by
+  obtain ⟨N1, h1⟩ := hS
+  obtain ⟨N2, h2⟩ := hC
+  obtain ⟨N3, h3⟩ := hF
+  obtain ⟨N4, h4⟩ := hR
+  have hFN : ∀ x, ∃ l, s.reg x l (N1 + N2 + N3 + N4) := h3 _ (by omega)
+  choose κ hκ using hFN
+  have hκt : ∀ t, N1 + N2 + N3 + N4 ≤ t → ∀ x, s.reg x (κ x) t := fun t ht x =>
+    persist (N := N1) h1 (by omega) ht (hκ x)
+  refine ⟨N1 + N2 + N3 + N4, κ, fun t ht x l => ⟨fun hr => ?_, fun hl => ?_⟩, fun x y hxy => ?_⟩
+  · exact h2 t (by omega) x l (κ x) hr (hκt t ht x)
+  · subst hl; exact hκt t ht x
+  · exact h4 _ (by omega) x y (κ x) (hκ x) (hxy ▸ hκ y)
 
 /-- Under the settled registration `κ` from replay `N`, the marks used from `N` on are exactly
 the marks `κ x`, one for each possibility. -/
@@ -1006,46 +1125,152 @@ theorem settledEquiv_val {s : System} {N : ℕ} {κ : s.Ω → s.Λ}
     (hN : ∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) (hinj : ∀ x y, κ x = κ y → x = y)
     (x : s.Ω) : (settledEquiv hN hinj x).1 = κ x := rfl
 
-/-- **The eventual universes of the six are classified by one number.** Two models of the six
-have identical eventual behaviour exactly when they have the same number of possibilities. -/
-theorem six_evEquiv_iff {s s' : System} (h : P s) (h' : P s') :
-    EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω := by
-  have := finite_of_P h
-  have := finite_of_P h'
+/-- Two settled systems with equally many possibilities have identical eventual behaviour. -/
+theorem evEquiv_of_settled {s s' : System} {N N' : ℕ} {κ : s.Ω → s.Λ} {κ' : s'.Ω → s'.Λ}
+    (hN : ∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) (hinj : ∀ x y, κ x = κ y → x = y)
+    (hN' : ∀ t, N' ≤ t → ∀ x l, s'.reg x l t ↔ l = κ' x) (hinj' : ∀ x y, κ' x = κ' y → x = y)
+    (eΩ : s.Ω ≃ s'.Ω) : EvEquiv s s' := by
+  let g := settledEquiv hN hinj
+  let g' := settledEquiv hN' hinj'
+  refine ⟨N, N', ⟨eΩ, g.symm.trans (eΩ.trans g'), fun x l t => ?_⟩⟩
+  rw [hN (N + t) (by omega), hN' (N' + t) (by omega)]
+  simp only [Equiv.trans_apply]
+  rw [settledEquiv_val hN' hinj']
   constructor
-  · rintro ⟨e⟩
+  · intro hl
+    have : g.symm l = x := by
+      apply g.injective
+      rw [Equiv.apply_symm_apply]
+      exact Subtype.ext hl
+    rw [this]
+  · intro hl
+    have h1 : g.symm l = x := eΩ.injective (hinj' _ _ hl)
+    rw [← h1]
+    exact (settledEquiv_val hN hinj (g.symm l)).symm.trans
+      (congrArg Subtype.val (Equiv.apply_symm_apply g l)) |>.symm
+
+/-- **The settled configurations.** If `T` contains R, A, C, F and S, two models of `T` have
+identical eventual behaviour exactly when they have the same (finite) number of possibilities. -/
+theorem settled_evEquiv_iff {T : Finset Cond} (hR : Cond.R ∈ T) (hA : Cond.A ∈ T)
+    (hC : Cond.C ∈ T) (hF : Cond.F ∈ T) (hS : Cond.S ∈ T) {s s' : System} (hs : SatSet T s)
+    (hs' : SatSet T s') : EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω := by
+  have := (finite_iff T).2 ⟨hR, hA, hF⟩ s hs
+  have := (finite_iff T).2 ⟨hR, hA, hF⟩ s' hs'
+  constructor
+  · rintro ⟨N, N', ⟨e⟩⟩
     exact Nat.card_congr e.eΩ
   · intro hcard
     obtain ⟨eΩ⟩ := Finite.card_eq.1 hcard
-    obtain ⟨N, κ, hN, hinj, -, -⟩ := P_imp_Q s h
-    obtain ⟨N', κ', hN', hinj', -, -⟩ := P_imp_Q s' h'
-    let g := settledEquiv hN hinj
-    let g' := settledEquiv hN' hinj'
-    refine ⟨⟨N, N', eΩ, g.symm.trans (eΩ.trans g'), fun x l t => ?_⟩⟩
-    rw [hN (N + t) (by omega), hN' (N' + t) (by omega)]
-    simp only [Equiv.trans_apply]
-    rw [settledEquiv_val hN' hinj']
-    constructor
-    · intro hl
-      have : g.symm l = x := by
-        apply g.injective
-        rw [Equiv.apply_symm_apply]
-        exact Subtype.ext hl
-      rw [this]
-    · intro hl
-      have h1 : g.symm l = x := eΩ.injective (hinj' _ _ hl)
-      rw [← h1]
-      exact (settledEquiv_val hN hinj (g.symm l)).symm.trans
-        (congrArg Subtype.val (Equiv.apply_symm_apply g l)) |>.symm
+    obtain ⟨N, κ, hN, hinj⟩ := settle (hs _ hS) (hs _ hC) (hs _ hF) (hs _ hR)
+    obtain ⟨N', κ', hN', hinj'⟩ := settle (hs' _ hS) (hs' _ hC) (hs' _ hF) (hs' _ hR)
+    exact evEquiv_of_settled hN hinj hN' hinj' eΩ
 
-/-- **Exactly countably many eventual universes for the six, indexed by `n ≥ 2`.** On models of
-the six, identical eventual behaviour is "same number of possibilities"; that number is at least
-2 for every model, and every `n ≥ 2` occurs. -/
+/-- **The eventual universes of the six are classified by one number.** -/
+theorem six_evEquiv_iff {s s' : System} (h : P s) (h' : P s') :
+    EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω :=
+  settled_evEquiv_iff (T := Finset.univ) (Finset.mem_univ _) (Finset.mem_univ _)
+    (Finset.mem_univ _) (Finset.mem_univ _) (Finset.mem_univ _) ((satSet_univ_iff_P s).2 h)
+    ((satSet_univ_iff_P s').2 h')
+
+/-- **Exactly countably many eventual universes for the six, indexed by `n ≥ 2`.** -/
 theorem six_eventual_classes :
     (∀ s s', P s → P s' → (EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω)) ∧
     (∀ s, P s → 2 ≤ Nat.card s.Ω) ∧
     (∀ n, 2 ≤ n → ∃ s, P s ∧ Nat.card s.Ω = n) :=
   ⟨fun _ _ h h' => six_evEquiv_iff h h', fun _ h => two_le_card_of_P h, fun n hn =>
     ⟨canon n, (satSet_univ_iff_P _).1 fun c _ => canon_all n hn c, by simp⟩⟩
+
+/-- `canon n` satisfies R, A, C, F and S for every `n`, including 0 and 1. -/
+theorem canon_RACFS (n : ℕ) : ∀ c, c ≠ Cond.O → Holds c (canon n) := by
+  intro c hc
+  cases c
+  · exact absurd rfl hc
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.symm.trans h'⟩
+  · exact ⟨0, fun _ _ => ⟨Finset.univ.toList, fun _ l _ => by simp⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.trans h'.symm⟩
+  · exact ⟨0, fun _ _ x => ⟨x, rfl⟩⟩
+  · exact ⟨0, fun _ _ _ _ h => h⟩
+
+/-- **The six without O.** Models with R, A, C, F and S have one eventual universe for each
+`n ≥ 0`. -/
+theorem minusO_eventual_classes :
+    let T : Finset Cond := {Cond.R, Cond.A, Cond.C, Cond.F, Cond.S}
+    (∀ s s', SatSet T s → SatSet T s' → (EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω)) ∧
+    (∀ n, ∃ s, SatSet T s ∧ Nat.card s.Ω = n) := by
+  intro T
+  refine ⟨fun s s' hs hs' => settled_evEquiv_iff (by decide) (by decide) (by decide) (by decide)
+    (by decide) hs hs', fun n => ⟨canon n, fun c hc => canon_RACFS n c ?_, by simp⟩⟩
+  intro h; subst h; exact absurd hc (by decide)
+
+/-! ### The configurations that permit infinite models -/
+
+/-- Every possibility on one mark: every condition but R. -/
+abbrev oneMark (K : Type) : System := ⟨Bool × K, Unit, fun _ _ _ => True⟩
+
+/-- Each possibility on its own mark: every condition but A. -/
+abbrev ownMark (K : Type) : System := ⟨Bool × K, Bool × K, fun x l _ => l = x⟩
+
+/-- Nothing registered: every condition but F. -/
+abbrev noMark (K : Type) : System := ⟨Bool × K, Unit, fun _ _ _ => False⟩
+
+theorem oneMark_holds (K : Type) (k : K) : ∀ d, d ≠ Cond.R → Holds d (oneMark K) := by
+  intro d hd
+  cases d
+  · exact ⟨(false, k), (true, k), by simp⟩
+  · exact absurd rfl hd
+  · exact ⟨0, fun _ _ => ⟨[()], fun _ _ _ => by simp⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ _ _ => rfl⟩
+  · exact ⟨0, fun _ _ _ => ⟨(), trivial⟩⟩
+  · exact ⟨0, fun _ _ _ _ h => h⟩
+
+theorem ownMark_holds (K : Type) (k : K) : ∀ d, d ≠ Cond.A → Holds d (ownMark K) := by
+  intro d hd
+  cases d
+  · exact ⟨(false, k), (true, k), by simp⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.symm.trans h'⟩
+  · exact absurd rfl hd
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.trans h'.symm⟩
+  · exact ⟨0, fun _ _ x => ⟨x, rfl⟩⟩
+  · exact ⟨0, fun _ _ _ _ h => h⟩
+
+theorem noMark_holds (K : Type) (k : K) : ∀ d, d ≠ Cond.F → Holds d (noMark K) := by
+  intro d hd
+  cases d
+  · exact ⟨(false, k), (true, k), by simp⟩
+  · exact ⟨0, fun _ _ _ _ _ h => h.elim⟩
+  · exact ⟨0, fun _ _ => ⟨[], fun _ _ h => h.elim⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ h => h.elim⟩
+  · exact absurd rfl hd
+  · exact ⟨0, fun _ _ _ _ h => h.elim⟩
+
+/-- **Uncountably many eventual universes when infinite models are permitted.** If `T` lacks one
+of R, A, F, then for every countable family of systems `f`, some model of `T` has eventual
+behaviour different from every member: its possibility space is too large (Cantor). So no
+countable list of eventual universes is complete. (Within `Type`.) -/
+theorem not_countable_classes (T : Finset Cond) (h : ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T))
+    (f : ℕ → System) : ∃ s, SatSet T s ∧ ∀ n, ¬ EvEquiv s (f n) := by
+  let α := Σ n, (f n).Ω
+  have key : ∀ s : System, s.Ω = (Bool × Set α) → ∀ n, ¬ EvEquiv s (f n) := by
+    intro s hΩ n ⟨N, N', ⟨e⟩⟩
+    let g : Set α → α := fun S => ⟨n, e.eΩ (cast hΩ.symm (false, S))⟩
+    refine Function.cantor_injective g fun S S' hSS => ?_
+    have h1 : e.eΩ (cast hΩ.symm (false, S)) = e.eΩ (cast hΩ.symm (false, S')) :=
+      eq_of_heq (Sigma.mk.inj hSS).2
+    have h2 := e.eΩ.injective h1
+    have h3 : ((false, S) : Bool × Set α) = (false, S') := (cast_inj _).1 h2
+    exact (Prod.mk.inj h3).2
+  by_cases hR : Cond.R ∈ T
+  · by_cases hA : Cond.A ∈ T
+    · have hF : Cond.F ∉ T := fun hF => h ⟨hR, hA, hF⟩
+      exact ⟨noMark (Set α), satSet_of_all_but (noMark_holds _ ∅) hF, key _ rfl⟩
+    · exact ⟨ownMark (Set α), satSet_of_all_but (ownMark_holds _ ∅) hA, key _ rfl⟩
+  · exact ⟨oneMark (Set α), satSet_of_all_but (oneMark_holds _ ∅) hR, key _ rfl⟩
+
+theorem card_settled_subsets :
+    (Finset.univ.filter fun T : Finset Cond =>
+      Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T ∧ Cond.S ∈ T).card = 2 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+      ¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T)).card = 56 := by
+  decide
 
 end ToE.ConditionLattice
