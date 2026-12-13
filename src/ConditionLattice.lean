@@ -50,10 +50,11 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   6 and 2 subsets (`kind_pattern_counts`).
 * Rulesets are not outcomes. Up to isomorphism (`NullAndO.Iso`), every configuration has
   infinitely many distinct universes (`infinitely_many_universes`), and no bound on their size:
-  for every type `K`, each configuration has a model whose registered marks contain a copy of
-  `K` (`unbounded_universes`). The variety sits in the replays before the conditions take hold,
-  which the eventual reading leaves free. Counting universes therefore needs a coarser
-  identification, such as eventual behaviour; that count is not attempted here.
+  for every `K : Type`, each configuration has a model whose registered marks contain a copy of
+  `K` (`unbounded_universes`; a bound within `Type`, the claim beyond it depends on universe
+  levels). The variety sits in the replays before the conditions take hold. Under identical
+  eventual behaviour (`EvEquiv`) the six have exactly one class for each `n ≥ 2`, the number of
+  possibilities (`six_eventual_classes`).
 
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
@@ -949,14 +950,102 @@ theorem big_all (K : Type) : ∀ c, Holds c (big K) := by
     simp only [show t ≠ 0 by omega, show t + 1 ≠ 0 by omega, ite_false] at h ⊢
     exact h
 
-/-- **No bound on the size of a universe, in any configuration.** For every type `K`, every
-subset has a model whose registered marks include a copy of `K`. The difference lies in what
-happens before the conditions take hold: the eventual reading leaves early replays free. So the
-universes of a configuration, up to `Iso`, are not counted by any cardinal; a count needs a
-coarser identification (for example, by eventual behaviour). -/
+/-- **No bound on the size of a universe within `Type`, in any configuration.** For every `K : Type`,
+every subset has a model whose registered marks include a copy of `K`. The difference lies in
+what happens before the conditions take hold: the eventual reading leaves early replays free.
+So no cardinal of `Type` bounds the universes of a configuration up to `Iso`. The stronger claim
+that no cardinal count exists at all depends on universe levels and is not made here. -/
 theorem unbounded_universes (T : Finset Cond) (K : Type) :
     ∃ s, SatSet T s ∧ ∃ f : K → s.Λ, Function.Injective f ∧ ∀ k, ∃ x t, s.reg x (f k) t :=
   ⟨big K, fun c _ => big_all K c, Sum.inr, Sum.inr_injective,
     fun _ => ⟨false, 0, by simp⟩⟩
+
+/-! ## Eventual behaviour of the six (GCPU-09)
+
+Two identifications of universes. Identical histories: `NullAndO.Iso`, registration matched at
+every replay. Identical eventual behaviour: `EvIso`, matched from some replay on each side,
+keeping the whole possibility space, all marks used from that replay on, and the registration
+at every later replay; marks never used from that replay on are dropped. -/
+
+/-- The marks used at or after replay `N`. -/
+def usedFrom (s : System) (N : ℕ) : Type := {l : s.Λ // ∃ x t, N ≤ t ∧ s.reg x l t}
+
+/-- `s` from replay `N` and `s'` from replay `N'` are the same system: a bijection of all
+possibilities, a bijection of the marks used from then on, and registration matched at every
+later replay. -/
+structure EvIso (s s' : System) where
+  N : ℕ
+  N' : ℕ
+  eΩ : s.Ω ≃ s'.Ω
+  eΛ : usedFrom s N ≃ usedFrom s' N'
+  reg_iff : ∀ x (l : usedFrom s N) t, s.reg x l.1 (N + t) ↔ s'.reg (eΩ x) (eΛ l).1 (N' + t)
+
+/-- Identical eventual behaviour. -/
+def EvEquiv (s s' : System) : Prop := Nonempty (EvIso s s')
+
+theorem finite_of_P {s : System} (h : P s) : Finite s.Ω :=
+  (finite_iff Finset.univ).2 ⟨Finset.mem_univ _, Finset.mem_univ _, Finset.mem_univ _⟩ s
+    ((satSet_univ_iff_P s).2 h)
+
+theorem two_le_card_of_P {s : System} (h : P s) : 2 ≤ Nat.card s.Ω := by
+  have := finite_of_P h
+  obtain ⟨a, b, hab⟩ := h.1
+  have : Nontrivial s.Ω := ⟨⟨a, b, hab⟩⟩
+  exact Finite.one_lt_card_iff_nontrivial.2 this
+
+/-- Under the settled registration `κ` from replay `N`, the marks used from `N` on are exactly
+the marks `κ x`, one for each possibility. -/
+noncomputable def settledEquiv {s : System} {N : ℕ} {κ : s.Ω → s.Λ}
+    (hN : ∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) (hinj : ∀ x y, κ x = κ y → x = y) :
+    s.Ω ≃ usedFrom s N :=
+  Equiv.ofBijective (fun x => ⟨κ x, x, N, le_rfl, (hN N le_rfl x (κ x)).2 rfl⟩)
+    ⟨fun x y h => hinj x y (congrArg Subtype.val h), fun ⟨l, x, t, ht, hr⟩ =>
+      ⟨x, Subtype.ext ((hN t ht x l).1 hr).symm⟩⟩
+
+theorem settledEquiv_val {s : System} {N : ℕ} {κ : s.Ω → s.Λ}
+    (hN : ∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) (hinj : ∀ x y, κ x = κ y → x = y)
+    (x : s.Ω) : (settledEquiv hN hinj x).1 = κ x := rfl
+
+/-- **The eventual universes of the six are classified by one number.** Two models of the six
+have identical eventual behaviour exactly when they have the same number of possibilities. -/
+theorem six_evEquiv_iff {s s' : System} (h : P s) (h' : P s') :
+    EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω := by
+  have := finite_of_P h
+  have := finite_of_P h'
+  constructor
+  · rintro ⟨e⟩
+    exact Nat.card_congr e.eΩ
+  · intro hcard
+    obtain ⟨eΩ⟩ := Finite.card_eq.1 hcard
+    obtain ⟨N, κ, hN, hinj, -, -⟩ := P_imp_Q s h
+    obtain ⟨N', κ', hN', hinj', -, -⟩ := P_imp_Q s' h'
+    let g := settledEquiv hN hinj
+    let g' := settledEquiv hN' hinj'
+    refine ⟨⟨N, N', eΩ, g.symm.trans (eΩ.trans g'), fun x l t => ?_⟩⟩
+    rw [hN (N + t) (by omega), hN' (N' + t) (by omega)]
+    simp only [Equiv.trans_apply]
+    rw [settledEquiv_val hN' hinj']
+    constructor
+    · intro hl
+      have : g.symm l = x := by
+        apply g.injective
+        rw [Equiv.apply_symm_apply]
+        exact Subtype.ext hl
+      rw [this]
+    · intro hl
+      have h1 : g.symm l = x := eΩ.injective (hinj' _ _ hl)
+      rw [← h1]
+      exact (settledEquiv_val hN hinj (g.symm l)).symm.trans
+        (congrArg Subtype.val (Equiv.apply_symm_apply g l)) |>.symm
+
+/-- **Exactly countably many eventual universes for the six, indexed by `n ≥ 2`.** On models of
+the six, identical eventual behaviour is "same number of possibilities"; that number is at least
+2 for every model, and every `n ≥ 2` occurs. -/
+theorem six_eventual_classes :
+    (∀ s s', P s → P s' → (EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω)) ∧
+    (∀ s, P s → 2 ≤ Nat.card s.Ω) ∧
+    (∀ n, 2 ≤ n → ∃ s, P s ∧ Nat.card s.Ω = n) :=
+  ⟨fun _ _ h h' => six_evEquiv_iff h h', fun _ h => two_le_card_of_P h, fun n hn =>
+    ⟨canon n, (satSet_univ_iff_P _).1 fun c _ => canon_all n hn c, by simp⟩⟩
 
 end ToE.ConditionLattice

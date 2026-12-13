@@ -24,3 +24,5 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.kind_pattern_counts
 #print axioms ToE.ConditionLattice.infinitely_many_universes
 #print axioms ToE.ConditionLattice.unbounded_universes
+#print axioms ToE.ConditionLattice.six_evEquiv_iff
+#print axioms ToE.ConditionLattice.six_eventual_classes

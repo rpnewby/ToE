@@ -23,3 +23,5 @@
 'ToE.ConditionLattice.kind_pattern_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.infinitely_many_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.unbounded_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.six_evEquiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.six_eventual_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
