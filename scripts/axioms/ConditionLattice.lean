@@ -14,3 +14,5 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.finite_iff
 #print axioms ToE.ConditionLattice.card_finite_subsets
 #print axioms ToE.ConditionLattice.weaken_iff
+#print axioms ToE.ConditionLattice.A_of_freq
+#print axioms ToE.ConditionLattice.weaken_exact

@@ -29,11 +29,17 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
 * `weaken_iff` (GCPU-07, a family of equivalences): in every subset containing S, reading any of
   its other conditions as "infinitely often" instead of "from some replay on" changes nothing.
   This covers all 32 subsets containing S and every choice of weakened conditions at once.
+* `weaken_exact` (GCPU-07, exact): for every subset and every choice of its conditions read as
+  "infinitely often", the model class is unchanged exactly when each weakened condition is
+  harmless: O always; R, C and F exactly when S is in the subset; A when S is in the subset or
+  R, C and F all are (`A_of_freq`: then one replay of A already makes the possibilities finite);
+  S never. Each failure has a model in which only the weakened condition flickers (`fR`, `fC`,
+  `fF`, `fA1`, `fA2`, `fA3`, `stutter`).
 
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
 the retained finite count Q by all six. Within the 64, no two configurations are equivalent
-(`classes_injective`); the equivalences proved here are between readings (`weaken_iff`).
+(`classes_injective`); the equivalences between readings are exactly those of `weaken_exact`.
 
 All of this rests on the six independence models of `SixConditions` (each satisfies five
 conditions from birth and fails the sixth even eventually), and on the non-static models of
@@ -301,5 +307,316 @@ theorem weaken_iff (T W : Finset Cond) (hS : Cond.S ∈ T) (hSW : Cond.S ∉ W) 
     · exact (h c hc).2 hcW
   · intro h c hc
     exact ⟨fun _ => holdsFr_of_holds c s (h c hc), fun _ => h c hc⟩
+
+/-! ## Exactly which weakenings are harmless (GCPU-07) -/
+
+/-- A condition at one replay (O does not depend on the replay). -/
+def AtC : Cond → System → ℕ → Prop
+  | .O, s, _ => CondO s
+  | .R, s, t => RAt s t
+  | .A, s, t => AAt s t
+  | .C, s, t => CAt s t
+  | .F, s, t => FAt s t
+  | .S, s, t => SAt s t
+
+theorem holds_iff (c : Cond) (hc : c ≠ .O) (s : System) : Holds c s ↔ Eventually (AtC c s) := by
+  cases c <;> first | exact absurd rfl hc | exact Iff.rfl
+
+theorem holdsFr_iff (c : Cond) (hc : c ≠ .O) (s : System) :
+    HoldsFr c s ↔ Frequently (AtC c s) := by
+  cases c <;> first | exact absurd rfl hc | exact Iff.rfl
+
+/-- Registers by `g` at even replays and by `b` at odd ones. -/
+abbrev flick {Ω Λ : Type} (g b : Ω → Λ → Prop) : System :=
+  ⟨Ω, Λ, fun x l t => if t % 2 = 0 then g x l else b x l⟩
+
+/-- Registers by `g` at every replay. -/
+abbrev st {Ω Λ : Type} (g : Ω → Λ → Prop) : System := ⟨Ω, Λ, fun x l _ => g x l⟩
+
+theorem flick_even {Ω Λ : Type} (g b : Ω → Λ → Prop) (c : Cond) (hc : c ≠ .S) {t : ℕ}
+    (ht : t % 2 = 0) : AtC c (flick g b) t ↔ AtC c (st g) 0 := by
+  cases c <;> first | exact absurd rfl hc | simp [AtC, RAt, AAt, CAt, FAt, CondO, ht]
+
+theorem flick_odd {Ω Λ : Type} (g b : Ω → Λ → Prop) (c : Cond) (hc : c ≠ .S) {t : ℕ}
+    (ht : t % 2 = 1) : AtC c (flick g b) t ↔ AtC c (st b) 0 := by
+  cases c <;> first | exact absurd rfl hc | simp [AtC, RAt, AAt, CAt, FAt, CondO, ht]
+
+theorem flick_holds {Ω Λ : Type} (g b : Ω → Λ → Prop) (c : Cond) (hc : c ≠ .O) (hcS : c ≠ .S)
+    (hg : AtC c (st g) 0) (hb : AtC c (st b) 0) : Holds c (flick g b) := by
+  rw [holds_iff c hc]
+  refine ⟨0, fun t _ => ?_⟩
+  rcases Nat.mod_two_eq_zero_or_one t with h | h
+  · exact (flick_even g b c hcS h).2 hg
+  · exact (flick_odd g b c hcS h).2 hb
+
+theorem flick_fr {Ω Λ : Type} (g b : Ω → Λ → Prop) (c : Cond) (hc : c ≠ .O) (hcS : c ≠ .S)
+    (hg : AtC c (st g) 0) : HoldsFr c (flick g b) := by
+  rw [holdsFr_iff c hc]
+  exact fun N => ⟨2 * N, by omega, (flick_even g b c hcS (by omega)).2 hg⟩
+
+theorem flick_not {Ω Λ : Type} (g b : Ω → Λ → Prop) (c : Cond) (hc : c ≠ .O) (hcS : c ≠ .S)
+    (hb : ¬ AtC c (st b) 0) : ¬ Holds c (flick g b) := by
+  rw [holds_iff c hc]
+  rintro ⟨N, hN⟩
+  exact hb ((flick_odd g b c hcS (by omega : (2 * N + 1) % 2 = 1)).1 (hN _ (by omega)))
+
+theorem fin_A {Ω Λ : Type} [Fintype Λ] (g : Ω → Λ → Prop) : AtC .A (st g) 0 :=
+  ⟨Finset.univ.toList, fun _ l _ => by simp⟩
+
+theorem mA_not_A : ¬ AAt mA 0 := fun h => (wit_fails .A).1 ⟨0, fun _ _ => h⟩
+
+/-- If a weakened condition holds in the model, the subset's class is not unchanged. -/
+theorem not_equiv_of {T W : Finset Cond} (hWT : W ⊆ T) {c : Cond} (hc : c ∈ W) {s : System}
+    (hfr : HoldsFr c s) (hnot : ¬ Holds c s) (hrest : ∀ d ∈ T, d ≠ c → Holds d s) :
+    ¬ ∀ s, SatSetW T W s ↔ SatSet T s := by
+  intro h
+  refine hnot ((h s).1 (fun d hd => ⟨fun hdW => ?_, fun hdW => ?_⟩) c (hWT hc))
+  · by_cases hdc : d = c
+    · subst hdc; exact hfr
+    · exact holdsFr_of_holds d s (hrest d hd hdc)
+  · exact hrest d hd (fun h' => hdW (h' ▸ hc))
+
+/-! ### The flickering models: one condition at even replays only, the rest throughout -/
+
+/-- R flickers; O, A, C, F hold throughout. -/
+abbrev fR : System := flick (fun (x l : Bool) => l = x) (fun (_ l : Bool) => l = false)
+
+theorem fR_rest : ∀ d, d ≠ Cond.R → d ≠ Cond.S → Holds d fR := by
+  intro d h1 h2
+  cases d
+  · exact ⟨false, true, by decide⟩
+  · exact absurd rfl h1
+  · exact flick_holds _ _ .A (by decide) (by decide) (fin_A _) (fin_A _)
+  · exact flick_holds _ _ .C (by decide) (by decide) (fun _ _ _ h h' => h.trans h'.symm)
+      (fun _ _ _ h h' => h.trans h'.symm)
+  · exact flick_holds _ _ .F (by decide) (by decide) (fun x => ⟨x, rfl⟩) (fun _ => ⟨false, rfl⟩)
+  · exact absurd rfl h2
+
+theorem fR_fr : HoldsFr .R fR :=
+  flick_fr _ _ .R (by decide) (by decide) (fun _ _ _ h h' => h.symm.trans h')
+
+theorem fR_not : ¬ Holds .R fR :=
+  flick_not _ _ .R (by decide) (by decide) fun h => absurd (h false true false rfl rfl) (by decide)
+
+/-- C flickers; O, R, A, F hold throughout. -/
+abbrev fC : System := flick (fun (x : Bool) (l : Bool × Bool) => l = (x, false))
+  (fun (x : Bool) (l : Bool × Bool) => l.1 = x)
+
+theorem fC_rest : ∀ d, d ≠ Cond.C → d ≠ Cond.S → Holds d fC := by
+  intro d h1 h2
+  cases d
+  · exact ⟨false, true, by decide⟩
+  · exact flick_holds _ _ .R (by decide) (by decide)
+      (fun _ _ _ h h' => (Prod.mk.inj (h.symm.trans h')).1) (fun _ _ _ h h' => h.symm.trans h')
+  · exact flick_holds _ _ .A (by decide) (by decide) (fin_A _) (fin_A _)
+  · exact absurd rfl h1
+  · exact flick_holds _ _ .F (by decide) (by decide) (fun x => ⟨(x, false), rfl⟩)
+      (fun x => ⟨(x, false), rfl⟩)
+  · exact absurd rfl h2
+
+theorem fC_fr : HoldsFr .C fC :=
+  flick_fr _ _ .C (by decide) (by decide) (fun _ _ _ h h' => h.trans h'.symm)
+
+theorem fC_not : ¬ Holds .C fC :=
+  flick_not _ _ .C (by decide) (by decide)
+    fun h => absurd (h false (false, false) (false, true) rfl rfl) (by decide)
+
+/-- F flickers; O, R, A, C hold throughout. -/
+abbrev fF : System := flick (fun (x l : Bool) => l = x) (fun (x l : Bool) => x = false ∧ l = false)
+
+theorem fF_rest : ∀ d, d ≠ Cond.F → d ≠ Cond.S → Holds d fF := by
+  intro d h1 h2
+  cases d
+  · exact ⟨false, true, by decide⟩
+  · exact flick_holds _ _ .R (by decide) (by decide) (fun _ _ _ h h' => h.symm.trans h')
+      (fun _ _ _ h h' => h.1.trans h'.1.symm)
+  · exact flick_holds _ _ .A (by decide) (by decide) (fin_A _) (fin_A _)
+  · exact flick_holds _ _ .C (by decide) (by decide) (fun _ _ _ h h' => h.trans h'.symm)
+      (fun _ _ _ h h' => h.2.trans h'.2.symm)
+  · exact absurd rfl h1
+  · exact absurd rfl h2
+
+theorem fF_fr : HoldsFr .F fF := flick_fr _ _ .F (by decide) (by decide) (fun x => ⟨x, rfl⟩)
+
+theorem fF_not : ¬ Holds .F fF :=
+  flick_not _ _ .F (by decide) (by decide) fun h => by
+    obtain ⟨l, hl, -⟩ := h true
+    exact absurd hl (by decide)
+
+/-- A flickers with infinitely many possibilities; O, C, F throughout (R fails at even replays). -/
+abbrev fA1 : System := flick (fun (_ l : ℕ) => l = 0) (fun (x l : ℕ) => l = x)
+
+theorem fA1_rest : ∀ d, d ≠ Cond.A → d ≠ Cond.S → d ≠ Cond.R → Holds d fA1 := by
+  intro d h1 h2 h3
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact absurd rfl h3
+  · exact absurd rfl h1
+  · exact flick_holds _ _ .C (by decide) (by decide) (fun _ _ _ h h' => h.trans h'.symm)
+      (fun _ _ _ h h' => h.trans h'.symm)
+  · exact flick_holds _ _ .F (by decide) (by decide) (fun _ => ⟨0, rfl⟩) (fun x => ⟨x, rfl⟩)
+  · exact absurd rfl h2
+
+theorem fA1_fr : HoldsFr .A fA1 :=
+  flick_fr _ _ .A (by decide) (by decide)
+    ⟨[0], fun _ l h => by rw [show l = 0 from h]; exact List.mem_singleton_self 0⟩
+
+theorem fA1_not : ¬ Holds .A fA1 := flick_not _ _ .A (by decide) (by decide) mA_not_A
+
+/-- A flickers with two possibilities; O, R, F throughout (C fails at odd replays). -/
+abbrev fA2 : System := flick (fun (x : Bool) (l : ℕ) => l = if x then 1 else 0)
+  (fun (x : Bool) (l : ℕ) => (x = false ∧ l ≠ 1) ∨ (x = true ∧ l = 1))
+
+theorem fA2_rest : ∀ d, d ≠ Cond.A → d ≠ Cond.S → d ≠ Cond.C → Holds d fA2 := by
+  intro d h1 h2 h3
+  cases d
+  · exact ⟨false, true, by decide⟩
+  · refine flick_holds _ _ .R (by decide) (by decide) ?_ ?_
+    · intro x y l h h'
+      cases x <;> cases y <;> simp_all
+    · intro x y l h h'
+      cases x <;> cases y <;> simp_all
+  · exact absurd rfl h1
+  · exact absurd rfl h3
+  · refine flick_holds _ _ .F (by decide) (by decide) (fun x => ⟨_, rfl⟩) ?_
+    intro x
+    cases x
+    · exact ⟨0, Or.inl ⟨rfl, by decide⟩⟩
+    · exact ⟨1, Or.inr ⟨rfl, rfl⟩⟩
+  · exact absurd rfl h2
+
+theorem fA2_fr : HoldsFr .A fA2 :=
+  flick_fr _ _ .A (by decide) (by decide) ⟨[0, 1], fun x l h => by cases x <;> simp_all⟩
+
+theorem fA2_not : ¬ Holds .A fA2 :=
+  flick_not _ _ .A (by decide) (by decide) fun ⟨L, hL⟩ => mA_not_A ⟨1 :: L, fun _ l _ => by
+    by_cases h1 : l = 1
+    · simp [h1]
+    · exact List.mem_cons_of_mem _ (hL false l (Or.inl ⟨rfl, h1⟩))⟩
+
+/-- A flickers with infinitely many possibilities; O, R, C throughout (F fails at even replays). -/
+abbrev fA3 : System := flick (fun (x l : ℕ) => x = 0 ∧ l = 0) (fun (x l : ℕ) => l = x)
+
+theorem fA3_rest : ∀ d, d ≠ Cond.A → d ≠ Cond.S → d ≠ Cond.F → Holds d fA3 := by
+  intro d h1 h2 h3
+  cases d
+  · exact ⟨0, 1, by decide⟩
+  · exact flick_holds _ _ .R (by decide) (by decide) (fun _ _ _ h h' => h.1.trans h'.1.symm)
+      (fun _ _ _ h h' => h.symm.trans h')
+  · exact absurd rfl h1
+  · exact flick_holds _ _ .C (by decide) (by decide) (fun _ _ _ h h' => h.2.trans h'.2.symm)
+      (fun _ _ _ h h' => h.trans h'.symm)
+  · exact absurd rfl h3
+  · exact absurd rfl h2
+
+theorem fA3_fr : HoldsFr .A fA3 :=
+  flick_fr _ _ .A (by decide) (by decide)
+    ⟨[0], fun _ l h => by rw [h.2]; exact List.mem_singleton_self 0⟩
+
+theorem fA3_not : ¬ Holds .A fA3 := flick_not _ _ .A (by decide) (by decide) mA_not_A
+
+/-- S flickers (`stutter`); every other condition holds throughout. -/
+theorem stutter_rest : ∀ d, d ≠ Cond.S → Holds d stutter := by
+  obtain ⟨hO, -, hR, hA, hC, hF, -⟩ := fits_stutter
+  intro d hd
+  cases d
+  · exact hO.2 rfl
+  · exact ev_of_always hR
+  · exact ev_of_always hA
+  · exact ev_of_always hC
+  · exact ev_of_always hF
+  · exact absurd rfl hd
+
+theorem stutter_fr : HoldsFr .S stutter := fits_stutter.2.2.2.2.2.2.1
+
+theorem stutter_not : ¬ Holds .S stutter := fits_stutter.2.2.2.2.2.2.2
+
+/-- Under eventual R, C and F, A infinitely often is A from some replay on: R, F and one replay
+of A make the possibilities finite, and then C keeps the marks finite. -/
+theorem A_of_freq (s : System) (hA : Frequently (AAt s)) (hR : Eventually (RAt s))
+    (hC : Eventually (CAt s)) (hF : Eventually (FAt s)) : Eventually (AAt s) := by
+  obtain ⟨N1, h1⟩ := hR
+  obtain ⟨N2, h2⟩ := hC
+  obtain ⟨N3, h3⟩ := hF
+  obtain ⟨t0, ht0, hA0⟩ := hA (N1 + N2 + N3)
+  have hfin : Finite s.Ω := finite_of_RAF s t0 (h1 _ (by omega)) hA0 (h3 _ (by omega))
+  refine ⟨N1 + N2 + N3, fun t ht => ?_⟩
+  have hFt : ∀ x, ∃ l, s.reg x l t := h3 t (by omega)
+  choose κ hκ using hFt
+  classical
+  refine ⟨(Set.finite_range κ).toFinset.toList, fun x l hl => ?_⟩
+  have : l = κ x := h2 t (by omega) x l (κ x) hl (hκ x)
+  subst this
+  simp
+
+/-- When reading a condition of `T` as "infinitely often" leaves `T`'s model class unchanged. -/
+def Harmless (T : Finset Cond) : Cond → Prop
+  | .O => True
+  | .R => Cond.S ∈ T
+  | .A => Cond.S ∈ T ∨ (Cond.R ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T)
+  | .C => Cond.S ∈ T
+  | .F => Cond.S ∈ T
+  | .S => False
+
+/-- **Exactly which weakenings are harmless.** For any subset `T` and any set `W ⊆ T` of its
+conditions read as "infinitely often", the model class is unchanged exactly when each weakened
+condition is harmless: O always; R, C, F exactly when S is in `T`; A when S is in `T`, or when
+R, C and F all are; S never. -/
+theorem weaken_exact (T W : Finset Cond) (hWT : W ⊆ T) :
+    (∀ s, SatSetW T W s ↔ SatSet T s) ↔ ∀ c ∈ W, Harmless T c := by
+  constructor
+  · intro h c hc
+    by_contra hH
+    cases c with
+    | O => exact hH trivial
+    | S =>
+      exact not_equiv_of hWT hc stutter_fr stutter_not (fun d _ hd => stutter_rest d hd) h
+    | R =>
+      have hS : Cond.S ∉ T := hH
+      exact not_equiv_of hWT hc fR_fr fR_not
+        (fun d hd hdc => fR_rest d hdc fun e => hS (e ▸ hd)) h
+    | C =>
+      have hS : Cond.S ∉ T := hH
+      exact not_equiv_of hWT hc fC_fr fC_not
+        (fun d hd hdc => fC_rest d hdc fun e => hS (e ▸ hd)) h
+    | F =>
+      have hS : Cond.S ∉ T := hH
+      exact not_equiv_of hWT hc fF_fr fF_not
+        (fun d hd hdc => fF_rest d hdc fun e => hS (e ▸ hd)) h
+    | A =>
+      have hS : Cond.S ∉ T := fun h' => hH (Or.inl h')
+      have h3 : ¬ (Cond.R ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T) := fun h' => hH (Or.inr h')
+      by_cases hR : Cond.R ∈ T
+      · by_cases hC : Cond.C ∈ T
+        · have hF : Cond.F ∉ T := fun hF => h3 ⟨hR, hC, hF⟩
+          exact not_equiv_of hWT hc fA3_fr fA3_not
+            (fun d hd hdc => fA3_rest d hdc (fun e => hS (e ▸ hd)) fun e => hF (e ▸ hd)) h
+        · exact not_equiv_of hWT hc fA2_fr fA2_not
+            (fun d hd hdc => fA2_rest d hdc (fun e => hS (e ▸ hd)) fun e => hC (e ▸ hd)) h
+      · exact not_equiv_of hWT hc fA1_fr fA1_not
+          (fun d hd hdc => fA1_rest d hdc (fun e => hS (e ▸ hd)) fun e => hR (e ▸ hd)) h
+  · intro hH s
+    by_cases hS : Cond.S ∈ T
+    · exact weaken_iff T W hS (fun h => hH _ h) s
+    · constructor
+      · intro h c hc
+        by_cases hcW : c ∈ W
+        · have hfr := (h c hc).1 hcW
+          have hHc := hH c hcW
+          cases c with
+          | O => exact hfr
+          | R => exact absurd hHc hS
+          | C => exact absurd hHc hS
+          | F => exact absurd hHc hS
+          | S => exact absurd hc hS
+          | A =>
+            obtain ⟨hR, hC, hF⟩ := hHc.resolve_left hS
+            have hRW : Cond.R ∉ W := fun h' => hS (hH _ h')
+            have hCW : Cond.C ∉ W := fun h' => hS (hH _ h')
+            have hFW : Cond.F ∉ W := fun h' => hS (hH _ h')
+            exact A_of_freq s hfr ((h _ hR).2 hRW) ((h _ hC).2 hCW) ((h _ hF).2 hFW)
+        · exact (h c hc).2 hcW
+      · intro h c hc
+        exact ⟨fun _ => holdsFr_of_holds c s (h c hc), fun _ => h c hc⟩
 
 end ToE.ConditionLattice
