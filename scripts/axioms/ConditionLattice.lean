@@ -42,3 +42,6 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.mk_codes
 #print axioms ToE.ConditionLattice.continuum_classes
 #print axioms ToE.ConditionLattice.no_index_classes
+#print axioms ToE.ConditionLattice.settled_iff
+#print axioms ToE.ConditionLattice.settledInj_iff
+#print axioms ToE.ConditionLattice.card_ladder

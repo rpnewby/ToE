@@ -71,6 +71,10 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   the variety is in which replays change the registration (`not_countable_classes_moving`, from
   the families `swapping` and `gaining`). Together: countably many eventual classes exactly for
   the 2 subsets containing R, A, C, F and S (`countable_classes_iff`).
+* A ladder of guaranteed structure (GCPU-03). Settled (eventually one fixed mark per
+  possibility) exactly with S, C, F, the same set as stasis (`settled_iff`); settled with
+  different possibilities on different marks exactly with R, S, C, F (`settledInj_iff`); Q
+  exactly with all six (`Q_iff_univ`). On 8, 4 and 1 subsets (`card_ladder`).
 * Exact sizes. Measured by the least family of systems meeting every eventual class: countably
   infinite for the 2 settled subsets; exactly continuum for the 6 finite moving ones, since
   each model is eventually a code in `ℕ × Set (ℕ × ℕ × ℕ)` and every covering family has at
@@ -1556,6 +1560,75 @@ theorem no_index_classes (T : Finset Cond) (h : ¬ (Cond.R ∈ T ∧ Cond.A ∈ 
   obtain ⟨s, hs, hn⟩ := not_countable_classes T h f
   obtain ⟨k, hk⟩ := hcov s hs
   exact hn k hk
+
+/-! ### A ladder of guaranteed structure (GCPU-03) -/
+
+/-- Eventually each possibility has exactly one mark, the same at every replay. -/
+def Settled (s : System) : Prop :=
+  ∃ N, ∃ κ : s.Ω → s.Λ, ∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x
+
+/-- Settled, with different possibilities on different marks. -/
+def SettledInj (s : System) : Prop :=
+  ∃ N, ∃ κ : s.Ω → s.Λ, (∀ t, N ≤ t → ∀ x l, s.reg x l t ↔ l = κ x) ∧
+    ∀ x y, κ x = κ y → x = y
+
+theorem static_of_settled {s : System} (h : Settled s) : EventuallyStatic s := by
+  obtain ⟨N, κ, hN⟩ := h
+  exact ⟨N, fun x l t ht => (hN t ht x l).trans (hN N le_rfl x l).symm⟩
+
+theorem settled_of_SCF {s : System} (hS : Eventually (SAt s)) (hC : Eventually (CAt s))
+    (hF : Eventually (FAt s)) : Settled s := by
+  obtain ⟨N1, h1⟩ := hS
+  obtain ⟨N2, h2⟩ := hC
+  obtain ⟨N3, h3⟩ := hF
+  have hFN : ∀ x, ∃ l, s.reg x l (N1 + N2 + N3) := h3 _ (by omega)
+  choose κ hκ using hFN
+  have hκt : ∀ t, N1 + N2 + N3 ≤ t → ∀ x, s.reg x (κ x) t := fun t ht x =>
+    persist (N := N1) h1 (by omega) ht (hκ x)
+  refine ⟨N1 + N2 + N3, κ, fun t ht x l => ⟨fun hr => ?_, fun hl => ?_⟩⟩
+  · exact h2 t (by omega) x l (κ x) hr (hκt t ht x)
+  · subst hl; exact hκt t ht x
+
+/-- **Settled exactly with S, C, F**: the same minimal set as stasis. -/
+theorem settled_iff (T : Finset Cond) :
+    (∀ s, SatSet T s → Settled s) ↔ Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T := by
+  constructor
+  · intro h
+    refine (static_iff T).1 fun s hs => static_of_settled (h s hs)
+  · rintro ⟨hS, hC, hF⟩ s hs
+    exact settled_of_SCF (hs _ hS) (hs _ hC) (hs _ hF)
+
+theorem oneMark_not_inj : ¬ SettledInj (oneMark Unit) := by
+  rintro ⟨N, κ, -, hinj⟩
+  exact absurd (hinj (false, ()) (true, ()) rfl) (by simp)
+
+/-- **Settled and injective exactly with R, S, C, F.** -/
+theorem settledInj_iff (T : Finset Cond) :
+    (∀ s, SatSet T s → SettledInj s) ↔
+      Cond.R ∈ T ∧ Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T := by
+  constructor
+  · intro h
+    have hSCF := (settled_iff T).1 fun s hs => by
+      obtain ⟨N, κ, hN, -⟩ := h s hs
+      exact ⟨N, κ, hN⟩
+    refine ⟨?_, hSCF⟩
+    by_contra hR
+    exact oneMark_not_inj (h _ (satSet_of_all_but (oneMark_holds Unit ()) hR))
+  · rintro ⟨hR, hS, hC, hF⟩ s hs
+    obtain ⟨N, κ, hN⟩ := settled_of_SCF (hs _ hS) (hs _ hC) (hs _ hF)
+    obtain ⟨NR, hRt⟩ := hs _ hR
+    refine ⟨N, κ, hN, fun x y hxy => ?_⟩
+    exact hRt (N + NR) (by omega) x y (κ x) ((hN _ (by omega) x _).2 rfl)
+      ((hN _ (by omega) y _).2 hxy)
+
+/-- The ladder, counted: settled on 8 subsets, settled and injective on 4, Q on 1. -/
+theorem card_ladder :
+    (Finset.univ.filter fun T : Finset Cond =>
+      Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T).card = 8 ∧
+    (Finset.univ.filter fun T : Finset Cond =>
+      Cond.R ∈ T ∧ Cond.S ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T).card = 4 ∧
+    (Finset.univ.filter fun T : Finset Cond => T = Finset.univ).card = 1 := by
+  decide
 
 theorem card_settled_subsets :
     (Finset.univ.filter fun T : Finset Cond =>
