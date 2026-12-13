@@ -1,0 +1,78 @@
+'ToE.GenerativeCondition.isoInvariant_top' depends on axioms: [Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_bot' depends on axioms: [Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_compl' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_sInf' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_sSup' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_compl'' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.cls_eq_iff' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.condO_mem' depends on axioms: [Quot.sound]
+'ToE.GenerativeCondition.isoInvariant_eventually' depends on axioms: [Quot.sound]
+'ToE.GenerativeCondition.eventually_R_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.eventually_A_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.eventually_C_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.eventually_F_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.eventually_S_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.P_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.spec_mem' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.ofI_toI' does not depend on any axioms
+'ToE.GenerativeCondition.toI_ofI' does not depend on any axioms
+'ToE.GenerativeCondition.PI_toI' does not depend on any axioms
+'ToE.GenerativeCondition.QI_toI' does not depend on any axioms
+'ToE.GenerativeCondition.OI_comap' does not depend on any axioms
+'ToE.GenerativeCondition.RI_comap' does not depend on any axioms
+'ToE.GenerativeCondition.AI_comap' does not depend on any axioms
+'ToE.GenerativeCondition.CI_comap' does not depend on any axioms
+'ToE.GenerativeCondition.FI_comap' does not depend on any axioms
+'ToE.GenerativeCondition.SI_comap' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.pointwise_RI' does not depend on any axioms
+'ToE.GenerativeCondition.pointwise_AI' does not depend on any axioms
+'ToE.GenerativeCondition.pointwise_CI' does not depend on any axioms
+'ToE.GenerativeCondition.pointwise_FI' does not depend on any axioms
+'ToE.GenerativeCondition.always_comap_surj' does not depend on any axioms
+'ToE.GenerativeCondition.eventually_iff_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.cofinite_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.eventually_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.Q_iff_Qcof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.P_iff_Qcof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.P_reindex_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.eventually_RACF_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.eventuallyS_not_perm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.QI_imp_PI' does not depend on any axioms
+'ToE.GenerativeCondition.PI_imp_QI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.nat_reach' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.omega2_wellFounded' does not depend on any axioms
+'ToE.GenerativeCondition.succ2_le' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.omega2_PI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.omega2_not_QI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.omega2_not_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.iso_codeSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.countableClasses_subset_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.card_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.unarySys_injective' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.card_countableClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.card_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.continuum_le_card_isoClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.two_pow_continuum_le_card_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.aleph0_lt_two_pow_continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.cond_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.countable_of_cls' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.card_countableCond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.BForm.eval_isoInvariant' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.BForm.eval_congr' does not depend on any axioms
+'ToE.GenerativeCondition.BForm.AllAtoms.mono' does not depend on any axioms
+'ToE.GenerativeCondition.BForm.eval_iff_truth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.finitary_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.finitary_ne_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.atRep_isoInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.exists_bound' depends on axioms: [propext]
+'ToE.GenerativeCondition.atRep_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.P_still' depends on axioms: [propext, Classical.choice]
+'ToE.GenerativeCondition.not_P_mergeAfter' depends on axioms: [propext, Quot.sound]
+'ToE.GenerativeCondition.P_not_finitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixBase_isoInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixAlgebra_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixAlgebra_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixAlgebra_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixAlgebra_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixSubset_isoInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GenerativeCondition.sixSubsets_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
