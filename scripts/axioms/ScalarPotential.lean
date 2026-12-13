@@ -1,0 +1,25 @@
+import ScalarPotential
+#print axioms ToE.ScalarPotential.udet_trans
+#print axioms ToE.ScalarPotential.udet_refl
+#print axioms ToE.ScalarPotential.householder_apply
+#print axioms ToE.ScalarPotential.udet_reflection_sq
+#print axioms ToE.ScalarPotential.udet_reflection_ne
+#print axioms ToE.ScalarPotential.exists_orth
+#print axioms ToE.ScalarPotential.exists_real_orth
+#print axioms ToE.ScalarPotential.exists_special_unitary_map
+#print axioms ToE.ScalarPotential.invariant_eq_of_norms
+#print axioms ToE.ScalarPotential.invariant_iff_norms
+#print axioms ToE.ScalarPotential.exists_neg_dir
+#print axioms ToE.ScalarPotential.no_condensation
+#print axioms ToE.ScalarPotential.origin_min_iff
+#print axioms ToE.ScalarPotential.doublet_identity
+#print axioms ToE.ScalarPotential.doublet_condensation
+#print axioms ToE.ScalarPotential.doublet_needs_eff_mass
+#print axioms ToE.ScalarPotential.doublet_condensation_simple
+#print axioms ToE.ScalarPotential.triplet_condensation
+#print axioms ToE.ScalarPotential.Vh_invariant
+#print axioms ToE.ScalarPotential.exists_norm_sq
+#print axioms ToE.ScalarPotential.h_no_condensation
+#print axioms ToE.ScalarPotential.h_doublet_condensation
+#print axioms ToE.ScalarPotential.h_triplet_condensation
+#print axioms ToE.ScalarPotential.five_invariant_iff_norms
