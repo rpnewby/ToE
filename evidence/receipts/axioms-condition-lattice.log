@@ -31,3 +31,8 @@
 'ToE.ConditionLattice.minusO_eventual_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.not_countable_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.card_settled_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.seq_of_evEquiv' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.countable_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.family_not_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.not_countable_classes_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.countable_classes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

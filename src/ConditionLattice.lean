@@ -67,7 +67,10 @@ possibilities" and each of R, A, C, F, S as "from some replay on".
   (`six_eventual_classes`), one per `n ≥ 0` without (`minusO_eventual_classes`). The 56 subsets
   lacking one of R, A, F: no countable family of systems meets every class, so the classes are
   uncountable (`not_countable_classes`, within `Type`). The remaining 6 (R, A, F present, not
-  both S and C) are open.
+  both S and C) also have uncountably many, though every model has finitely many possibilities:
+  the variety is in which replays change the registration (`not_countable_classes_moving`, from
+  the families `swapping` and `gaining`). Together: countably many eventual classes exactly for
+  the 2 subsets containing R, A, C, F and S (`countable_classes_iff`).
 
 Responsibility. Each property above is forced by an exact set of conditions, and by no smaller
 one: two possibilities by O (`implies_iff` with `U = {O}`), finiteness by R, A, F, stasis by S, C, F,
@@ -1265,6 +1268,177 @@ theorem not_countable_classes (T : Finset Cond) (h : ¬ (Cond.R ∈ T ∧ Cond.A
       exact ⟨noMark (Set α), satSet_of_all_but (noMark_holds _ ∅) hF, key _ rfl⟩
     · exact ⟨ownMark (Set α), satSet_of_all_but (ownMark_holds _ ∅) hA, key _ rfl⟩
   · exact ⟨oneMark (Set α), satSet_of_all_but (oneMark_holds _ ∅) hR, key _ rfl⟩
+
+/-! ### The configurations that guarantee finiteness but not stasis -/
+
+/-- A replay where some possibility gains a mark it did not have. -/
+def Grows (s : System) (t : ℕ) : Prop := ∃ x l, s.reg x l (t + 1) ∧ ¬ s.reg x l t
+
+theorem EvIsoAt.grows {s s' : System} {N N' : ℕ} (e : EvIsoAt s s' N N') (t : ℕ) :
+    Grows s (N + t) → Grows s' (N' + t) := by
+  rintro ⟨x, l, h1, h2⟩
+  let lu : usedFrom s N := ⟨l, x, N + t + 1, by omega, h1⟩
+  exact ⟨e.eΩ x, (e.eΛ lu).1, (e.reg_iff x lu (t + 1)).1 h1,
+    fun h => h2 ((e.reg_iff x lu t).2 h)⟩
+
+/-- In a family whose growth replays spell out the sequence `b`, eventually equivalent members
+have sequences equal after a shift. -/
+theorem seq_of_evEquiv {m : (ℕ → Bool) → System} (hm : ∀ b t, Grows (m b) t ↔ b t = true)
+    {b b' : ℕ → Bool} (h : EvEquiv (m b) (m b')) : ∃ N N', ∀ t, b' (N' + t) = b (N + t) := by
+  obtain ⟨N, N', ⟨e⟩⟩ := h
+  refine ⟨N, N', fun t => Bool.eq_iff_iff.2 ?_⟩
+  rw [← hm, ← hm]
+  exact ⟨e.symm.grows t, e.grows t⟩
+
+/-- Each class meets such a family in countably many members. -/
+theorem countable_class {m : (ℕ → Bool) → System} (hm : ∀ b t, Grows (m b) t ↔ b t = true)
+    (b : ℕ → Bool) : {b' | EvEquiv (m b) (m b')}.Countable := by
+  refine (Set.countable_range fun q : ℕ × ℕ × Finset ℕ => fun t =>
+    if t < q.2.1 then decide (t ∈ q.2.2) else b (q.1 + (t - q.2.1))).mono ?_
+  intro b' hb'
+  obtain ⟨N, N', hNN⟩ := seq_of_evEquiv hm hb'
+  refine ⟨(N, N', (Finset.range N').filter fun t => b' t = true), funext fun t => ?_⟩
+  by_cases ht : t < N'
+  · simp only [ht, ite_true, Finset.mem_filter, Finset.mem_range, true_and]
+    cases b' t <;> simp
+  · simp only [ht, ite_false]
+    rw [← hNN]
+    congr 1
+    omega
+
+theorem not_countable_seq : ¬ Countable (ℕ → Bool) := fun _ => by
+  obtain ⟨g, hg⟩ := exists_surjective_nat (ℕ → Bool)
+  obtain ⟨n, hn⟩ := hg fun n => !(g n n)
+  exact Bool.not_ne_self _ (congrFun hn n).symm
+
+/-- A family of models indexed by every sequence meets uncountably many classes. -/
+theorem family_not_countable {m : (ℕ → Bool) → System}
+    (hm : ∀ b t, Grows (m b) t ↔ b t = true) (f : ℕ → System) :
+    ∃ b, ∀ n, ¬ EvEquiv (m b) (f n) := by
+  have hc : ∀ n, {b | EvEquiv (m b) (f n)}.Countable := by
+    intro n
+    by_cases hne : ∃ b0, EvEquiv (m b0) (f n)
+    · obtain ⟨b0, h0⟩ := hne
+      refine (countable_class hm b0).mono fun b hb => ?_
+      exact evEquiv_equivalence.trans h0 (evEquiv_equivalence.symm hb)
+    · convert Set.countable_empty
+      ext b
+      exact ⟨fun hb => hne ⟨b, hb⟩, fun hb => hb.elim⟩
+  by_contra hall
+  push Not at hall
+  apply not_countable_seq
+  rw [← Set.countable_univ_iff]
+  refine (Set.countable_iUnion hc).mono fun b _ => ?_
+  obtain ⟨n, hn⟩ := hall b
+  exact Set.mem_iUnion.2 ⟨n, hn⟩
+
+/-- Parity of the growth replays so far. -/
+def par (b : ℕ → Bool) : ℕ → Bool
+  | 0 => false
+  | t + 1 => xor (par b t) (b t)
+
+/-- Count of the growth replays so far. -/
+def cnt (b : ℕ → Bool) : ℕ → ℕ
+  | 0 => 0
+  | t + 1 => cnt b t + if b t then 1 else 0
+
+/-- Two possibilities swap their two marks at the replays where `b` is true: every condition
+but S. -/
+abbrev swapping (b : ℕ → Bool) : System := ⟨Bool, Bool, fun x l t => l = xor x (par b t)⟩
+
+/-- Two possibilities each gain a new mark at the replays where `b` is true: every condition
+but C. -/
+abbrev gaining (b : ℕ → Bool) : System :=
+  ⟨Bool, ℕ × Bool, fun x l t => l.2 = x ∧ l.1 ≤ cnt b t⟩
+
+theorem swapping_grows (b : ℕ → Bool) (t : ℕ) : Grows (swapping b) t ↔ b t = true := by
+  constructor
+  · rintro ⟨x, l, h1, h2⟩
+    by_contra hb
+    have hb' : b t = false := by simpa using hb
+    apply h2
+    change l = xor x (par b t)
+    have : par b (t + 1) = par b t := by simp [par, hb']
+    rw [← this]; exact h1
+  · intro hb
+    refine ⟨false, par b (t + 1), by simp, ?_⟩
+    change ¬ par b (t + 1) = xor false (par b t)
+    simp [par, hb]
+
+theorem gaining_grows (b : ℕ → Bool) (t : ℕ) : Grows (gaining b) t ↔ b t = true := by
+  constructor
+  · rintro ⟨x, l, ⟨h1, h1'⟩, h2⟩
+    by_contra hb
+    have hb' : b t = false := by simpa using hb
+    have : cnt b (t + 1) = cnt b t := by simp [cnt, hb']
+    exact h2 ⟨h1, this ▸ h1'⟩
+  · intro hb
+    refine ⟨false, (cnt b (t + 1), false), ⟨rfl, le_rfl⟩, fun h => ?_⟩
+    have : cnt b (t + 1) = cnt b t + 1 := by simp [cnt, hb]
+    have := h.2
+    simp only at this
+    omega
+
+theorem swapping_holds (b : ℕ → Bool) : ∀ d, d ≠ Cond.S → Holds d (swapping b) := by
+  intro d hd
+  cases d
+  · exact ⟨false, true, Bool.false_ne_true⟩
+  · refine ⟨0, fun t _ x y l h h' => ?_⟩
+    change l = xor x (par b t) at h
+    change l = xor y (par b t) at h'
+    rw [h] at h'
+    revert h'
+    generalize par b t = q
+    cases x <;> cases y <;> cases q <;> simp
+  · exact ⟨0, fun _ _ => ⟨[false, true], fun _ l _ => by cases l <;> simp⟩⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.trans h'.symm⟩
+  · exact ⟨0, fun _ _ x => ⟨_, rfl⟩⟩
+  · exact absurd rfl hd
+
+theorem cnt_le_succ (b : ℕ → Bool) (t : ℕ) : cnt b t ≤ cnt b (t + 1) :=
+  Nat.le_add_right _ _
+
+theorem gaining_holds (b : ℕ → Bool) : ∀ d, d ≠ Cond.C → Holds d (gaining b) := by
+  intro d hd
+  cases d
+  · exact ⟨false, true, Bool.false_ne_true⟩
+  · exact ⟨0, fun _ _ _ _ _ h h' => h.1.symm.trans h'.1⟩
+  · refine ⟨0, fun t _ => ⟨((Finset.range (cnt b t + 1)) ×ˢ (Finset.univ : Finset Bool)).toList,
+      fun _ l h => ?_⟩⟩
+    simp only [Finset.mem_toList, Finset.mem_product, Finset.mem_range, Finset.mem_univ, and_true]
+    have := h.2
+    omega
+  · exact absurd rfl hd
+  · exact ⟨0, fun _ _ x => ⟨(0, x), rfl, Nat.zero_le _⟩⟩
+  · exact ⟨0, fun t _ _ _ h => ⟨h.1, h.2.trans (cnt_le_succ b t)⟩⟩
+
+/-- **Uncountably many eventual universes when finiteness is guaranteed but stasis is not.** If
+`T` lacks S or C, no countable family of systems meets every eventual class of models of `T`,
+even though every model of `T` with R, A, F has finitely many possibilities. The variety is in
+the dynamics: which replays change the registration. -/
+theorem not_countable_classes_moving (T : Finset Cond) (h : ¬ (Cond.S ∈ T ∧ Cond.C ∈ T))
+    (f : ℕ → System) : ∃ s, SatSet T s ∧ ∀ n, ¬ EvEquiv s (f n) := by
+  by_cases hS : Cond.S ∈ T
+  · have hC : Cond.C ∉ T := fun hC => h ⟨hS, hC⟩
+    obtain ⟨b, hb⟩ := family_not_countable (gaining_grows) f
+    exact ⟨gaining b, satSet_of_all_but (gaining_holds b) hC, hb⟩
+  · obtain ⟨b, hb⟩ := family_not_countable (swapping_grows) f
+    exact ⟨swapping b, satSet_of_all_but (swapping_holds b) hS, hb⟩
+
+/-- **The eventual classification across all 64 configurations.** Countably many classes
+(by the number of possibilities) exactly for the 2 subsets containing R, A, C, F and S; for the
+other 62, no countable family of systems meets every class. -/
+theorem countable_classes_iff (T : Finset Cond) :
+    (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T ∧ Cond.S ∈ T →
+      ∀ s s', SatSet T s → SatSet T s' → (EvEquiv s s' ↔ Nat.card s.Ω = Nat.card s'.Ω)) ∧
+    (¬ (Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.C ∈ T ∧ Cond.F ∈ T ∧ Cond.S ∈ T) →
+      ∀ f : ℕ → System, ∃ s, SatSet T s ∧ ∀ n, ¬ EvEquiv s (f n)) := by
+  refine ⟨fun ⟨hR, hA, hC, hF, hS⟩ _ _ hs hs' => settled_evEquiv_iff hR hA hC hF hS hs hs',
+    fun h f => ?_⟩
+  by_cases hRAF : Cond.R ∈ T ∧ Cond.A ∈ T ∧ Cond.F ∈ T
+  · exact not_countable_classes_moving T (fun ⟨hS, hC⟩ =>
+      h ⟨hRAF.1, hRAF.2.1, hC, hRAF.2.2, hS⟩) f
+  · exact not_countable_classes T hRAF f
 
 theorem card_settled_subsets :
     (Finset.univ.filter fun T : Finset Cond =>

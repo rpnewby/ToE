@@ -32,3 +32,8 @@ import ConditionLattice
 #print axioms ToE.ConditionLattice.minusO_eventual_classes
 #print axioms ToE.ConditionLattice.not_countable_classes
 #print axioms ToE.ConditionLattice.card_settled_subsets
+#print axioms ToE.ConditionLattice.seq_of_evEquiv
+#print axioms ToE.ConditionLattice.countable_class
+#print axioms ToE.ConditionLattice.family_not_countable
+#print axioms ToE.ConditionLattice.not_countable_classes_moving
+#print axioms ToE.ConditionLattice.countable_classes_iff
