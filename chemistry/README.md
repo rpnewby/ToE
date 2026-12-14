@@ -1,0 +1,81 @@
+# Physics-to-Chemistry: reference benchmark harness
+
+This is a proposed ToE research workstream for our universe. GM supplies
+candidate generative states and operators; GRA supplies correspondence and proof
+obligations; the Reality Engine should eventually test predictions against
+independent computational and empirical targets.
+
+**No GM chemistry derivation is claimed.** The first runnable lane uses imported
+nonrelativistic electronic quantum mechanics (fixed nuclei, Coulomb interaction,
+electrons, spin sectors and a finite orbital basis). It is a reference lane only.
+The native lane is deliberately blocked until the upstream operator and observable
+maps are supplied with source/proof lineage and independent review.
+
+## Run
+
+From the repository root, on Python 3.12:
+
+```sh
+python -m pip install -r chemistry/requirements.txt
+python -m unittest discover -s chemistry/tests -v
+python chemistry/reference.py --output baseline.json
+```
+
+The JSON contains exact model inputs, versions, method, units, computed values,
+status and assumptions. It is not experimental evidence. No reference energies
+are supplied to the solver. The H2 distances are an exploratory scan grid,
+not measured equilibrium geometry. FCI is exact only within the specified
+finite basis. H and He nuclei are clamped; relativistic, finite nuclear mass,
+basis extrapolation and radiative corrections are not included.
+
+## Gate sequence
+
+| ID | Target | Initial status / acceptance |
+|---|---|---|
+| C00 | Physics bridge | OPEN: derive admissible states, composition, exchange, charge, effective Hamiltonian, observable and unit map. Record every imported premise, including nuclear masses/charges and electromagnetic coupling. |
+| C01 | H | REFERENCE_RUNNABLE: one-electron ionisation and energy, compare to analytic clamped-nucleus Coulomb limit; later compare spectrum and isotope shift to NIST ASD. |
+| C02 | He | REFERENCE_RUNNABLE: neutral/ion energies and correlation; convergence and empirical ionisation remain open. |
+| C03 | Z=1..18 | PLANNED: neutral/ion ground states, ionisation trends and independently detected shell closure; do not input orbital occupations or periodic-group labels as target features. |
+| C04 | H2 and He2 | H2 REFERENCE_RUNNABLE: scan energy relative to separated atoms; He2 deferred pending diffuse bases, dispersion and basis-set-superposition control. |
+| C05 | LiH/HF | PLANNED: polarity and dipole; independent geometrical and unit checks. |
+| C06 | H2O/CO2 | PLANNED: predict minimum-energy geometry from multiple initial geometries, without target bond angles. |
+| C07 | NH3/CH4 | PLANNED: 3D minima, stability and symmetry. |
+| C08 | Water dimer | PLANNED: noncovalent interaction including dissociation and basis controls. |
+| C09 | Benzene | PLANNED: delocalisation and structural observables; distinguish definitions of aromaticity. |
+| C10 | Reaction networks | PLANNED: reaction energies and barriers, then rates with explicit thermodynamic assumptions. |
+
+## Source roles
+
+* [PySCF](https://github.com/pyscf/pyscf): implemented reference solver (pinned package version); the custom-Hamiltonian adapter accepts real, permutation-symmetric one- and two-electron integrals from a candidate without constructing conventional integrals.
+* [dftatom](https://github.com/certik/dftatom): planned independent radial atomic solver.
+* [AtomDB](https://github.com/theochem/atomdb): planned atomic property comparison with per-field experimental/computational provenance.
+* [Psi4](https://github.com/psi4/psi4): planned independent electronic structure cross-check.
+* [NIST ASD](https://www.nist.gov/pml/atomic-spectra-database) and [CCCBDB](https://cccbdb.nist.gov/): planned empirical lane. Store original units, uncertainties, isotope/state/temperature and source version; don't feed targets to predictor.
+* [GMTKN55](https://github.com/grimme-lab/GMTKN55): later benchmark for reaction energies and interactions; computational reference is not experimental truth.
+* [QCElemental](https://github.com/MolSSI/QCElemental), [QCEngine](https://github.com/MolSSI/QCEngine) and [QCFractal](https://github.com/MolSSI/QCFractal): future standardisation and scaling, not required for this bounded harness.
+
+## Native candidate contract
+
+`python chemistry/reference.py --candidate candidate.json --output candidate-result.json`
+accepts only a small real spin-independent finite-basis Hamiltonian: `h1`
+(n,n), `h2` (n,n,n,n) in PySCF chemist's integral convention, `nelec`
+(two nonnegative spin populations), `constant_energy_hartree` and
+`source` containing nonempty `object_id`, 64-hex `sha256`, and explicit
+`premises` (list, possibly empty). `units` must be `hartree`.
+The result is always **candidate numerical evidence, unverified source**.
+A hash string is not authority verification. The adapter neither transforms
+arbitrary GM dynamics into this Hamiltonian nor establishes the physical
+interpretation, fermion statistics, spin sector, unit scale, or nuclear
+terms. Unsupported terms (complex, spin-dependent, higher body) must be
+handled by another reviewed adapter, not silently discarded.
+
+## Completion policy
+
+Freeze candidate inputs, unit maps and tolerances before exposing held-out
+experimental targets. Retain all failures, negative controls and convergence
+results. Record comparisons separately as native derivation, conditional
+derivation, conventional reproduction, or empirical comparison. Require
+independent review of source binding, non-circularity, and numeric convergence
+before scientific promotion. A passing harness test or an attractive plot does
+not close a mathematical obligation. No automatic EKOS admission or scientific
+verification is implemented here.
