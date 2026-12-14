@@ -41,3 +41,6 @@
 'ToE.ConditionLattice.mk_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.continuum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ConditionLattice.no_index_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.settled_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.settledInj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.card_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
