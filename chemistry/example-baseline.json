@@ -1,0 +1,136 @@
+{
+  "schema": "TOE.CHEM.REFERENCE.v1",
+  "classification": "CONVENTIONAL_REFERENCE_ONLY",
+  "native_status": "BLOCKED_NO_SOURCE_BOUND_PHYSICS_BRIDGE",
+  "software": {
+    "python": "3.12.16",
+    "pyscf": "2.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "h5py": "3.16.0"
+  },
+  "inputs": {
+    "basis": "cc-pvdz",
+    "nuclear_model": "clamped point nuclei",
+    "hamiltonian": "nonrelativistic electronic Coulomb",
+    "states": {
+      "H": [
+        0,
+        1
+      ],
+      "H+": [
+        1,
+        0
+      ],
+      "He": [
+        0,
+        0
+      ],
+      "He+": [
+        1,
+        1
+      ],
+      "H2": [
+        0,
+        0
+      ]
+    },
+    "state_fields": [
+      "charge",
+      "2S"
+    ],
+    "distances_bohr": [
+      0.7,
+      1.0,
+      1.3,
+      1.6,
+      2.0,
+      3.0,
+      6.0
+    ],
+    "scf_tol": 1e-11,
+    "fci_tol": 1e-10,
+    "threads": 1
+  },
+  "limitations": [
+    "finite basis",
+    "fixed nuclei",
+    "no relativistic or radiative corrections",
+    "no basis-superposition correction",
+    "not empirical comparison",
+    "not a continuous geometry optimisation"
+  ],
+  "C01": {
+    "H": {
+      "energy_hartree": -0.49927840341958307,
+      "hf_energy_hartree": -0.49927840341958307,
+      "method": "ROHF"
+    },
+    "H+": {
+      "energy_hartree": 0.0,
+      "method": "zero-electron clamped atom"
+    },
+    "ionisation_hartree": 0.49927840341958307,
+    "analytic_clamped_ground_hartree": -0.5,
+    "analytic_error_hartree": 0.0007215965804169278
+  },
+  "C02": {
+    "He": {
+      "energy_hartree": -2.8875948310909365,
+      "hf_energy_hartree": -2.8551604772427397,
+      "method": "FCI"
+    },
+    "He+": {
+      "energy_hartree": -1.993623337726941,
+      "hf_energy_hartree": -1.993623337726941,
+      "method": "ROHF"
+    },
+    "ionisation_hartree": 0.8939714933639955,
+    "correlation_hartree": -0.03243435384819682
+  },
+  "C04": {
+    "H2_scan": [
+      {
+        "distance_bohr": 0.7,
+        "energy_hartree": -0.8773255174685393,
+        "relative_to_two_atoms_hartree": 0.12123128937062688
+      },
+      {
+        "distance_bohr": 1.0,
+        "energy_hartree": -1.1024298238537886,
+        "relative_to_two_atoms_hartree": -0.10387301701462248
+      },
+      {
+        "distance_bohr": 1.3,
+        "energy_hartree": -1.1595888050603094,
+        "relative_to_two_atoms_hartree": -0.16103199822114322
+      },
+      {
+        "distance_bohr": 1.6,
+        "energy_hartree": -1.1596305290584334,
+        "relative_to_two_atoms_hartree": -0.1610737222192673
+      },
+      {
+        "distance_bohr": 2.0,
+        "energy_hartree": -1.1306871850071647,
+        "relative_to_two_atoms_hartree": -0.13213037816799855
+      },
+      {
+        "distance_bohr": 3.0,
+        "energy_hartree": -1.0508757110034213,
+        "relative_to_two_atoms_hartree": -0.05231890416425511
+      },
+      {
+        "distance_bohr": 6.0,
+        "energy_hartree": -0.9991355189967107,
+        "relative_to_two_atoms_hartree": -0.0005787121575445697
+      }
+    ],
+    "grid_minimum": {
+      "distance_bohr": 1.6,
+      "energy_hartree": -1.1596305290584334,
+      "relative_to_two_atoms_hartree": -0.1610737222192673
+    },
+    "He2_status": "DEFERRED_DIFFUSE_BASIS_AND_DISPERSION_CONTROLS"
+  }
+}
