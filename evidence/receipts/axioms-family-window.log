@@ -1,0 +1,6 @@
+'ToE.FamilyWindow.cp_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FamilyWindow.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FamilyWindow.admissible_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FamilyWindow.three_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FamilyWindow.least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FamilyWindow.greatest_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
