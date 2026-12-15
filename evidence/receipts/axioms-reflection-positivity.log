@@ -1,0 +1,5 @@
+'ToE.ReflectionPositivity.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionPositivity.site_rp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionPositivity.link_rp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionPositivity.link_rp_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionPositivity.link_null_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
