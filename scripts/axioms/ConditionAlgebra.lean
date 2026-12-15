@@ -1,0 +1,27 @@
+import ConditionAlgebra
+#print axioms ToE.ConditionAlgebra.truth_lit
+#print axioms ToE.ConditionAlgebra.truth_cubeL
+#print axioms ToE.ConditionAlgebra.truth_cube
+#print axioms ToE.ConditionAlgebra.truth_disjL
+#print axioms ToE.ConditionAlgebra.dnf_truth
+#print axioms ToE.ConditionAlgebra.eval_dnf
+#print axioms ToE.ConditionAlgebra.sixAlgebra_eq_range_ofTable
+#print axioms ToE.ConditionAlgebra.prof_true
+#print axioms ToE.ConditionAlgebra.ofTable_iff
+#print axioms ToE.ConditionAlgebra.ofTable_eq_iff
+#print axioms ToE.ConditionAlgebra.cond_idx
+#print axioms ToE.ConditionAlgebra.idx_cond
+#print axioms ToE.ConditionAlgebra.sixBase_iff
+#print axioms ToE.ConditionAlgebra.prof_eq_iff
+#print axioms ToE.ConditionAlgebra.mem_realisable_iff
+#print axioms ToE.ConditionAlgebra.realisable_eq
+#print axioms ToE.ConditionAlgebra.card_admissibleSet
+#print axioms ToE.ConditionAlgebra.card_realisable
+#print axioms ToE.ConditionAlgebra.extend_injective
+#print axioms ToE.ConditionAlgebra.range_extend
+#print axioms ToE.ConditionAlgebra.sixAlgebra_ncard
+#print axioms ToE.ConditionAlgebra.sameConditions_iff
+#print axioms ToE.ConditionAlgebra.profile_classes
+#print axioms ToE.ConditionAlgebra.allTrue_mem
+#print axioms ToE.ConditionAlgebra.allBut_mem
+#print axioms ToE.ConditionAlgebra.no_five_generate
