@@ -29,9 +29,10 @@ order. Two states are *jointly equivalent* when every word gives them the same r
 * `sufficient_of_crossCompatible`: a sufficient condition, that every operation preserves every
   other operation's future equivalence.
 * **Emergence** `combined_emergence`: on four states, two operations whose separate future
-  quotients agree on two states, while a combined word separates them. The joint recipient has a
-  distinction that neither separate recipient, nor their product, contains
-  (`emergence_not_injective`).
+  quotients agree on two states, while a combined word separates them. The canonical map from the
+  joint recipient to the product of the separate recipients identifies two joint classes
+  (`emergence_not_injective`). Some other injection into that product can still exist: here the
+  joint recipient has four classes and the product six.
 * `commuting_not_sufficient`: commuting operations do not suffice. On `Fin 3 × Fin 3` the two
   commuting translations give the same counterexample.
 
@@ -190,9 +191,9 @@ theorem toFactors_injective_iff_sufficient :
     induction q' using Quotient.ind
     exact (JointRecipient.mk_eq_iff F r _ _).2 (h _ _ ((toFactors_eq_iff F r _ _).1 hq))
 
-/-- **The emergence criterion.** The joint recipient embeds in the product of the separate
-recipients exactly when the composition criterion holds; otherwise combined operations carry
-distinctions that no separate recipient contains. -/
+/-- **The emergence criterion.** The canonical map from the joint recipient to the product of
+the separate recipients is injective exactly when the composition criterion holds; otherwise
+combined operations separate states that every separate recipient identifies. -/
 theorem toFactors_injective_iff [Nonempty ι] :
     Injective (toFactors F r) ↔
       ∀ i j x y, meetEquiv F r x y → futureEquiv (F j) r (F i x) (F i y) :=
@@ -230,8 +231,8 @@ theorem combined_emergence :
   · have := h [false, true]
     exact absurd this (by decide)
 
-/-- So the separate quotients are not jointly sufficient and the joint recipient does not embed
-in their product. -/
+/-- So the separate quotients are not jointly sufficient, and the canonical map to their product
+is not injective. (It concerns the canonical map only: an arbitrary injection may exist.) -/
 theorem emergence_not_injective : ¬ Injective (toFactors ops obs) := fun h =>
   combined_emergence.2 ((toFactors_injective_iff_sufficient ops obs).1 h 0 2 combined_emergence.1)
 
