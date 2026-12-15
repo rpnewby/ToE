@@ -1,0 +1,28 @@
+'ToE.Composition.run_nil' does not depend on any axioms
+'ToE.Composition.run_cons' does not depend on any axioms
+'ToE.Composition.run_replicate' does not depend on any axioms
+'ToE.Composition.jointEquiv_equivalence' does not depend on any axioms
+'ToE.Composition.jointEquiv_step' does not depend on any axioms
+'ToE.Composition.jointEquiv_readout' does not depend on any axioms
+'ToE.Composition.le_jointEquiv' does not depend on any axioms
+'ToE.Composition.jointEquiv_iff_exists_congr' does not depend on any axioms
+'ToE.Composition.jointEquiv_le_each' does not depend on any axioms
+'ToE.Composition.jointEquiv_le_meet' does not depend on any axioms
+'ToE.Composition.meet_sufficient_iff' depends on axioms: [Classical.choice]
+'ToE.Composition.jointEquiv_iff_meet' depends on axioms: [Classical.choice]
+'ToE.Composition.sufficient_of_crossCompatible' depends on axioms: [Classical.choice]
+'ToE.Composition.JointRep.sufficient' does not depend on any axioms
+'ToE.Composition.JointRecipient.mk_eq_iff' depends on axioms: [propext, Quot.sound]
+'ToE.Composition.toFactors_mk' depends on axioms: [propext, Quot.sound]
+'ToE.Composition.toFactors_eq_iff' depends on axioms: [propext, Quot.sound]
+'ToE.Composition.toFactors_injective_iff_sufficient' depends on axioms: [propext, Quot.sound]
+'ToE.Composition.toFactors_injective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Composition.ops_false_future' depends on axioms: [propext]
+'ToE.Composition.ops_true_future' depends on axioms: [propext]
+'ToE.Composition.combined_emergence' depends on axioms: [propext]
+'ToE.Composition.emergence_not_injective' depends on axioms: [propext, Quot.sound]
+'ToE.Composition.emergence_not_crossCompatible' depends on axioms: [propext, Classical.choice]
+'ToE.Composition.shifts_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Composition.shifts_false_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Composition.shifts_true_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Composition.commuting_not_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
