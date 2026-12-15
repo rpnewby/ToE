@@ -1,0 +1,113 @@
+# G02 statement alignment: claims against Lean statements
+
+Purpose: an independent check that each English claim made for G02 (generative composition)
+matches the Lean statement that proves it. Source: `src/Composition.lean` and
+`src/NativeComposition.lean` at commit `c1f9b1d` (merged from #58). Each row gives the claim as
+recorded for EKOS and the statement verbatim. A reviewer should mark each row MATCH, or say how
+the statement is weaker, stronger or differently hypothesised than the claim.
+
+Notation: `futureEquiv f r x y` is `∀ n, r (f^[n] x) = r (f^[n] y)`; `meetEquiv F r x y` is
+`∀ i, futureEquiv (F i) r x y`; `jointEquiv F r x y` is agreement of `r` after every finite word of
+the operations `F i`; `relabel σ = σ.prodCongr σ`.
+
+## 1. Composition criterion
+
+Claim: separate-future agreement implies joint agreement for all pairs iff every meet-related pair
+stays future-equivalent under each `F j` after one step of each `F i` (at least one operation).
+
+```lean
+theorem meet_sufficient_iff [Nonempty ι] :
+    (∀ x y, meetEquiv F r x y → jointEquiv F r x y) ↔
+      ∀ i j x y, meetEquiv F r x y → futureEquiv (F j) r (F i x) (F i y)
+```
+
+## 2. Canonical map
+
+Claim: the canonical map from the joint recipient to the product of the separate recipients is
+injective iff the same condition holds. (Only the canonical map; another injection may exist.)
+
+```lean
+theorem toFactors_injective_iff [Nonempty ι] :
+    Injective (toFactors F r) ↔
+      ∀ i j x y, meetEquiv F r x y → futureEquiv (F j) r (F i x) (F i y)
+```
+
+## 3. Countermodels
+
+Claim: for the two four-state operations `ops` with readout `obs x = decide (x = 3)` the canonical
+map is not injective; two commuting translations of the 3 × 3 torus with a one-point readout also
+leave a meet-equivalent pair that is not jointly equivalent.
+
+```lean
+theorem emergence_not_injective : ¬ Injective (toFactors ops obs)
+
+theorem commuting_not_sufficient :
+    (∀ p, shifts false (shifts true p) = shifts true (shifts false p)) ∧
+      meetEquiv shifts spot (0, 0) (0, 2) ∧ ¬ jointEquiv shifts spot (0, 0) (0, 2)
+```
+
+## 4. Three possibilities
+
+Claim: for a nonempty family (`[Nonempty ι]`, at least one registration) of relabellings of
+non-involutive registrations of three possibilities, meet equivalence implies joint equivalence
+for every readout. The nonempty hypothesis is needed: with no operations the meet relates every
+pair while joint equivalence is still readout equality (the empty word); with the involution (0 1) included and the readout
+"pair (0, 1) is occupied", a meet-equivalent pair is not jointly equivalent.
+
+```lean
+theorem fin_three_composes {ι O : Type*} [Nonempty ι] (s : ι → Equiv.Perm (Fin 3))
+    (hs : ∀ i, s i * s i ≠ 1) (r : Fin 3 × Fin 3 → O) (x y : Fin 3 × Fin 3)
+    (hm : meetEquiv (fun i => ⇑(relabel (s i))) r x y) :
+    jointEquiv (fun i => ⇑(relabel (s i))) r x y
+
+theorem fin_three_involution_emergence :
+    t01 * t01 = 1 ∧
+    meetEquiv (fun i => ⇑(relabel (mixed i))) (fun p => decide (p = ((0 : Fin 3), (1 : Fin 3))))
+      (0, 0) (0, 2) ∧
+    ¬ jointEquiv (fun i => ⇑(relabel (mixed i))) (fun p => decide (p = ((0 : Fin 3), (1 : Fin 3))))
+      (0, 0) (0, 2)
+```
+
+## 5. Four possibilities and invariant readouts
+
+Claim: for the relabellings of (0 1 2) and (1 2 3) on four possibilities with the readout
+"pair (0, 0) is occupied", a meet-equivalent pair is not jointly equivalent. With a readout
+invariant under **every** relabelling (the hypothesis quantifies over all permutations σ, not
+only over the operations used), joint equivalence is readout equality at every n, for any family
+including the empty one. Composition in the sense of item 1 (meet equivalence implies joint
+equivalence) follows when the family has at least one operation, since each relabelling then
+also preserves the readout's future and the meet is readout equality; with no operations it fails
+(a diagonal-indicator readout is invariant yet separates diagonal from off-diagonal pairs).
+
+Corrections: the G02 EKOS record and an earlier review request described this hypothesis as
+"invariant under the operations"; the Lean hypothesis is stronger (invariance under all
+relabellings). The same record and PREMISES.md stated items 4 and 5 without the requirement of
+at least one operation. Both overstated the results; the wording here is the accurate one.
+
+```lean
+theorem fin_four_emergence :
+    meetEquiv relabelOps origin (3, 3) (3, 1) ∧ ¬ jointEquiv relabelOps origin (3, 3) (3, 1)
+
+theorem fin_four_not_composes :
+    ¬ ∀ x y, meetEquiv relabelOps origin x y → jointEquiv relabelOps origin x y
+
+theorem relabel_invariant_composes {n : Type} {ι O : Type*} [Fintype n] (s : ι → Equiv.Perm n)
+    (r : n × n → O) (hr : ∀ σ p, r (relabel σ p) = r p) (x y : n × n) :
+    jointEquiv (fun i => ⇑(relabel (s i))) r x y ↔ r x = r y
+```
+
+## 6. Saturation
+
+Claim: on a finite carrier, along any sequence of operation families whose joint equivalences get
+finer at each stage, the joint equivalence is eventually constant. (The hypothesis is on the
+equivalences, so it covers increasing operation sets and more.)
+
+```lean
+theorem saturates [Finite X] (G : ℕ → ι → X → X)
+    (hchain : ∀ k x y, jointEquiv (G (k + 1)) r x y → jointEquiv (G k) r x y) :
+    ∃ N, ∀ k, N ≤ k → ∀ x y, jointEquiv (G k) r x y ↔ jointEquiv (G N) r x y
+```
+
+## Verdict
+
+To be completed by the independent reviewer: MATCH or MISMATCH per item, and overall.
