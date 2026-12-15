@@ -1,0 +1,5 @@
+'ToE.ScalarPlacement.exterior_charge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScalarPlacement.exterior_charge_neg_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScalarPlacement.symmetric_no_charge_three' does not depend on any axioms
+'ToE.ScalarPlacement.adjoint_no_charge_three' does not depend on any axioms
+'ToE.ScalarPlacement.support_charge' does not depend on any axioms
