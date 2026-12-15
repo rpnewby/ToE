@@ -9,8 +9,9 @@ needed for one-loop unification, and `mssm_B_value` that the minimal supersymmet
 give `5/7`. This file says exactly which shifts `δ = (δ₁, δ₂, δ₃)` of the coefficients, from extra
 light content, restore it.
 
-* `shift_restores_iff`: `B(b_SM + δ) = 5/7` iff `5δ₁ − 12δ₂ + 7δ₃ = −19/2` (when the denominator is
-  nonzero; otherwise `B` is not `5/7`).
+* `shift_restores_iff`: when the shifted `b₁ ≠ b₂`, `B(b_SM + δ) = 5/7` iff
+  `5δ₁ − 12δ₂ + 7δ₃ = −19/2`; `zero_denominator`: when they are equal, `B` is not `5/7`, even
+  where the linear condition holds (δ = (29/10, 61/6, 14)).
 * `B_shift_invariant`: an equal shift of all three coefficients leaves `B` unchanged.
 * `complete_multiplets_never_restore`: so content that shifts all three equally (complete SU(5)
   multiplets, including further copies of the native family Λ²F ⊕ F*) never restores `5/7`.
@@ -19,7 +20,8 @@ light content, restore it.
   never restore it, since that would need `n = 19/3`.
 
 Classification for P8: exact characterisation and impossibility results. Restoring one-loop
-unification needs content whose shift satisfies one linear condition; content in complete
+unification needs content whose shift satisfies one linear condition, with b₁ ≠ b₂ after the
+shift; content in complete
 SU(5) multiplets, and the native family content in particular, cannot supply it, nor can extra
 Higgs doublets alone. The content is not identified (the register records P8 as
 CERTIFIED_NON_IDENTIFIABLE); this sharpens what any candidate must do. The β-coefficients, the
