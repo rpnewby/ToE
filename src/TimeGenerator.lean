@@ -24,12 +24,17 @@ and `S a = λ` at the step `a > 0`.
   are equal. So `S t = λ ^ (t / a)` is the only one (`calibration_eq_rpow`), and its generator
   `-log λ / a` (the decay energy of `TimeRuler.energy`) is forced.
 * `diag_*`: the same holds for a diagonal transfer with finitely many modes, on `Fin k → ℝ`: a
-  continuous calibration exists iff every eigenvalue is positive, and it is unique given the step.
+  continuous calibration exists iff every eigenvalue is positive, and it is unique among diagonal
+  calibrations (those acting mode by mode) given the step.
 
 So for a transfer with finitely many modes, a continuous-time generator exists exactly when `0` is
-not an eigenvalue, and it is then unique up to the step length, which `TimeRuler` showed the native
-data do not fix. Classification: exact (existence and uniqueness, per mode and for finite diagonal
-transfers). This does not extend as stated to infinitely many modes: there `0` can lie in the
+not an eigenvalue; among diagonal calibrations it is then unique up to the step length, which
+`TimeRuler` showed the native data do not fix. Classification: exact (existence, and uniqueness
+among diagonal calibrations, per mode and for finite diagonal transfers). Uniqueness does not
+extend to arbitrary operator calibrations: with a repeated eigenvalue a rotation inside the
+eigenspace can be added (for `T = (1/2) I₂`, both `(1/2)^(t/a) I₂` and `(1/2)^(t/a) R(2πt/a)` are
+continuous calibrations with step `a`, with different generators); requiring a self-adjoint
+generator, or a calibration that preserves the modes, restores it. This does not extend as stated to infinitely many modes: there `0` can lie in the
 spectrum without being an eigenvalue and without obstructing a strongly continuous calibration (on
 ℓ², `T eₙ = exp (-n) eₙ` has the calibration `S t eₙ = exp (-n t) eₙ`); a zero eigenvalue still
 obstructs the calibration of its own mode. Not shown: the operator statement for a general positive
