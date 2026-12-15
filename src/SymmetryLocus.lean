@@ -28,12 +28,15 @@ level, without assuming any group or representation.
   `diag(1, t)`, distinct for distinct `t`).
 
 Together: on a finite record, an infinite symmetry group can act faithfully on the linear
-envelope of the records or on a noncommutative observable algebra, never on the records and
-never on commutative observables. Reading "the observables of a finite record" as functions on
-its finitely many future classes is the identification of `FutureSufficient`, not a new
-premise here. Any derivation of a continuous gauge group must therefore pass
-through superposition or noncommuting observables (G07). This is an impossibility result for the
-record and commutative levels and a conditional route through the other two. It does not
+envelope of the records or on a noncommutative observable algebra, never faithfully on the
+records and never faithfully on commutative observables. Reading "the observables of a finite
+record" as functions on its finitely many future classes is the identification of
+`FutureSufficient`, not a new premise here. A continuous group acting faithfully must therefore
+enter through superposition or noncommuting observables (G07). These are statements about
+faithful actions only: finiteness of an automorphism group says nothing about the kernel of an
+action, so an infinite group acting non-faithfully (for instance trivially, as a gauge
+redundancy) is not excluded. This is an impossibility result for faithful actions at the record
+and commutative levels and a conditional route through the other two. It does not
 derive any group, and it does not address limits of finite records (see `TauCircle`).
 -/
 
