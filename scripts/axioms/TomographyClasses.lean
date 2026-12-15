@@ -1,0 +1,6 @@
+import TomographyClasses
+#print axioms ToE.TomographyClasses.multiplicative_iff
+#print axioms ToE.TomographyClasses.complex_multiplicative
+#print axioms ToE.TomographyClasses.classical_multiplicative
+#print axioms ToE.TomographyClasses.real_not_multiplicative
+#print axioms ToE.TomographyClasses.quaternionic_not_multiplicative
