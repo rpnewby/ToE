@@ -137,11 +137,15 @@ unchanged.
 
 ### Round 2 (corrected claims of items 2 and 5)
 
+Codex, verbatim (relayed by the owner on 2026-12-15). Before answering, Codex repeated the
+round-1 check on a fresh fetch of the files at the specified commits with the same verdicts, noting
+that all quoted statements are verbatim with proofs omitted.
+
 | Item | Independent reviewer, round 2 |
 |---|---|
-| 2 | pending |
-| 5 | pending |
-| Overall | pending |
+| 2 | MATCH |
+| 5 | MATCH |
+| Overall (all six items) | MATCH |
 
 Earlier review: on rpnewby/ToE#61 Codex found two mismatches on the first draft (the nonempty-family
 hypothesis in items 4 and 5), both corrected before merge, and no further findings. That review did
