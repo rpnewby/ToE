@@ -111,3 +111,20 @@ theorem saturates [Finite X] (G : ℕ → ι → X → X)
 ## Verdict
 
 To be completed by the independent reviewer: MATCH or MISMATCH per item, and overall.
+
+The reviewer column records the independent reviewer's own words, linked to where they were
+given. The producer's reading is not a verdict.
+
+| Item | Statement(s) | Producer's reading | Independent reviewer |
+|---|---|---|---|
+| 1 | `meet_sufficient_iff` | MATCH | pending |
+| 2 | `toFactors_injective_iff` | MATCH | pending |
+| 3 | `emergence_not_injective`, `commuting_not_sufficient` | MATCH | pending |
+| 4 | `fin_three_composes`, `fin_three_involution_emergence` | MATCH | pending |
+| 5 | `fin_four_emergence`, `fin_four_not_composes`, `relabel_invariant_composes` | MATCH | pending |
+| 6 | `saturates` | MATCH | pending |
+| Overall | | MATCH | pending |
+
+Earlier review: on rpnewby/ToE#61 Codex found two mismatches on the first draft (the nonempty-family
+hypothesis in items 4 and 5), both corrected before merge, and no further findings. That review did
+not state a per-item verdict, which this table asks for.
