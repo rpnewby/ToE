@@ -48,8 +48,10 @@ theorem commuting_not_sufficient :
 
 ## 4. Three possibilities
 
-Claim: for relabellings of non-involutive registrations of three possibilities, meet equivalence
-implies joint equivalence for every readout; with the involution (0 1) included and the readout
+Claim: for a nonempty family (`[Nonempty ι]`, at least one registration) of relabellings of
+non-involutive registrations of three possibilities, meet equivalence implies joint equivalence
+for every readout. The nonempty hypothesis is needed: with no operations the meet relates every
+pair while joint equivalence is still readout equality (the empty word); with the involution (0 1) included and the readout
 "pair (0, 1) is occupied", a meet-equivalent pair is not jointly equivalent.
 
 ```lean
@@ -71,12 +73,16 @@ theorem fin_three_involution_emergence :
 Claim: for the relabellings of (0 1 2) and (1 2 3) on four possibilities with the readout
 "pair (0, 0) is occupied", a meet-equivalent pair is not jointly equivalent. With a readout
 invariant under **every** relabelling (the hypothesis quantifies over all permutations σ, not
-only over the operations used), joint equivalence is readout equality at every n, so composition
-holds.
+only over the operations used), joint equivalence is readout equality at every n, for any family
+including the empty one. Composition in the sense of item 1 (meet equivalence implies joint
+equivalence) follows when the family has at least one operation, since each relabelling then
+also preserves the readout's future and the meet is readout equality; with no operations it fails
+(a diagonal-indicator readout is invariant yet separates diagonal from off-diagonal pairs).
 
-Correction: the G02 EKOS record and an earlier review request described this hypothesis as
-"invariant under the operations". The Lean hypothesis is stronger (invariance under all
-relabellings), so that description overstated the result; the wording here is the accurate one.
+Corrections: the G02 EKOS record and an earlier review request described this hypothesis as
+"invariant under the operations"; the Lean hypothesis is stronger (invariance under all
+relabellings). The same record and PREMISES.md stated items 4 and 5 without the requirement of
+at least one operation. Both overstated the results; the wording here is the accurate one.
 
 ```lean
 theorem fin_four_emergence :
