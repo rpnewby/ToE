@@ -17,8 +17,9 @@ distinctions. This file asks two further questions.
   the separate quotients compose. Operations of one cyclic family add no distinctions.
 * `jointEquiv_of_sub`, `card_le_of_sub`: adding operations only refines joint equivalence, so the
   number of joint classes never decreases; `card_le_card`: it never exceeds the number of states.
-  So on a finite carrier repeated composition saturates: the class counts form a non-decreasing
-  sequence bounded by `card X`. Unbounded generation needs infinitely many states.
+* `card_le_of_le`, `saturates`: along any chain of ever finer joint equivalences on a finite
+  carrier, the class count is eventually constant and, from then on, the joint equivalences are
+  equal: repeated composition saturates. So unbounded generation needs infinitely many states.
 
 ## 2. The native operations
 
@@ -27,17 +28,21 @@ from which the spine coupling τσ = A − A⋆ is built (`TauHistory.tauC`). An
 realises the zero coupling (`TauHistory.tauC_involution`), so the relabellings that carry dynamics
 are the non-involutive ones. A state here is the possibility–mark pair a registration occupies.
 
-* `fin_three_noninvolutive`, `fin_three_couplings`: on three possibilities every registration is
-  involutive or one of the two 3-cycles `c3`, `c3 * c3`, so every nonzero realised coupling comes
-  from the one cyclic family.
+* `fin_three_noninvolutive`, `fin_three_couplings`, `tauC_c3_ne_zero`: on three possibilities
+  every registration is involutive or one of the two 3-cycles `c3`, `c3 * c3`; the 3-cycles realise
+  a nonzero coupling. So the nonzero realised couplings come from exactly one cyclic family.
 * `fin_three_composes`: hence on three possibilities, for **every** readout and every family of
-  non-involutive registrations, the separate quotients compose. The native chain cannot generate
-  distinctions by combining its operations at n = 3.
+  non-involutive registrations, the separate quotients compose. The registrations that carry
+  dynamics cannot generate distinctions by combination at n = 3. (At n ≤ 2 every registration is
+  involutive and every coupling is zero, `TauHistory.tauC_fin_two`.)
+* `fin_three_involution_emergence`: the restriction is needed. Adding the involutive (0 1), which
+  realises the zero coupling, to the 3-cycle, with the readout "pair (0, 1) is occupied", separates
+  (0, 0) and (0, 2), which each relabelling leaves together.
 * `fin_four_emergence`: on four possibilities, the non-involutive registrations `c41` = (0 1 2)
-  and `c42` = (1 2 3), with the readout "pair (0, 0) is occupied", leave (3, 3) and (3, 1)
+  and `c42` = (1 2 3) (both realising nonzero couplings, `tauC_c41_ne_zero`, `tauC_c42_ne_zero`), with the readout "pair (0, 0) is occupied", leave (3, 3) and (3, 1)
   future-equivalent separately, while the word c42, c42, c41 separates them. So from n = 4 the
   native operations exhibit the combined-operation effect.
-* `fin_four_invariant_composes`: for a readout invariant under every relabelling (for example the
+* `relabel_invariant_composes`: for a readout invariant under every relabelling (for example the
   diagonal indicator), composition holds at every n. Whether native composition creates structure
   therefore depends on the readout: a contingent property, not a necessity.
 
@@ -121,6 +126,49 @@ theorem card_le_of_sub [Finite X] {κ : Type*} (G : κ → X → X) (φ : ι →
 theorem card_le_card [Finite X] : Nat.card (JointRecipient F r) ≤ Nat.card X :=
   Nat.card_le_card_of_surjective (JointRecipient.mk F r) Quotient.mk_surjective
 
+/-- Inclusion of joint equivalences never decreases the class count. -/
+theorem card_le_of_le [Finite X] {κ : Type*} (G : κ → X → X)
+    (h : ∀ x y, jointEquiv G r x y → jointEquiv F r x y) :
+    Nat.card (JointRecipient F r) ≤ Nat.card (JointRecipient G r) := by
+  have : Finite (JointRecipient G r) := Quotient.finite _
+  refine Nat.card_le_card_of_surjective
+    (Quotient.lift (JointRecipient.mk F r)
+      (fun _ _ hab => (JointRecipient.mk_eq_iff F r _ _).2 (h _ _ hab))) ?_
+  intro q
+  induction q using Quotient.ind with
+  | _ x => exact ⟨JointRecipient.mk G r x, rfl⟩
+
+/-- **Saturation.** Along any chain of ever finer joint equivalences on a finite carrier, from
+some stage on every stage has the same joint equivalence. -/
+theorem saturates [Finite X] (G : ℕ → ι → X → X)
+    (hchain : ∀ k x y, jointEquiv (G (k + 1)) r x y → jointEquiv (G k) r x y) :
+    ∃ N, ∀ k, N ≤ k → ∀ x y, jointEquiv (G k) r x y ↔ jointEquiv (G N) r x y := by
+  -- inclusion along the chain
+  have hle : ∀ N k, N ≤ k → ∀ x y, jointEquiv (G k) r x y → jointEquiv (G N) r x y := by
+    intro N k hNk
+    induction k, hNk using Nat.le_induction with
+    | base => exact fun _ _ h => h
+    | succ k _ ih => exact fun x y h => ih x y (hchain k x y h)
+  set c : ℕ → ℕ := fun k => Nat.card (JointRecipient (G k) r)
+  have hmono : ∀ N k, N ≤ k → c N ≤ c k := fun N k h => card_le_of_le (G N) r (G k) (hle N k h)
+  have hbdd : ∀ k, c k ≤ Nat.card X := fun k => card_le_card (G k) r
+  have hne : (Set.range c).Nonempty := ⟨c 0, 0, rfl⟩
+  have hB : BddAbove (Set.range c) := ⟨Nat.card X, by rintro _ ⟨k, rfl⟩; exact hbdd k⟩
+  obtain ⟨N, hN⟩ := Nat.sSup_mem hne hB
+  refine ⟨N, fun k hk x y => ⟨hle N k hk x y, fun h => ?_⟩⟩
+  have hck : c k = c N := le_antisymm (hN ▸ le_csSup hB ⟨k, rfl⟩) (hmono N k hk)
+  have : Finite (JointRecipient (G k) r) := Quotient.finite _
+  let φ : JointRecipient (G k) r → JointRecipient (G N) r :=
+    Quotient.lift (JointRecipient.mk (G N) r)
+      (fun _ _ hab => (JointRecipient.mk_eq_iff _ r _ _).2 (hle N k hk _ _ hab))
+  have hsurj : Surjective φ := by
+    intro q
+    induction q using Quotient.ind with
+    | _ z => exact ⟨JointRecipient.mk (G k) r z, rfl⟩
+  have hbij := hsurj.bijective_of_nat_card_le hck.le
+  exact (JointRecipient.mk_eq_iff (G k) r x y).1
+    (hbij.1 ((JointRecipient.mk_eq_iff (G N) r x y).2 h))
+
 end General
 
 /-! ## Three possibilities: one cyclic family -/
@@ -164,6 +212,43 @@ theorem fin_three_composes {ι O : Type*} [Nonempty ι] (s : ι → Equiv.Perm (
   · exact ⟨2, relabel_sq⟩
   · exact ⟨2, relabel_sq_sq⟩
   · exact ⟨1, rfl⟩
+
+/-- The 3-cycles realise a nonzero coupling. -/
+theorem tauC_c3_ne_zero : tauC c3 ≠ 0 := by
+  intro h
+  have := congrArg (fun T : (Fin 3 × Fin 3 → ℝ) →L[ℝ] (Fin 3 × Fin 3 → ℝ) =>
+    T (fun q => if q = (0, 0) then 1 else 0) (1, 1)) h
+  simp only [tauC_apply, zero_apply, Pi.zero_apply] at this
+  have h1 : (relabel c3).symm (1, 1) = (0, 0) := by decide
+  have h2 : relabel c3 (1, 1) = (2, 2) := by decide
+  rw [h1, h2] at this
+  norm_num at this
+
+/-- The transposition (0 1). -/
+def t01 : Equiv.Perm (Fin 3) := Equiv.swap 0 1
+
+/-- A transposition and the 3-cycle. -/
+def mixed : Bool → Equiv.Perm (Fin 3)
+  | false => t01
+  | true => c3
+
+/-- **The restriction is needed.** With the involutive (0 1) added to the 3-cycle and the readout
+"pair (0, 1) is occupied", (0, 0) and (0, 2) are future-equivalent under each relabelling, and the
+word "3-cycle, then (0 1)" separates them. -/
+theorem fin_three_involution_emergence :
+    t01 * t01 = 1 ∧
+    meetEquiv (fun i => ⇑(relabel (mixed i))) (fun p => decide (p = ((0 : Fin 3), (1 : Fin 3))))
+      (0, 0) (0, 2) ∧
+    ¬ jointEquiv (fun i => ⇑(relabel (mixed i))) (fun p => decide (p = ((0 : Fin 3), (1 : Fin 3))))
+      (0, 0) (0, 2) := by
+  refine ⟨by decide, fun i => ?_, fun h => ?_⟩
+  · cases i
+    · exact le_futureEquiv _ _ (fun a b => (a ≠ (0, 1) ∧ a ≠ (1, 0)) ∧ (b ≠ (0, 1) ∧ b ≠ (1, 0)))
+        (by decide) (by decide) (by decide)
+    · exact le_futureEquiv _ _ (fun a b => a.2 ≠ a.1 + 1 ∧ b.2 ≠ b.1 + 1)
+        (by decide) (by decide) (by decide)
+  · have := h [true, false]
+    exact absurd this (by decide)
 
 end FinThree
 
@@ -210,6 +295,27 @@ theorem fin_four_emergence :
         (by decide) (by decide)
   · have := h [true, true, false]
     exact absurd this (by decide)
+
+/-- Both realise nonzero couplings. -/
+theorem tauC_c41_ne_zero : tauC c41 ≠ 0 := by
+  intro h
+  have := congrArg (fun T : (Fin 4 × Fin 4 → ℝ) →L[ℝ] (Fin 4 × Fin 4 → ℝ) =>
+    T (fun q => if q = (0, 0) then 1 else 0) (1, 1)) h
+  simp only [tauC_apply, zero_apply, Pi.zero_apply] at this
+  have h1 : (relabel c41).symm (1, 1) = (0, 0) := by decide
+  have h2 : relabel c41 (1, 1) = (2, 2) := by decide
+  rw [h1, h2] at this
+  norm_num at this
+
+theorem tauC_c42_ne_zero : tauC c42 ≠ 0 := by
+  intro h
+  have := congrArg (fun T : (Fin 4 × Fin 4 → ℝ) →L[ℝ] (Fin 4 × Fin 4 → ℝ) =>
+    T (fun q => if q = (1, 1) then 1 else 0) (2, 2)) h
+  simp only [tauC_apply, zero_apply, Pi.zero_apply] at this
+  have h1 : (relabel c42).symm (2, 2) = (1, 1) := by decide
+  have h2 : relabel c42 (2, 2) = (3, 3) := by decide
+  rw [h1, h2] at this
+  norm_num at this
 
 /-- Native composition fails at n = 4 for this readout. -/
 theorem fin_four_not_composes :
