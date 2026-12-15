@@ -23,15 +23,18 @@ and `S a = λ` at the step `a > 0`.
 * `calibration_unique`: two continuous calibrations of the same value `0 < λ` with the same step
   are equal. So `S t = λ ^ (t / a)` is the only one (`calibration_eq_rpow`), and its generator
   `-log λ / a` (the decay energy of `TimeRuler.energy`) is forced.
-* `diag_*`: the same holds mode by mode for a diagonal transfer on `Fin k → ℝ`: a continuous
-  calibration exists iff every spectral value is positive, and it is unique given the step.
+* `diag_*`: the same holds for a diagonal transfer with finitely many modes, on `Fin k → ℝ`: a
+  continuous calibration exists iff every eigenvalue is positive, and it is unique given the step.
 
-So for the native transfer, read through its spectral values, a continuous-time generator exists
-exactly when `0` is not a spectral value. When it exists it is unique up to the step length, which
-`TimeRuler` showed the native data do not fix. Classification: exact (existence and uniqueness,
-per spectral value). Not shown: the operator statement for a general positive self-adjoint
-transfer (it reduces to this one through the spectral theorem, not formalised here); whether `0` is
-a spectral value of the native transfer; any physical identification of the generator.
+So for a transfer with finitely many modes, a continuous-time generator exists exactly when `0` is
+not an eigenvalue, and it is then unique up to the step length, which `TimeRuler` showed the native
+data do not fix. Classification: exact (existence and uniqueness, per mode and for finite diagonal
+transfers). This does not extend as stated to infinitely many modes: there `0` can lie in the
+spectrum without being an eigenvalue and without obstructing a strongly continuous calibration (on
+ℓ², `T eₙ = exp (-n) eₙ` has the calibration `S t eₙ = exp (-n t) eₙ`); a zero eigenvalue still
+obstructs the calibration of its own mode. Not shown: the operator statement for a general positive
+self-adjoint transfer; whether `0` is an eigenvalue of the native transfer; any physical
+identification of the generator.
 -/
 
 namespace ToE.TimeGenerator
