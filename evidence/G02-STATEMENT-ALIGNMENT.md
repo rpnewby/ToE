@@ -23,8 +23,10 @@ theorem meet_sufficient_iff [Nonempty ι] :
 
 ## 2. Canonical map
 
-Claim: the canonical map from the joint recipient to the product of the separate recipients is
-injective iff the same condition holds. (Only the canonical map; another injection may exist.)
+Claim: for a family with at least one operation (`[Nonempty ι]`), the canonical map from the
+joint recipient to the product of the separate recipients is injective iff the same condition
+holds. (Only the canonical map; another injection may exist. With no operations the condition is
+vacuous but the canonical map need not be injective.)
 
 ```lean
 theorem toFactors_injective_iff [Nonempty ι] :
@@ -73,8 +75,8 @@ theorem fin_three_involution_emergence :
 Claim: for the relabellings of (0 1 2) and (1 2 3) on four possibilities with the readout
 "pair (0, 0) is occupied", a meet-equivalent pair is not jointly equivalent. With a readout
 invariant under **every** relabelling (the hypothesis quantifies over all permutations σ, not
-only over the operations used), joint equivalence is readout equality at every n, for any family
-including the empty one. Composition in the sense of item 1 (meet equivalence implies joint
+only over the operations used), joint equivalence is readout equality for every finite type of
+possibilities (`[Fintype n]`, any finite n), for any family including the empty one. Composition in the sense of item 1 (meet equivalence implies joint
 equivalence) follows when the family has at least one operation, since each relabelling then
 also preserves the readout's future and the meet is readout equality; with no operations it fails
 (a diagonal-indicator readout is invariant yet separates diagonal from off-diagonal pairs).
@@ -111,3 +113,40 @@ theorem saturates [Finite X] (G : ℕ → ι → X → X)
 ## Verdict
 
 To be completed by the independent reviewer: MATCH or MISMATCH per item, and overall.
+
+The reviewer column records the independent reviewer's own words, linked to where they were
+given. The producer's reading is not a verdict.
+
+### Round 1 (claims as merged in #61)
+
+Codex (independent reviewer; question asked on rpnewby/ToE#64, answer relayed by the owner on
+2026-12-15), verbatim:
+
+| Item | Statement(s) | Producer's reading | Independent reviewer, round 1 |
+|---|---|---|---|
+| 1 | `meet_sufficient_iff` | MATCH | MATCH |
+| 2 | `toFactors_injective_iff` | MATCH | MISMATCH: The claim omits `[Nonempty ι]`. With no operations, the displayed condition is vacuous, but the canonical map need not be injective. |
+| 3 | `emergence_not_injective`, `commuting_not_sufficient` | MATCH | MATCH |
+| 4 | `fin_three_composes`, `fin_three_involution_emergence` | MATCH | MATCH |
+| 5 | `fin_four_emergence`, `fin_four_not_composes`, `relabel_invariant_composes` | MATCH | MISMATCH: The claim omits `[Fintype n]`; the quoted theorem assumes a finite possibility type, whereas “at every n” states no such restriction. |
+| 6 | `saturates` | MATCH | MATCH |
+| Overall | | MATCH | MISMATCH under the requested exact-hypothesis standard. All quoted Lean statements are verbatim source statements at c1f9b1d, with proofs omitted. |
+
+Both mismatches were corrected in the claims of items 2 and 5 above; the Lean statements are
+unchanged.
+
+### Round 2 (corrected claims of items 2 and 5)
+
+Codex, verbatim (relayed by the owner on 2026-12-15). Before answering, Codex repeated the
+round-1 check on a fresh fetch of the files at the specified commits with the same verdicts, noting
+that all quoted statements are verbatim with proofs omitted.
+
+| Item | Independent reviewer, round 2 |
+|---|---|
+| 2 | MATCH |
+| 5 | MATCH |
+| Overall (all six items) | MATCH |
+
+Earlier review: on rpnewby/ToE#61 Codex found two mismatches on the first draft (the nonempty-family
+hypothesis in items 4 and 5), both corrected before merge, and no further findings. That review did
+not state a per-item verdict, which this table asks for.
