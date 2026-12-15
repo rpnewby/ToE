@@ -1,0 +1,20 @@
+import NativeComposition
+#print axioms ToE.NativeComposition.futureEquiv_iff_of_invariant
+#print axioms ToE.NativeComposition.crossCompatible_of_invariant
+#print axioms ToE.NativeComposition.jointEquiv_iff_readout_of_invariant
+#print axioms ToE.NativeComposition.futureEquiv_iterate
+#print axioms ToE.NativeComposition.meet_sufficient_of_iterates
+#print axioms ToE.NativeComposition.jointEquiv_of_sub
+#print axioms ToE.NativeComposition.refineMap_surjective
+#print axioms ToE.NativeComposition.card_le_of_sub
+#print axioms ToE.NativeComposition.card_le_card
+#print axioms ToE.NativeComposition.fin_three_noninvolutive
+#print axioms ToE.NativeComposition.fin_three_couplings
+#print axioms ToE.NativeComposition.relabel_sq
+#print axioms ToE.NativeComposition.relabel_sq_sq
+#print axioms ToE.NativeComposition.fin_three_composes
+#print axioms ToE.NativeComposition.regs_noninvolutive
+#print axioms ToE.NativeComposition.futureEquiv_of_invariant
+#print axioms ToE.NativeComposition.fin_four_emergence
+#print axioms ToE.NativeComposition.fin_four_not_composes
+#print axioms ToE.NativeComposition.relabel_invariant_composes

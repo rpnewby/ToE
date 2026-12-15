@@ -1,0 +1,19 @@
+'ToE.NativeComposition.futureEquiv_iff_of_invariant' does not depend on any axioms
+'ToE.NativeComposition.crossCompatible_of_invariant' depends on axioms: [propext]
+'ToE.NativeComposition.jointEquiv_iff_readout_of_invariant' does not depend on any axioms
+'ToE.NativeComposition.futureEquiv_iterate' depends on axioms: [propext, Quot.sound]
+'ToE.NativeComposition.meet_sufficient_of_iterates' depends on axioms: [propext, Quot.sound]
+'ToE.NativeComposition.jointEquiv_of_sub' does not depend on any axioms
+'ToE.NativeComposition.refineMap_surjective' depends on axioms: [propext, Quot.sound]
+'ToE.NativeComposition.card_le_of_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.card_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.fin_three_noninvolutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.fin_three_couplings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.relabel_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.relabel_sq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.fin_three_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.regs_noninvolutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.futureEquiv_of_invariant' does not depend on any axioms
+'ToE.NativeComposition.fin_four_emergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.fin_four_not_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeComposition.relabel_invariant_composes' depends on axioms: [propext, Classical.choice, Quot.sound]
