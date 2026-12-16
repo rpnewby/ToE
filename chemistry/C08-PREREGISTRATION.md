@@ -109,3 +109,8 @@ Codex's review of the registration found two gaps, and both are fixed in `c08.py
   which the comparison reads from the stored flags.
 - If the running job stops on an error, C08 is run again from the amendment commit, and both
   logs are kept.
+- **What happened:** the job was killed (SIGKILL, 16:05) after the monomer step, while the
+  author ran a memory-heavy benzene timing test on the same machine. No result file was written.
+  Its log is kept as `results/c08/stopped/c08-dce9211.log`. C08 was started again at 16:32 from
+  8e018ae, whose `c08.py` and `c08_compare.py` are identical to the amendment commit's, and it
+  runs alone.
