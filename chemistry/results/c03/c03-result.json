@@ -1,0 +1,1394 @@
+{
+  "schema": "TOE.CHEM.C03.v1",
+  "classification": "CONVENTIONAL_REFERENCE_ONLY",
+  "native_status": "BLOCKED_C00_HELD",
+  "preregistration": "chemistry/C03-PREREGISTRATION.md",
+  "software": {
+    "python": "3.14.7",
+    "pyscf": "2.8.0"
+  },
+  "inputs": {
+    "basis": "def2-tzvpp",
+    "max_2s": 6,
+    "scf_tol": 1e-10,
+    "hamiltonian": "nonrelativistic electronic Coulomb, clamped point nucleus",
+    "unit_map": "pyscf.data.nist.HARTREE2EV (imported CODATA)",
+    "closure_ratio": 0.5,
+    "z_range": [
+      1,
+      18
+    ],
+    "z_guard": 19
+  },
+  "neutral": {
+    "1": {
+      "two_s": 1,
+      "uhf_hartree": -0.4998098322318885,
+      "converged": true,
+      "s2": 0.75,
+      "energy_hartree": -0.4998098322318885,
+      "method": "UHF",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -0.4998098322318885,
+          "converged": true,
+          "s2": 0.75,
+          "energy_hartree": -0.4998098322318885,
+          "method": "UHF"
+        }
+      ]
+    },
+    "2": {
+      "two_s": 0,
+      "uhf_hartree": -2.8598954256844427,
+      "converged": true,
+      "s2": -8.881784197001252e-16,
+      "energy_hartree": -2.898947928662519,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -2.8598954256844427,
+          "converged": true,
+          "s2": -8.881784197001252e-16,
+          "energy_hartree": -2.898947928662519,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -1.7910022817807758,
+          "converged": true,
+          "s2": 2.0,
+          "energy_hartree": -1.7923721324400252,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "3": {
+      "two_s": 1,
+      "uhf_hartree": -7.432675223121805,
+      "converged": true,
+      "s2": 0.7500158242238759,
+      "energy_hartree": -7.468051974701698,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -7.432675223121805,
+          "converged": true,
+          "s2": 0.7500158242238759,
+          "energy_hartree": -7.468051974701698,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -5.336738899461675,
+          "converged": true,
+          "s2": 3.75,
+          "energy_hartree": -5.341284065956369,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "4": {
+      "two_s": 0,
+      "uhf_hartree": -14.572579867409278,
+      "converged": true,
+      "s2": 8.881784197001252e-16,
+      "energy_hartree": -14.649101602779126,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -14.572579867409278,
+          "converged": true,
+          "s2": 8.881784197001252e-16,
+          "energy_hartree": -14.649101602779126,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -14.512463884626099,
+          "converged": true,
+          "s2": 2.000006897396831,
+          "energy_hartree": -14.548060876286264,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -10.36613507566264,
+          "converged": true,
+          "s2": 6.0,
+          "energy_hartree": -10.375226247960546,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "5": {
+      "two_s": 1,
+      "uhf_hartree": -24.532332765867896,
+      "converged": true,
+      "s2": 0.7607083227402436,
+      "energy_hartree": -24.613904700137688,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -24.532332765867896,
+          "converged": true,
+          "s2": 0.7607083227402436,
+          "energy_hartree": -24.613904700137688,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -24.45191027828513,
+          "converged": true,
+          "s2": 3.7500066178948543,
+          "energy_hartree": -24.484279161859565,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -17.627016979332723,
+          "converged": true,
+          "s2": 8.75,
+          "energy_hartree": -17.65574553980542,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "6": {
+      "two_s": 2,
+      "uhf_hartree": -37.6924788288359,
+      "converged": true,
+      "s2": 2.009980678238773,
+      "energy_hartree": -37.798023140487146,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -37.60321790199708,
+          "converged": true,
+          "s2": -3.1086244689504383e-15,
+          "energy_hartree": -37.74448226809763,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -37.6924788288359,
+          "converged": true,
+          "s2": 2.009980678238773,
+          "energy_hartree": -37.798023140487146,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -37.59805416958406,
+          "converged": true,
+          "s2": 6.000005749693759,
+          "energy_hartree": -37.649186550414136,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -26.921494832736546,
+          "converged": true,
+          "s2": 12.0,
+          "energy_hartree": -26.95696413050115,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "7": {
+      "two_s": 3,
+      "uhf_hartree": -54.402746884590684,
+      "converged": true,
+      "s2": 3.757733533436152,
+      "energy_hartree": -54.53388926724201,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -54.344825447379144,
+          "converged": true,
+          "s2": 1.7658347114712987,
+          "energy_hartree": -54.51202597610193,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -54.402746884590684,
+          "converged": true,
+          "s2": 3.757733533436152,
+          "energy_hartree": -54.53388926724201,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -53.74317846306769,
+          "converged": true,
+          "s2": 8.750003420650442,
+          "energy_hartree": -53.80453983682638,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "8": {
+      "two_s": 2,
+      "uhf_hartree": -74.81562509133231,
+      "converged": true,
+      "s2": 2.008226928487125,
+      "energy_hartree": -74.99515964739527,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -74.68804664943642,
+          "converged": true,
+          "s2": -5.329070518200751e-15,
+          "energy_hartree": -74.91349908829613,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -74.81562509133231,
+          "converged": true,
+          "s2": 2.008226928487125,
+          "energy_hartree": -74.99515964739527,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -74.29455572469803,
+          "converged": true,
+          "s2": 6.00119187921276,
+          "energy_hartree": -74.44807807717854,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -73.21309442399541,
+          "converged": true,
+          "s2": 12.00000458080517,
+          "energy_hartree": -73.27151408417718,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "9": {
+      "two_s": 1,
+      "uhf_hartree": -99.41179850040085,
+      "converged": true,
+      "s2": 0.7536781430933632,
+      "energy_hartree": -99.64400942950728,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -99.41179850040085,
+          "converged": true,
+          "s2": 0.7536781430933632,
+          "energy_hartree": -99.64400942950728,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -98.66006738258162,
+          "converged": true,
+          "s2": 3.7531027736985507,
+          "energy_hartree": -98.85960760427494,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -97.81095025198746,
+          "converged": true,
+          "s2": 8.751326756208924,
+          "energy_hartree": -97.95939890993286,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "10": {
+      "two_s": 0,
+      "uhf_hartree": -128.54149275857645,
+      "converged": true,
+      "s2": -5.329070518200751e-15,
+      "energy_hartree": -128.82929679894482,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -128.54149275857645,
+          "converged": true,
+          "s2": -5.329070518200751e-15,
+          "energy_hartree": -128.82929679894482,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -127.52531317886263,
+          "converged": true,
+          "s2": 2.0021608483260733,
+          "energy_hartree": -127.77136764281539,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -126.43147530467974,
+          "converged": true,
+          "s2": 6.00266299718913,
+          "energy_hartree": -126.62757165858378,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -125.13847559562444,
+          "converged": true,
+          "s2": 12.00129125727738,
+          "energy_hartree": -125.2828546129426,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "11": {
+      "two_s": 1,
+      "uhf_hartree": -161.8518535013616,
+      "converged": true,
+      "s2": 0.7500561556635361,
+      "energy_hartree": -162.0242858036846,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -161.8518535013616,
+          "converged": true,
+          "s2": 0.7500561556635361,
+          "energy_hartree": -162.0242858036846,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -160.6803619849817,
+          "converged": true,
+          "s2": 3.7515077695087315,
+          "energy_hartree": -160.81417608179038,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -159.03836820693286,
+          "converged": true,
+          "s2": 8.75207575638438,
+          "energy_hartree": -159.15481886942868,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "12": {
+      "two_s": 0,
+      "uhf_hartree": -199.60663113404075,
+      "converged": true,
+      "s2": -5.329070518200751e-15,
+      "energy_hartree": -199.81045446133507,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -199.60663113404075,
+          "converged": true,
+          "s2": -5.329070518200751e-15,
+          "energy_hartree": -199.81045446133507,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -199.53984614523662,
+          "converged": true,
+          "s2": 2.0000450012519906,
+          "energy_hartree": -199.7121683826227,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -197.6723351843162,
+          "converged": true,
+          "s2": 6.0011207205257255,
+          "energy_hartree": -197.8176304573149,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -195.32066551616458,
+          "converged": true,
+          "s2": 12.001553164997626,
+          "energy_hartree": -195.4528321656216,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "13": {
+      "two_s": 1,
+      "uhf_hartree": -241.8743924160055,
+      "converged": true,
+      "s2": 0.7699462508465471,
+      "energy_hartree": -242.08266734994362,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -241.8743924160055,
+          "converged": true,
+          "s2": 0.7699462508465471,
+          "energy_hartree": -242.08266734994362,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -241.7858916798479,
+          "converged": true,
+          "s2": 3.7500474615772195,
+          "energy_hartree": -241.95279389613734,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -239.12202280695394,
+          "converged": true,
+          "s2": 8.750853733207911,
+          "energy_hartree": -239.2693300877812,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "14": {
+      "two_s": 2,
+      "uhf_hartree": -288.8508400171993,
+      "converged": true,
+      "s2": 2.015074506252299,
+      "energy_hartree": -289.0791306505192,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -288.78945208886415,
+          "converged": true,
+          "s2": 1.7763568394002505e-15,
+          "energy_hartree": -289.04571581259376,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -288.8508400171993,
+          "converged": true,
+          "s2": 2.015074506252299,
+          "energy_hartree": -289.0791306505192,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -288.75508256387764,
+          "converged": true,
+          "s2": 6.000057622236981,
+          "energy_hartree": -288.9328591540163,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -284.8182488652475,
+          "converged": true,
+          "s2": 12.000756471096192,
+          "energy_hartree": -284.9702300066213,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "15": {
+      "two_s": 3,
+      "uhf_hartree": -340.70986262433735,
+      "converged": true,
+      "s2": 3.750121007533002,
+      "energy_hartree": -340.97250884297193,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -340.6826898176194,
+          "converged": true,
+          "s2": 1.798257413726363,
+          "energy_hartree": -340.94884120896484,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -340.70986262433735,
+          "converged": true,
+          "s2": 3.750121007533002,
+          "energy_hartree": -340.97250884297193,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -340.1693902361028,
+          "converged": true,
+          "s2": 8.750056246113594,
+          "energy_hartree": -340.3578684484547,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "16": {
+      "two_s": 2,
+      "uhf_hartree": -397.501998395186,
+      "converged": true,
+      "s2": 2.011924924256653,
+      "energy_hartree": -397.80479791253276,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -397.4176803383234,
+          "converged": true,
+          "s2": -3.552713678800501e-15,
+          "energy_hartree": -397.75456013171737,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -397.501998395186,
+          "converged": true,
+          "s2": 2.011924924256653,
+          "energy_hartree": -397.80479791253276,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -397.0715608958094,
+          "converged": true,
+          "s2": 6.0001697103044265,
+          "energy_hartree": -397.34720637272875,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -396.4201557333417,
+          "converged": true,
+          "s2": 12.00005013281384,
+          "energy_hartree": -396.61285322261125,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "17": {
+      "two_s": 1,
+      "uhf_hartree": -459.4768524046636,
+      "converged": true,
+      "s2": 0.7597334992776519,
+      "energy_hartree": -459.8265032798736,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -459.4768524046636,
+          "converged": true,
+          "s2": 0.7597334992776519,
+          "energy_hartree": -459.8265032798736,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -458.9300249825667,
+          "converged": true,
+          "s2": 3.7678026757070135,
+          "energy_hartree": -459.25519139038647,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -458.4030205067822,
+          "converged": true,
+          "s2": 8.750236038125125,
+          "energy_hartree": -458.69136363148544,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "18": {
+      "two_s": 0,
+      "uhf_hartree": -526.8027603325263,
+      "converged": true,
+      "s2": -5.329070518200751e-15,
+      "energy_hartree": -527.2005489987256,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -526.8027603325263,
+          "converged": true,
+          "s2": -5.329070518200751e-15,
+          "energy_hartree": -527.2005489987256,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -526.0893974060124,
+          "converged": true,
+          "s2": 2.0012483351968857,
+          "energy_hartree": -526.4625424573618,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -525.4336231325227,
+          "converged": true,
+          "s2": 6.021132892693995,
+          "energy_hartree": -525.7833824966169,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -524.8139881485542,
+          "converged": true,
+          "s2": 12.000364778812857,
+          "energy_hartree": -525.1192312861455,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "19": {
+      "two_s": 1,
+      "uhf_hartree": -599.1533500105397,
+      "converged": true,
+      "s2": 0.7501769306702055,
+      "energy_hartree": -599.3309646115705,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -599.1533500105397,
+          "converged": true,
+          "s2": 0.7501769306702055,
+          "energy_hartree": -599.3309646115705,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -598.4355297741607,
+          "converged": true,
+          "s2": 3.7554858899039996,
+          "energy_hartree": -598.5924826739786,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -597.5801425085845,
+          "converged": true,
+          "s2": 8.758075780925157,
+          "energy_hartree": -597.7210356503286,
+          "method": "UCCSD(T)"
+        }
+      ]
+    }
+  },
+  "cation": {
+    "1": {
+      "energy_hartree": 0.0,
+      "two_s": 0,
+      "method": "zero-electron",
+      "converged": true,
+      "sectors": []
+    },
+    "2": {
+      "two_s": 1,
+      "uhf_hartree": -1.9981397288358589,
+      "converged": true,
+      "s2": 0.75,
+      "energy_hartree": -1.9981397288358589,
+      "method": "UHF",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -1.9981397288358589,
+          "converged": true,
+          "s2": 0.75,
+          "energy_hartree": -1.9981397288358589,
+          "method": "UHF"
+        }
+      ]
+    },
+    "3": {
+      "two_s": 0,
+      "uhf_hartree": -7.236372369969589,
+      "converged": true,
+      "s2": -2.220446049250313e-15,
+      "energy_hartree": -7.270567774428471,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -7.236372369969589,
+          "converged": true,
+          "s2": -2.220446049250313e-15,
+          "energy_hartree": -7.270567774428471,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -5.095013237339975,
+          "converged": true,
+          "s2": 2.0,
+          "energy_hartree": -5.095843245148078,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "4": {
+      "two_s": 1,
+      "uhf_hartree": -14.27704979698868,
+      "converged": true,
+      "s2": 0.7500153601927816,
+      "energy_hartree": -14.3084047375886,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -14.27704979698868,
+          "converged": true,
+          "s2": 0.7500153601927816,
+          "energy_hartree": -14.3084047375886,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -10.011103887676244,
+          "converged": true,
+          "s2": 3.75,
+          "energy_hartree": -10.01488557291165,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "5": {
+      "two_s": 0,
+      "uhf_hartree": -24.236832207855286,
+      "converged": true,
+      "s2": 0.0,
+      "energy_hartree": -24.311732994074916,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -24.236832207855286,
+          "converged": true,
+          "s2": 0.0,
+          "energy_hartree": -24.311732994074916,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -24.12158561272042,
+          "converged": true,
+          "s2": 2.000010735847322,
+          "energy_hartree": -24.142387872375693,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -17.175449374309046,
+          "converged": true,
+          "s2": 6.0,
+          "energy_hartree": -17.187815114960326,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "6": {
+      "two_s": 1,
+      "uhf_hartree": -37.29554081747821,
+      "converged": true,
+      "s2": 0.7565603197724853,
+      "energy_hartree": -37.38704637620268,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -37.29554081747821,
+          "converged": true,
+          "s2": 0.7565603197724853,
+          "energy_hartree": -37.38704637620268,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -37.16169941981807,
+          "converged": true,
+          "s2": 3.7500082249047164,
+          "energy_hartree": -37.19426767438235,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -26.85408218929656,
+          "converged": true,
+          "s2": 8.75,
+          "energy_hartree": -26.881852474349486,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "7": {
+      "two_s": 2,
+      "uhf_hartree": -53.89199857533028,
+      "converged": true,
+      "s2": 2.0068673452401504,
+      "energy_hartree": -54.00266555162524,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -53.767177073746495,
+          "converged": true,
+          "s2": -2.6645352591003757e-15,
+          "energy_hartree": -53.925060670232334,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -53.89199857533028,
+          "converged": true,
+          "s2": 2.0068673452401504,
+          "energy_hartree": -54.00266555162524,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -53.74522367856739,
+          "converged": true,
+          "s2": 6.000006720514245,
+          "energy_hartree": -53.7958502053983,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -38.462670420914336,
+          "converged": true,
+          "s2": 12.0,
+          "energy_hartree": -38.49723020876654,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "8": {
+      "two_s": 3,
+      "uhf_hartree": -74.374001459329,
+      "converged": true,
+      "s2": 3.7554966207911327,
+      "energy_hartree": -74.50499897146598,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -74.29376827296197,
+          "converged": true,
+          "s2": 1.7614908321253209,
+          "energy_hartree": -74.48773264992214,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -74.374001459329,
+          "converged": true,
+          "s2": 3.7554966207911327,
+          "energy_hartree": -74.50499897146598,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -73.2303973596648,
+          "converged": true,
+          "s2": 8.750003613330199,
+          "energy_hartree": -73.28954143246101,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "9": {
+      "two_s": 2,
+      "uhf_hartree": -98.83647275113489,
+      "converged": true,
+      "s2": 2.005094361298262,
+      "energy_hartree": -99.01355639975023,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -98.67476606838947,
+          "converged": true,
+          "s2": 3.552713678800501e-15,
+          "energy_hartree": -98.91015820514923,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -98.83647275113489,
+          "converged": true,
+          "s2": 2.005094361298262,
+          "energy_hartree": -99.01355639975023,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -97.8958853794079,
+          "converged": true,
+          "s2": 6.001131215300417,
+          "energy_hartree": -98.04849863954736,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -96.18841528103694,
+          "converged": true,
+          "s2": 12.000004245411876,
+          "energy_hartree": -96.2458992936908,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "10": {
+      "two_s": 1,
+      "uhf_hartree": -127.81850526468317,
+      "converged": true,
+      "s2": 0.7524941530620279,
+      "energy_hartree": -128.0454820258391,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -127.81850526468317,
+          "converged": true,
+          "s2": 0.7524941530620279,
+          "energy_hartree": -128.0454820258391,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -126.59701623473978,
+          "converged": true,
+          "s2": 3.752411375971814,
+          "energy_hartree": -126.79346230486021,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -125.17963159097663,
+          "converged": true,
+          "s2": 8.751146814996975,
+          "energy_hartree": -125.3285971108003,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "11": {
+      "two_s": 0,
+      "uhf_hartree": -161.67025326009,
+      "converged": true,
+      "s2": 3.552713678800501e-15,
+      "energy_hartree": -161.83743170346784,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -161.67025326009,
+          "converged": true,
+          "s2": 3.552713678800501e-15,
+          "energy_hartree": -161.83743170346784,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -160.48583899005007,
+          "converged": true,
+          "s2": 2.0014411456275467,
+          "energy_hartree": -160.61500540816212,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -158.76469769945294,
+          "converged": true,
+          "s2": 6.00202623368035,
+          "energy_hartree": -158.87253423877374,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -156.577159191191,
+          "converged": true,
+          "s2": 12.001313454228956,
+          "energy_hartree": -156.67986121550118,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "12": {
+      "two_s": 1,
+      "uhf_hartree": -199.3636797998282,
+      "converged": true,
+      "s2": 0.750057405408648,
+      "energy_hartree": -199.53259309500496,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -199.3636797998282,
+          "converged": true,
+          "s2": 0.750057405408648,
+          "energy_hartree": -199.53259309500496,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -197.42796979840958,
+          "converged": true,
+          "s2": 3.751085730057257,
+          "energy_hartree": -197.56778778072672,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -195.00063444897862,
+          "converged": true,
+          "s2": 8.751539399462647,
+          "energy_hartree": -195.12602197770585,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "13": {
+      "two_s": 0,
+      "uhf_hartree": -241.66873475734005,
+      "converged": true,
+      "s2": 3.552713678800501e-15,
+      "energy_hartree": -241.8653201660895,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -241.66873475734005,
+          "converged": true,
+          "s2": 3.552713678800501e-15,
+          "energy_hartree": -241.8653201660895,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -241.53817120058127,
+          "converged": true,
+          "s2": 2.0000544270609986,
+          "energy_hartree": -241.69535238673313,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -238.8021852244101,
+          "converged": true,
+          "s2": 6.000819683153225,
+          "energy_hartree": -238.93692700441437,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -235.5455499230673,
+          "converged": true,
+          "s2": 12.001093190705333,
+          "energy_hartree": -235.66589769730547,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "14": {
+      "two_s": 1,
+      "uhf_hartree": -288.57010710264615,
+      "converged": true,
+      "s2": 0.7663544394878619,
+      "energy_hartree": -288.7815462136778,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -288.57010710264615,
+          "converged": true,
+          "s2": 0.7663544394878619,
+          "energy_hartree": -288.7815462136778,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -288.42779226694324,
+          "converged": true,
+          "s2": 3.7500662776867024,
+          "energy_hartree": -288.5904560596717,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -284.7912130703056,
+          "converged": true,
+          "s2": 8.750792267345975,
+          "energy_hartree": -284.9379317349203,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "15": {
+      "two_s": 2,
+      "uhf_hartree": -340.3457422985448,
+      "converged": true,
+      "s2": 2.013189228894851,
+      "energy_hartree": -340.58843031151173,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -340.2654912760645,
+          "converged": true,
+          "s2": -2.6645352591003757e-15,
+          "energy_hartree": -340.5437265812193,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -340.3457422985448,
+          "converged": true,
+          "s2": 2.013189228894851,
+          "energy_hartree": -340.58843031151173,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -340.202769319699,
+          "converged": true,
+          "s2": 6.000076236799989,
+          "energy_hartree": -340.38841376956185,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -335.05046217776123,
+          "converged": true,
+          "s2": 12.000647454712816,
+          "energy_hartree": -335.2101372312635,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "16": {
+      "two_s": 3,
+      "uhf_hartree": -397.1626836925818,
+      "converged": true,
+      "s2": 3.7506002288583478,
+      "energy_hartree": -397.43353348714504,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -397.12660363382156,
+          "converged": true,
+          "s2": 1.7930250672049093,
+          "energy_hartree": -397.405566865299,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -397.1626836925818,
+          "converged": true,
+          "s2": 3.7506002288583478,
+          "energy_hartree": -397.43353348714504,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -396.45246695032046,
+          "converged": true,
+          "s2": 8.750064270487673,
+          "energy_hartree": -396.6426413322338,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "17": {
+      "two_s": 2,
+      "uhf_hartree": -459.04420987650417,
+      "converged": true,
+      "s2": 2.010802199936629,
+      "energy_hartree": -459.3590413681225,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -458.94221061653536,
+          "converged": true,
+          "s2": -1.0658141036401503e-14,
+          "energy_hartree": -459.2977861631318,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -459.04420987650417,
+          "converged": true,
+          "s2": 2.010802199936629,
+          "energy_hartree": -459.3590413681225,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -458.5036653492171,
+          "converged": true,
+          "s2": 6.000577677438823,
+          "energy_hartree": -458.78945865967444,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -457.67603282211144,
+          "converged": true,
+          "s2": 12.0000526400527,
+          "energy_hartree": -457.873276513392,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "18": {
+      "two_s": 1,
+      "uhf_hartree": -526.2672677022324,
+      "converged": true,
+      "s2": 0.7588386368318822,
+      "energy_hartree": -526.6290952223993,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 1,
+          "uhf_hartree": -526.2672677022324,
+          "converged": true,
+          "s2": 0.7588386368318822,
+          "energy_hartree": -526.6290952223993,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 3,
+          "uhf_hartree": -525.601386627523,
+          "converged": true,
+          "s2": 3.766164706373787,
+          "energy_hartree": -525.938549741505,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 5,
+          "uhf_hartree": -524.9590143664492,
+          "converged": true,
+          "s2": 8.75063900220337,
+          "energy_hartree": -525.2554927293943,
+          "method": "UCCSD(T)"
+        }
+      ]
+    },
+    "19": {
+      "two_s": 0,
+      "uhf_hartree": -599.0060307843612,
+      "converged": true,
+      "s2": -5.329070518200751e-15,
+      "energy_hartree": -599.1748702016101,
+      "method": "UCCSD(T)",
+      "sectors": [
+        {
+          "two_s": 0,
+          "uhf_hartree": -599.0060307843612,
+          "converged": true,
+          "s2": -5.329070518200751e-15,
+          "energy_hartree": -599.1748702016101,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 2,
+          "uhf_hartree": -598.277388943719,
+          "converged": true,
+          "s2": 2.0052839393958006,
+          "energy_hartree": -598.4318780094627,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 4,
+          "uhf_hartree": -597.4127371418476,
+          "converged": true,
+          "s2": 6.008017578136108,
+          "energy_hartree": -597.5493299238364,
+          "method": "UCCSD(T)"
+        },
+        {
+          "two_s": 6,
+          "uhf_hartree": -596.522817438256,
+          "converged": true,
+          "s2": 12.000116456890915,
+          "energy_hartree": -596.6156213147009,
+          "method": "UCCSD(T)"
+        }
+      ]
+    }
+  },
+  "ionisation_ev": {
+    "1": 13.600518281453356,
+    "2": 24.512239655464548,
+    "3": 5.37381880648576,
+    "4": 9.270833914503323,
+    "5": 8.222510937996068,
+    "6": 11.183247378195073,
+    "7": 14.455333588626583,
+    "8": 13.337951364536002,
+    "9": 17.15550076019762,
+    "10": 21.328686359158397,
+    "11": 5.084559050417722,
+    "12": 7.560992899253373,
+    "13": 5.914318120214265,
+    "14": 8.097684984434606,
+    "15": 10.451309181558337,
+    "16": 10.102619594718778,
+    "17": 12.720286530305234,
+    "18": 15.550049300201133,
+    "19": 4.2475452449954965
+  },
+  "ground_two_s": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 0,
+    "5": 1,
+    "6": 2,
+    "7": 3,
+    "8": 2,
+    "9": 1,
+    "10": 0,
+    "11": 1,
+    "12": 0,
+    "13": 1,
+    "14": 2,
+    "15": 3,
+    "16": 2,
+    "17": 1,
+    "18": 0,
+    "19": 1
+  },
+  "closures_detected": [
+    2,
+    10,
+    18
+  ],
+  "limitations": [
+    "finite basis",
+    "clamped nucleus",
+    "no relativistic or radiative terms",
+    "UHF reference (spin contamination recorded as s2)",
+    "not empirical comparison: targets are compared in a separate step"
+  ]
+}

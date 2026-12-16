@@ -1,0 +1,6 @@
+'ToE.JointObservables.jointFunction_iff_factors' depends on axioms: [propext, Quot.sound]
+'ToE.JointObservables.run_observable' does not depend on any axioms
+'ToE.JointObservables.future_is_joint' does not depend on any axioms
+'ToE.JointObservables.meet_is_joint' does not depend on any axioms
+'ToE.JointObservables.composite_observable_not_meet' depends on axioms: [propext]
+'ToE.JointObservables.composite_observable_not_single' depends on axioms: [propext]

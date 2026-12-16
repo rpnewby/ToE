@@ -1,0 +1,5 @@
+'ToE.RoleHilbert.distinguishable_iff_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RoleHilbert.register_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RoleHilbert.register_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RoleHilbert.five_maximal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RoleHilbert.five_maximal_C5' depends on axioms: [propext, Classical.choice, Quot.sound]

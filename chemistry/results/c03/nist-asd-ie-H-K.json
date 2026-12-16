@@ -1,0 +1,219 @@
+{
+  "schema": "TOE.CHEM.TARGETS.v1",
+  "role": "held-out empirical targets for C03; never read by c03.py",
+  "source": "NIST Atomic Spectra Database, ionization energies form (physics.nist.gov/cgi-bin/ASD/ie.pl), spectra H-Ar I, units eV, CSV",
+  "fetched_at": "2026-12-16T00:20:38Z",
+  "raw_sha256": "1a85aecb282bd654fc5024820b08c02371fff37e6b16b03d27b6fcd184007fdc",
+  "note": "Values in parentheses (prefix '(' and suffix ')') are marked by NIST as theoretical or derived; kept as given",
+  "notes_in_source": "[Ne] = 1s2.2s2.2p6 in the ground shell column",
+  "targets": [
+    {
+      "Z": 1,
+      "species": "H I",
+      "ground_level": "2S<1/2>",
+      "ground_shells": "1s",
+      "ie_ev": 13.598434599702,
+      "uncertainty_ev": 1.2e-11,
+      "prefix": "(",
+      "suffix": ")",
+      "references": "HDEL"
+    },
+    {
+      "Z": 2,
+      "species": "He I",
+      "ground_level": "1S0",
+      "ground_shells": "1s2",
+      "ie_ev": 24.587389011,
+      "uncertainty_ev": 2.5e-08,
+      "prefix": "",
+      "suffix": "",
+      "references": "L17714"
+    },
+    {
+      "Z": 3,
+      "species": "Li I",
+      "ground_level": "2S<1/2>",
+      "ground_shells": "1s2.2s",
+      "ie_ev": 5.391714996,
+      "uncertainty_ev": 2.2e-08,
+      "prefix": "",
+      "suffix": "",
+      "references": "L12261"
+    },
+    {
+      "Z": 4,
+      "species": "Be I",
+      "ground_level": "1S0",
+      "ground_shells": "1s2.2s2",
+      "ie_ev": 9.322699,
+      "uncertainty_ev": 7e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L5964"
+    },
+    {
+      "Z": 5,
+      "species": "B I",
+      "ground_level": "2P*<1/2>",
+      "ground_shells": "1s2.2s2.2p",
+      "ie_ev": 8.298019,
+      "uncertainty_ev": 3e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L12312"
+    },
+    {
+      "Z": 6,
+      "species": "C I",
+      "ground_level": "3P0",
+      "ground_shells": "1s2.2s2.2p2",
+      "ie_ev": 11.260288,
+      "uncertainty_ev": 1.1e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L20057"
+    },
+    {
+      "Z": 7,
+      "species": "N I",
+      "ground_level": "4S*<3/2>",
+      "ground_shells": "1s2.2s2.2p3",
+      "ie_ev": 14.53413,
+      "uncertainty_ev": 4e-05,
+      "prefix": "",
+      "suffix": "",
+      "references": "L1411"
+    },
+    {
+      "Z": 8,
+      "species": "O I",
+      "ground_level": "3P<2>",
+      "ground_shells": "1s2.2s2.2p4",
+      "ie_ev": 13.618055,
+      "uncertainty_ev": 7e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L74,L3760"
+    },
+    {
+      "Z": 9,
+      "species": "F I",
+      "ground_level": "2P*<3/2>",
+      "ground_shells": "1s2.2s2.2p5",
+      "ie_ev": 17.42282,
+      "uncertainty_ev": 5e-05,
+      "prefix": "",
+      "suffix": "",
+      "references": "L7481,L526"
+    },
+    {
+      "Z": 10,
+      "species": "Ne I",
+      "ground_level": "1S0",
+      "ground_shells": "1s2.2s2.2p6",
+      "ie_ev": 21.564541,
+      "uncertainty_ev": 7e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L8826,L1407"
+    },
+    {
+      "Z": 11,
+      "species": "Na I",
+      "ground_level": "2S<1/2>",
+      "ground_shells": "[Ne].3s",
+      "ie_ev": 5.13907696,
+      "uncertainty_ev": 2.5e-07,
+      "prefix": "",
+      "suffix": "",
+      "references": "L10921,L9648"
+    },
+    {
+      "Z": 12,
+      "species": "Mg I",
+      "ground_level": "1S0",
+      "ground_shells": "[Ne].3s2",
+      "ie_ev": 7.646236,
+      "uncertainty_ev": 4e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L10635,L6969"
+    },
+    {
+      "Z": 13,
+      "species": "Al I",
+      "ground_level": "2P*<1/2>",
+      "ground_shells": "[Ne].3s2.3p",
+      "ie_ev": 5.985769,
+      "uncertainty_ev": 3e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L7215,L10321"
+    },
+    {
+      "Z": 14,
+      "species": "Si I",
+      "ground_level": "3P0",
+      "ground_shells": "[Ne].3s2.3p2",
+      "ie_ev": 8.15168,
+      "uncertainty_ev": 3e-05,
+      "prefix": "",
+      "suffix": "",
+      "references": "L5815"
+    },
+    {
+      "Z": 15,
+      "species": "P I",
+      "ground_level": "4S*<3/2>",
+      "ground_shells": "[Ne].3s2.3p3",
+      "ie_ev": 10.486686,
+      "uncertainty_ev": 1.5e-05,
+      "prefix": "",
+      "suffix": "",
+      "references": "L5148"
+    },
+    {
+      "Z": 16,
+      "species": "S I",
+      "ground_level": "3P<2>",
+      "ground_shells": "[Ne].3s2.3p4",
+      "ie_ev": 10.3600167,
+      "uncertainty_ev": 1.4e-06,
+      "prefix": "",
+      "suffix": "",
+      "references": "L23116"
+    },
+    {
+      "Z": 17,
+      "species": "Cl I",
+      "ground_level": "2P*<3/2>",
+      "ground_shells": "[Ne].3s2.3p5",
+      "ie_ev": 12.967633,
+      "uncertainty_ev": 1.6e-05,
+      "prefix": "",
+      "suffix": "",
+      "references": "L19191"
+    },
+    {
+      "Z": 18,
+      "species": "Ar I",
+      "ground_level": "1S0",
+      "ground_shells": "[Ne].3s2.3p6",
+      "ie_ev": 15.7596119,
+      "uncertainty_ev": 5e-07,
+      "prefix": "",
+      "suffix": "",
+      "references": "L9217"
+    }
+  ],
+  "guard": {
+    "Z": 19,
+    "species": "K I",
+    "ground_level": "2S<1/2>",
+    "ie_ev": 4.34066373,
+    "uncertainty_ev": 9e-08,
+    "references": "L5451,L5783,L7185",
+    "raw_sha256": "e3b09466187cfa7004f161587930db57ff093425b2b51e23fcaaf4792d1017d7",
+    "role": "used only so the closure rule can be applied at Z = 18, as for the computed values"
+  }
+}
