@@ -73,6 +73,30 @@ class C09Tests(unittest.TestCase):
         self.assertTrue(c["5a_structural_homa"]["pass"])
         self.assertTrue(c["3_symmetry"]["pass"])
 
+    def test_run_checkpoints_each_stage(self):
+        import c09
+
+        class R:
+            success, fun = True, -1.0
+
+            def __init__(self, x):
+                self.x = np.asarray(x, float)
+
+        saved = c09.optimise, c09.hessian_internal, c09.mayer, c09.structure
+        c09.optimise = lambda fg, x0, log: R(x0)
+        c09.hessian_internal = lambda g, x: [0.1]
+        c09.mayer = lambda *a: [1.0]
+        c09.structure = lambda sym, x: {"cc_pairs": []}
+        snaps = []
+        try:
+            res = {}
+            c09.run(res, log=lambda s: None, save=lambda: snaps.append(len(str(res))))
+        finally:
+            c09.optimise, c09.hessian_internal, c09.mayer, c09.structure = saved
+        # 9 starts, 3 Hessians, 3 cc-pVTZ structures and 3 Mayer results.
+        self.assertEqual(len(snaps), 18)
+        self.assertEqual(snaps, sorted(snaps))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -230,8 +230,9 @@ def hessian_internal(grad, x, step=HESS_STEP):
     return [float(v) for v in np.linalg.eigvalsh(V.T @ H @ V)]
 
 
-def run(res, log=print):
-    """Fill `res` stage by stage, so a failure keeps everything computed before it."""
+def run(res, log=print, save=lambda: None):
+    """Fill `res` stage by stage, so a failure keeps everything computed before it. `save` is
+    called after every completed start and stage (Amendment 2), so a killed run keeps them too."""
     st = starts()
     dz, tz = BASES
     res["dz"], res["tz"] = {}, {}
@@ -247,6 +248,7 @@ def run(res, log=print):
             except EnergyError as e:
                 log(f"  failed: {e}")
                 runs.append({"start": k, "converged": False, "error": str(e)})
+            save()
     for name, (symbols, _) in st.items():
         conv = [r for r in res["dz"][name]["runs"] if r["converged"]]
         if not conv:
@@ -256,6 +258,7 @@ def run(res, log=print):
         res["dz"][name]["lowest_start"] = best["start"]
         res["dz"][name]["internal_eigenvalues"] = hessian_internal(
             lambda x, s=symbols: mp2_energy_gradient(s, x, dz)[1], np.array(best["x_bohr"]))
+        save()
     for name, (symbols, _) in st.items():
         if "lowest_start" not in res["dz"][name]:
             continue
@@ -265,7 +268,9 @@ def run(res, log=print):
         s = structure(symbols, r.x)
         res["tz"][name] = {"converged": bool(r.success), "energy_mp2": float(r.fun),
                            "x_bohr": [float(v) for v in r.x], "structure": s}
+        save()
         res["tz"][name]["mayer_cc"] = mayer(symbols, r.x, tz, s["cc_pairs"])
+        save()
     t = res["tz"]
     if all(m in t for m in ("benzene", "butadiene", "ethylene")):
         res["homodesmotic_kjmol"] = (3 * t["butadiene"]["energy_mp2"] - t["benzene"]["energy_mp2"]
@@ -281,12 +286,20 @@ def main():
     res = {"schema": "TOE.CHEM.C09.RESULT.v1",
            "versions": {"pyscf": pyscf.__version__, "numpy": np.__version__,
                         "scipy": scipy.__version__, "python": platform.python_version()}}
+    out = Path(a.out)
+
+    def save():
+        # Atomic checkpoint: write a temporary file, then replace the result file.
+        tmp = out.with_name(out.name + ".tmp")
+        tmp.write_text(json.dumps(res, indent=1, allow_nan=False))
+        tmp.replace(out)
+
     try:
-        run(res, lambda s: print(s, flush=True))
+        run(res, lambda s: print(s, flush=True), save)
     except EnergyError as e:
         res["error"] = str(e)
         print(f"stopped: {e}", flush=True)
-    Path(a.out).write_text(json.dumps(res, indent=1, allow_nan=False))
+    save()
 
 
 if __name__ == "__main__":

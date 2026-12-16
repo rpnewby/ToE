@@ -101,3 +101,12 @@ calculation. If that calculation fails, the saved partial result has the structu
 comparison now decides 5(b) on its own: it is unavailable when either molecule's Mayer bond orders
 are missing, and the other criteria are still reported. No calculation, quantity or criterion
 changes. C09 has not been run, so it will be run from this code.
+
+### Amendment 2 (16 December 2026, before C09 was run)
+
+Codex found that `c09.py` wrote its result file only when the run returned. A run killed from
+outside, for example by the memory limit that stopped the first C08 run, would lose every
+completed optimisation and Hessian. The result file is now written atomically (a temporary
+file, then a rename) after every completed start, Hessian, cc-pVTZ structure and Mayer
+calculation, as well as at the end. No calculation, quantity or criterion changes. C09 has not
+been run, so it will be run from this code.
