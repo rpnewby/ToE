@@ -59,7 +59,7 @@ Every claim the book rests on, with its exact status. A status of **Lean** means
 | Lorentzian signature; identification with spacetime | One time direction: Lean, from L10 alone in every dimension (with L7, signature (1, 3)). Open (P7): L10 itself (postulated) and the identification of the form with physical spacetime | `one_time`, `signature_one_three` |
 | Standard Model content does not unify at one loop: B_SM = 115/218 ≈ 0.53, against the empirical B ≈ 0.72 (the minimal supersymmetric value is 5/7) | Lean for the arithmetic (β-coefficients and the empirical value cited) | `sm_running_refuted` |
 | Native running or the extra content that restores B = 5/7 | Not identified (P8, CERTIFIED_NON_IDENTIFIABLE in the programme record). Lean: a shift δ of the one-loop coefficients restores 5/7 iff 5δ₁ − 12δ₂ + 7δ₃ = −19/2 and b₁ + δ₁ ≠ b₂ + δ₂; complete SU(5) multiplets, the native family content included, and extra Higgs doublets alone never satisfy it | `shift_restores_iff`, `complete_multiplets_never_restore`, `higgs_doublets_never_restore` |
-| P17 Step 8 (0 of 82) | Open (P9), tracked in the programme record | |
+| P17 Step 8 (0 of 82) | Open (P9), narrowed. Lean: obligation (b), positivity of the reflection form, holds exactly for a positive transfer (`ReflectionPositivity`, `ReflectionOperator`); the sign η is fixed by the transfer, some η works iff its quadratic form has one sign, and a vacuum with transfer value 1 forces η = +1 (`ReflectionSign`). Open: obligation (a) and that the WOP850 operator is the P17 reflection transfer; tracked in the programme record | `link_rp_iff`, `exists_sign_iff`, `vacuum_fixes_sign` |
 
 ## New laws
 
