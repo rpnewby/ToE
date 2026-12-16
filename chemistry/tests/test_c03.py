@@ -1,17 +1,10 @@
 """C03 logic tests. They need no PySCF and use synthetic numbers only, never targets."""
-<<<<<<< HEAD
-=======
 import json
->>>>>>> origin/main
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-<<<<<<< HEAD
-from c03 import closures, ionisation_energies, lowest, spin_candidates
-=======
 from c03 import closures, ionisation_energies, lowest, select_species, spin_candidates
->>>>>>> origin/main
 from c03_compare import compare
 
 
@@ -56,8 +49,6 @@ class C03LogicTests(unittest.TestCase):
         self.assertEqual(out["closures_empirical"], [2])
         self.assertTrue(all(out["pass"].values()))
 
-<<<<<<< HEAD
-=======
     def test_missing_ie_fails_every_criterion(self):
         # A missing IE away from any closure leaves both closure sets [2], yet nothing passes.
         ie = {z: 10.0 + z for z in range(1, 20)}
@@ -110,7 +101,6 @@ class C03LogicTests(unittest.TestCase):
         self.assertEqual(best["sectors"][0]["failure"], "UHF unstable after three restarts")
         json.dumps(best, allow_nan=False)
 
->>>>>>> origin/main
 
 if __name__ == "__main__":
     unittest.main()
