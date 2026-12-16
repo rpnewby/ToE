@@ -114,3 +114,15 @@ Codex's review of the registration found two gaps, and both are fixed in `c08.py
   Its log is kept as `results/c08/stopped/c08-dce9211.log`. C08 was started again at 16:32 from
   8e018ae, whose `c08.py` and `c08_compare.py` are identical to the amendment commit's, and it
   runs alone.
+
+### Amendment 2 (16 December 2026, before any C08 result was read)
+
+Codex's review of Amendment 1 found that keeping partial scans opened a gap in criterion 2.
+`c08_compare.py` accepted any scan of at least two points and read its last point as the
+registered +7 Å endpoint. A scan stopped early by an energy failure could therefore pass on a
+small value at a shorter separation. Criterion 2 now requires the scan to contain every
+registered shift (0, 0.5, 1, 2, 4 and 7 Å) in order. A shorter scan fails, and its points are
+still reported. The criterion's wording is unchanged; this makes the code read it as written.
+
+**Provenance:** `c08.py` is unchanged, so the run started at 16:32 continues. Its comparison
+uses this amended `c08_compare.py`. No C08 result file existed when the change was made.

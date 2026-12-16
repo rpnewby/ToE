@@ -59,13 +59,20 @@ class C08Tests(unittest.TestCase):
         res = {"monomer": {"converged": True, "internal_eigenvalues": [0.1, 0.5, 0.6]},
                "dimer": {"converged": True, "internal_eigenvalues": [0.01] * 12, "harmonic_cm": [100.0] * 12},
                "summary": s,
-               "scan": [{"eint_cp_kjmol": e, "R_OO_A": r} for e, r in
-                        ((-20.0, 2.9), (-15.0, 3.4), (-9.0, 3.9), (-3.0, 4.9), (-0.4, 6.9), (-0.02, 9.9))]}
+               "scan": [{"shift_A": d, "eint_cp_kjmol": e, "R_OO_A": r} for d, e, r in
+                        ((0.0, -20.0, 2.9), (0.5, -15.0, 3.4), (1.0, -9.0, 3.9), (2.0, -3.0, 4.9),
+                         (4.0, -0.4, 6.9), (7.0, -0.02, 9.9))]}
         out = compare(res, {"D0_kjmol": {"value": 13.2}})
         self.assertTrue(out["all_pass"], out)
         res["scan"][-1]["eint_cp_kjmol"] = -1.5
         self.assertFalse(compare(res, {"D0_kjmol": {"value": 13.2}})["criteria"]["2_dissociation"]["pass"])
         self.assertFalse(compare({}, {"D0_kjmol": {"value": 13.2}})["all_pass"])
+        # A scan stopped before +7 A keeps its points but cannot pass, however small its last value.
+        stopped = dict(res, scan=[dict(p) for p in res["scan"][:5]])
+        stopped["scan"][-1]["eint_cp_kjmol"] = -0.4
+        crit = compare(stopped, {"D0_kjmol": {"value": 13.2}})["criteria"]["2_dissociation"]
+        self.assertFalse(crit["pass"])
+        self.assertEqual(crit["shifts_A"], [0.0, 0.5, 1.0, 2.0, 4.0])
         res["scan"][-1]["eint_cp_kjmol"] = -0.02
         res["monomer"]["converged"] = False
         out = compare(res, {"D0_kjmol": {"value": 13.2}})
