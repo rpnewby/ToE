@@ -1,0 +1,12 @@
+'ToE.RecipientConditions.recHolds_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RecipientConditions.recHolds_eq' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientConditions.O_of_recO' depends on axioms: [propext]
+'ToE.RecipientConditions.recR_of_R' depends on axioms: [propext]
+'ToE.RecipientConditions.eq_of_recEq' does not depend on any axioms
+'ToE.RecipientConditions.recEq_eq_of_P' depends on axioms: [propext]
+'ToE.RecipientConditions.mk_injective_of_P' depends on axioms: [propext]
+'ToE.RecipientConditions.P_collapse' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientConditions.not_P_three' depends on axioms: [propext]
+'ToE.RecipientConditions.recEq_three' depends on axioms: [propext]
+'ToE.RecipientConditions.P_collapse_three' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientConditions.recipient_P_weaker' depends on axioms: [propext, Quot.sound]

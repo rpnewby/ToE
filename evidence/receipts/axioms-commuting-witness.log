@@ -1,0 +1,5 @@
+'ToE.CommutingWitness.commute' depends on axioms: [propext]
+'ToE.CommutingWitness.future0' depends on axioms: [propext]
+'ToE.CommutingWitness.future1' depends on axioms: [propext]
+'ToE.CommutingWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CommutingWitness.not_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
