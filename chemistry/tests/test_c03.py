@@ -49,6 +49,21 @@ class C03LogicTests(unittest.TestCase):
         self.assertEqual(out["closures_empirical"], [2])
         self.assertTrue(all(out["pass"].values()))
 
+    def test_missing_ie_fails_every_criterion(self):
+        # A missing IE away from any closure leaves both closure sets [2], yet nothing passes.
+        ie = {z: 10.0 + z for z in range(1, 20)}
+        ie[2], ie[3] = 30.0, 5.0
+        result = {"ionisation_ev": {str(z): (None if z == 6 else v) for z, v in ie.items()},
+                  "ground_two_s": {str(z): z % 2 for z in range(1, 20)}}
+        targets = {"targets": [{"Z": z, "ie_ev": ie[z], "ground_level": "x"} for z in range(1, 19)],
+                   "guard": {"Z": 19, "ie_ev": ie[19]}}
+        out = compare(result, targets)
+        self.assertEqual(out["closures_computed"], out["closures_empirical"])
+        self.assertEqual(out["missing_z"], [6])
+        self.assertFalse(any(out["pass"].values()))
+        result["ionisation_ev"]["6"], result["ionisation_ev"]["19"] = ie[6], None
+        self.assertFalse(compare(result, targets)["pass"]["closures"])   # the Z = 19 guard too
+
     def test_unconverged_sector_has_null_energy_and_is_skipped(self):
         sectors = [{"two_s": 0, "converged": False, "energy_hartree": None},
                    {"two_s": 2, "converged": True, "energy_hartree": -1.0}]
