@@ -1,0 +1,6 @@
+'ToE.AtomicCharge.d_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AtomicCharge.e_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AtomicCharge.u_vector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AtomicCharge.hydrogen_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AtomicCharge.hydrogen_neutral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AtomicCharge.charges_of_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]

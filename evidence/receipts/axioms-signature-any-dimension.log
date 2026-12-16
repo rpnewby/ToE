@@ -1,0 +1,6 @@
+'ToE.SignatureAnyDimension.no_timelike_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SignatureAnyDimension.no_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SignatureAnyDimension.time_component_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SignatureAnyDimension.orientation_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SignatureAnyDimension.one_time_realised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SignatureAnyDimension.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
