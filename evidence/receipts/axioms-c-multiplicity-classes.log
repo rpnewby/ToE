@@ -1,0 +1,7 @@
+'ToE.CMultiplicityClasses.ctail_of_PCk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.mem_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.psi_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.ctail_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.evEquiv_of_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.fanModel_PCk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CMultiplicityClasses.PCk_eventual_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
