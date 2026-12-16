@@ -42,7 +42,7 @@ basis extrapolation and radiative corrections are not included.
 | C07 | NH3/CH4 | PASSED (`results/c07/`): all 10 pre-registered criteria. Every one of 8 shape-free starts per molecule reaches one true minimum; NH3 is C3v and pyramidal (N 0.392 Å above the H plane), CH4 tetrahedral within 0.004°; r 1.01184 Å (−0.0002, against an unlabelled 1.012) and 1.08770 Å (+0.0007); NH3 angle 105.95° (−0.72°); the planar NH3 point is the inversion saddle (one negative eigenvalue, 25.9 kJ/mol above). Not native; C00 held. |
 | C08 | Water dimer | PLANNED: noncovalent interaction including dissociation and basis controls. |
 | C09 | Benzene | PLANNED: delocalisation and structural observables; distinguish definitions of aromaticity. |
-| C10 | Reaction networks | PLANNED: reaction energies and barriers, then rates with explicit thermodynamic assumptions. |
+| C10 | Reaction networks | PREREGISTERED (`C10-PREREGISTRATION.md`, `c10.py`): MP2/aug-cc-pVTZ structures and harmonic frequencies of 8 molecules; CCSD(T) at aug-cc-pVTZ and aug-cc-pVQZ extrapolated; reaction enthalpies of 5 reactions at 298.15 K under stated ideal-gas, rigid-rotor and harmonic assumptions, against ATcT; the H + H2 saddle (tested as a first-order saddle) and classical barrier with an FCI correction, against Peterson et al. 1994; the D + H2 rate constant by transition-state theory with Wigner tunnelling, against a measured Arrhenius fit. Not native; C00 held. |
 
 ## Source roles
 
