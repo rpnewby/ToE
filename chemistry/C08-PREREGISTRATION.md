@@ -52,8 +52,9 @@ The reference is ingested in a separate later step and never read by `c08.py`. T
 source is the measured D₀ of Rocher-Casterline, Ch'ng, Mollner and Reisler, J. Chem. Phys. 134,
 211101 (2011).
 
-1. **Minimum:** every internal Hessian eigenvalue is positive, all 12 for the lowest dimer and
-   all 3 for the monomer.
+1. **Minimum:** the monomer optimisation and the lowest dimer's optimisation both converged
+   (Amendment 1), and every internal Hessian eigenvalue is positive, all 12 for the lowest dimer
+   and all 3 for the monomer.
 2. **Dissociation:** the scan energies rise strictly with separation from a negative value at
    the minimum. At the last point (+7 Å) their magnitude is below 5% of the value at the
    minimum. This allows for the slow dipole–dipole tail, which is still a few tenths of a
@@ -85,4 +86,26 @@ A failure on any criterion is recorded and kept; the protocol is not changed to 
 
 ## Amendments
 
-None.
+### Amendment 1 (16 December 2026, before any C08 result was read)
+
+Codex's review of the registration found two gaps, and both are fixed in `c08.py` and
+`c08_compare.py`:
+
+- **Convergence in criterion 1:** criterion 1 ignored the recorded `converged` flags, so a
+  monomer optimisation stopped at its iteration limit could still pass on positive curvature at
+  a nonstationary geometry. It now also requires both optimisations to have converged.
+- **Keeping partial results:** the failure handling promised to keep everything computed so
+  far, but interaction energies were stored only once all three bases finished, and the scan
+  only once every point finished. Both are now stored as each step completes. The basis-level
+  summary is stored before the deformation calculations. In the comparison, criterion 3 needs
+  only the interaction energies and criterion 4 only the binding energies.
+
+**Provenance:**
+- The C08 run started from the registration commit (dce9211) before this amendment, and its
+  log so far records only the monomer optimisation (converged) and the start of the dimer
+  optimisations. It continues.
+- The amended code computes the same quantities in the same order. It differs from the
+  registration only in what a failed run keeps and in criterion 1's convergence requirement,
+  which the comparison reads from the stored flags.
+- If the running job stops on an error, C08 is run again from the amendment commit, and both
+  logs are kept.

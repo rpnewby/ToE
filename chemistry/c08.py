@@ -247,14 +247,16 @@ def run(res, log=print):
     res["dimer"] = dict(best, internal_eigenvalues=internal_eigenvalues(Hd, xd),
                         harmonic_cm=harmonic_cm(Hd, xd, DIMER))
     # Stage 2: interaction energies.
-    I = {b: interaction(DIMER, xd, b, b == BASES[1], log) for b in BASES}
-    res["interaction_raw"] = I
-    summary = {}
-    for b, d in I.items():
+    # Stored as each basis completes, so a later failure keeps the earlier bases (Amendment 1).
+    I = res["interaction_raw"] = {}
+    summary = res["interaction_by_basis"] = {}
+    for b in BASES:
+        d = I[b] = interaction(DIMER, xd, b, b == BASES[1], log)
         summary[b] = {"mp2_cp_kjmol": eint(d, "mp2", True) * HARTREE_KJMOL,
                       "mp2_unc_kjmol": eint(d, "mp2", False) * HARTREE_KJMOL}
         if "ccsd_t" in d["dimer"]:
             summary[b]["ccsd_t_cp_kjmol"] = eint(d, "ccsd_t", True) * HARTREE_KJMOL
+    summary = dict(summary)
     def comp(cp):
         a, b = ("A_cp", "B_cp") if cp else ("A", "B")
         t, q = I[BASES[1]], I[BASES[2]]
@@ -264,6 +266,7 @@ def run(res, log=print):
     summary["mp2_cbs_cp_kjmol"], summary["mp2_cbs_unc_kjmol"] = comp(True), comp(False)
     summary["delta_ccsd_t_kjmol"] = delta
     summary["eint_cp_kjmol"] = comp(True) + delta
+    res["summary"] = summary
     # Stage 3: deformation, D_e, D_0.
     xs = xd.reshape(-1, 3)
     em = energies(MONO, np.array(res["monomer"]["x_bohr"]), BASES[1], ccsd_t=True)["ccsd_t"]
@@ -274,18 +277,16 @@ def run(res, log=print):
     dzpe = zpe_kjmol(res["dimer"]["harmonic_cm"]) - 2 * zpe_kjmol(res["monomer"]["harmonic_cm"])
     summary.update({"deformation_kjmol": edef, "De_kjmol": de, "delta_zpe_kjmol": dzpe,
                     "D0_kjmol": de - dzpe})
-    res["summary"] = summary
     # Stage 4: dissociation scan.
     oo = xs[3] - xs[0]
     u = oo / np.linalg.norm(oo)
-    scan = []
+    scan = res["scan"] = []
     for dr in SCAN_A:
         x = xs.copy()
         x[3:] += u * dr / BOHR
         d = interaction(DIMER, x.reshape(-1), SCAN_BASIS, True, log)
         scan.append({"shift_A": dr, "R_OO_A": float(np.linalg.norm(x[3] - x[0]) * BOHR),
                      "eint_cp_kjmol": eint(d, "ccsd_t", True) * HARTREE_KJMOL})
-    res["scan"] = scan
 
 
 def main():

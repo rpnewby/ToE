@@ -20,9 +20,10 @@ def compare(res, ref):
         c["1_minimum"] = unavailable("monomer or dimer geometry missing")
     else:
         evd, evm = dim["internal_eigenvalues"], mono["internal_eigenvalues"]
+        conv = bool(mono.get("converged")) and bool(dim.get("converged"))
         c["1_minimum"] = {"dimer_eigenvalues": evd, "monomer_eigenvalues": evm,
-                          "dimer_harmonic_cm": dim["harmonic_cm"],
-                          "pass": len(evd) == 12 and len(evm) == 3 and all(v > 0 for v in evd + evm)}
+                          "dimer_harmonic_cm": dim["harmonic_cm"], "optimisations_converged": conv,
+                          "pass": conv and len(evd) == 12 and len(evm) == 3 and all(v > 0 for v in evd + evm)}
     scan = res.get("scan")
     if not scan or len(scan) < 2:
         c["2_dissociation"] = unavailable("scan missing")
@@ -32,15 +33,17 @@ def compare(res, ref):
         c["2_dissociation"] = {"eint_cp_kjmol": e, "R_OO_A": [p["R_OO_A"] for p in scan],
                                "monotone": mono_inc, "last_fraction": abs(e[-1]) / abs(e[0]) if e[0] else None,
                                "pass": mono_inc and e[0] < 0 and abs(e[-1]) < ASYMPTOTE_FRACTION * abs(e[0])}
-    s = res.get("summary")
-    if not s:
+    s = res.get("summary") or {}
+    if "mp2_cbs_cp_kjmol" not in s:
         c["3_basis_control"] = unavailable("interaction energies missing")
-        c["4_D0"] = unavailable("interaction energies missing")
     else:
         bsse = [abs(s[b]["mp2_unc_kjmol"] - s[b]["mp2_cp_kjmol"]) for b in BASES]
         gap = abs(s["mp2_cbs_cp_kjmol"] - s["mp2_cbs_unc_kjmol"])
         c["3_basis_control"] = {"bsse_mp2_kjmol": dict(zip(BASES, bsse)), "cbs_cp_unc_gap_kjmol": gap,
                                 "pass": bsse[0] > bsse[1] > bsse[2] and gap <= CBS_CP_GAP_KJMOL}
+    if "D0_kjmol" not in s:
+        c["4_D0"] = unavailable("binding energies missing")
+    else:
         d0, ref0 = s["D0_kjmol"], ref["D0_kjmol"]["value"]
         c["4_D0"] = {"computed_kjmol": d0, "reference_kjmol": ref0, "deviation_kjmol": d0 - ref0,
                      "De_kjmol": s["De_kjmol"], "delta_zpe_kjmol": s["delta_zpe_kjmol"],

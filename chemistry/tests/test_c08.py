@@ -56,8 +56,8 @@ class C08Tests(unittest.TestCase):
              for b, d in zip(("aug-cc-pvdz", "aug-cc-pvtz", "aug-cc-pvqz"), (3.0, 1.0, 0.4))}
         s.update(mp2_cbs_cp_kjmol=-20.0, mp2_cbs_unc_kjmol=-20.1, De_kjmol=21.0,
                  delta_zpe_kjmol=8.0, D0_kjmol=13.0)
-        res = {"monomer": {"internal_eigenvalues": [0.1, 0.5, 0.6]},
-               "dimer": {"internal_eigenvalues": [0.01] * 12, "harmonic_cm": [100.0] * 12},
+        res = {"monomer": {"converged": True, "internal_eigenvalues": [0.1, 0.5, 0.6]},
+               "dimer": {"converged": True, "internal_eigenvalues": [0.01] * 12, "harmonic_cm": [100.0] * 12},
                "summary": s,
                "scan": [{"eint_cp_kjmol": e, "R_OO_A": r} for e, r in
                         ((-20.0, 2.9), (-15.0, 3.4), (-9.0, 3.9), (-3.0, 4.9), (-0.4, 6.9), (-0.02, 9.9))]}
@@ -66,6 +66,16 @@ class C08Tests(unittest.TestCase):
         res["scan"][-1]["eint_cp_kjmol"] = -1.5
         self.assertFalse(compare(res, {"D0_kjmol": {"value": 13.2}})["criteria"]["2_dissociation"]["pass"])
         self.assertFalse(compare({}, {"D0_kjmol": {"value": 13.2}})["all_pass"])
+        res["scan"][-1]["eint_cp_kjmol"] = -0.02
+        res["monomer"]["converged"] = False
+        out = compare(res, {"D0_kjmol": {"value": 13.2}})
+        self.assertFalse(out["criteria"]["1_minimum"]["pass"])
+        self.assertTrue(out["criteria"]["2_dissociation"]["pass"])
+        res["monomer"]["converged"] = True
+        del res["summary"]["D0_kjmol"]
+        out = compare(res, {"D0_kjmol": {"value": 13.2}})["criteria"]
+        self.assertFalse(out["4_D0"]["pass"])
+        self.assertTrue(out["3_basis_control"]["pass"])
 
 
 if __name__ == "__main__":
