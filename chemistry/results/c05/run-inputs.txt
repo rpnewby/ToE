@@ -1,0 +1,2 @@
+commit 989d59b started 2026-12-16T02:11:04+00:00 as units c05-lih, c05-hf
+HF: restarted from commit a19eba1 (amendment 1) 2026-12-16T02:26:25+00:00 as unit c05-hf; the first HF run (989d59b) computed H2 and was stopped

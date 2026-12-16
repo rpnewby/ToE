@@ -1,0 +1,16 @@
+{
+ "schema": "TOE.CHEM.C05.REF.v1",
+ "ingested": "2026-12-16, after the C05 registration (#87) and before any comparison; never read by c05.py",
+ "LiH_H_end": {"value": "negative",
+   "source": "Lawrence, Anderson & Ramsey, Phys. Rev. 130, 1865 (1963), doi:10.1103/PhysRev.130.1865; OSTI abstract https://www.osti.gov/biblio/4714698 states the polarity Li+H- (dipole and polarity from the rotational magnetic moments of LiH and LiD)"},
+ "HF_H_end": {"value": null,
+   "source": "not established: no page read states the direction of the HF dipole. Read: NIST WebBook (C7664393, Mask=1000), NIST CCCBDB exp2x (7664393), OSTI 4714879 (Weiss 1963, magnitude only), Lovas & Tiemann, J. Phys. Chem. Ref. Data 3, 609 (1974) (no sign). The likely primary source, de Leeuw & Dymanus, J. Mol. Spectrosc. 48, 427 (1973), doi:10.1016/0022-2852(73)90107-0, was not reachable. Textbook knowledge is not used (C05 registration: signs from the named measurement sources)."},
+ "LiH_dipole_D": {"value": 5.882, "uncertainty": null, "state": "7LiH, v = 0",
+   "source": "NIST CCCBDB https://cccbdb.nist.gov/exp2x.asp?casno=7580678 (vibration-specific dipoles, citing Rothstein, J. Chem. Phys. 50, 1899 (1969)); NIST WebBook https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000 gives mu_el(v=0) = 5.8820 D (Wharton, Gold & Klemperer; Rothstein). No uncertainty stated on the pages read."},
+ "HF_dipole_D": {"value": 1.82618, "uncertainty": null, "state": "H19F, v = 0, J = 1",
+   "source": "NIST WebBook https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000, mu_el(v=0, J=1) = 1.82618 D (Muenter & Klemperer, J. Chem. Phys. 52, 6033 (1970); Muenter 1972). CCCBDB gives 1.827 D (molecular beam). No uncertainty stated on the pages read."},
+ "LiH_re_A": {"value": 1.5957, "uncertainty": null, "state": "7LiH, X 1Sigma+",
+   "source": "Huber & Herzberg as given in NIST WebBook https://webbook.nist.gov/cgi/cbook.cgi?ID=C7580678&Mask=1000"},
+ "HF_re_A": {"value": 0.916808, "uncertainty": null, "state": "H19F, X 1Sigma+",
+   "source": "Huber & Herzberg as given in NIST WebBook https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664393&Mask=1000"}
+}
