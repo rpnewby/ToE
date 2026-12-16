@@ -34,7 +34,8 @@ def spin_candidates(nelec, max_2s=MAX_2S):
 
 def lowest(results):
     """The lowest-energy entry among converged results; raises if none converged."""
-    ok = [r for r in results if r.get("converged") and math.isfinite(r["energy_hartree"])]
+    ok = [r for r in results if r.get("converged") and r.get("energy_hartree") is not None
+          and math.isfinite(r["energy_hartree"])]
     if not ok:
         raise RuntimeError("no converged spin sector")
     return min(ok, key=lambda r: r["energy_hartree"])
@@ -78,14 +79,25 @@ def species_energy(z, charge):
             mycc.conv_tol = 1e-9
             mycc.kernel()
             entry["converged"] = bool(mycc.converged)
-            t = float(mycc.ccsd_t()) if mycc.converged else float("nan")
-            entry["energy_hartree"] = float(mycc.e_tot) + t
+            # An unconverged sector keeps its record with no energy (JSON null), never NaN.
+            entry["energy_hartree"] = (float(mycc.e_tot) + float(mycc.ccsd_t())
+                                       if mycc.converged else None)
             entry["method"] = "UCCSD(T)"
         else:
             entry["energy_hartree"] = float(mf.e_tot)
             entry["method"] = "UHF"
         sectors.append(entry)
-    best = dict(lowest(sectors))
+    return select_species(sectors)
+
+
+def select_species(sectors):
+    """The species record: the lowest converged sector with every sector attached, or, if no
+    sector converged, an explicit failure record (no energy) that keeps the sectors."""
+    try:
+        best = dict(lowest(sectors))
+    except RuntimeError:
+        best = {"energy_hartree": None, "two_s": None, "method": None, "converged": False,
+                "failure": "no converged spin sector"}
     best["sectors"] = sectors
     return best
 
@@ -97,8 +109,10 @@ def run():
     zs = list(Z_RANGE) + [Z_GUARD]
     neutral = {z: species_energy(z, 0) for z in zs}
     cation = {z: species_energy(z, 1) for z in zs}
-    ie_h = ionisation_energies({z: neutral[z]["energy_hartree"] for z in zs},
-                               {z: cation[z]["energy_hartree"] for z in zs})
+    # A failed species leaves its ionisation energy (and closures needing it) unavailable.
+    ie_h = ionisation_energies(
+        {z: neutral[z]["energy_hartree"] for z in zs if neutral[z]["energy_hartree"] is not None},
+        {z: cation[z]["energy_hartree"] for z in zs if cation[z]["energy_hartree"] is not None})
     ie_ev = {z: v * nist.HARTREE2EV for z, v in ie_h.items()}
     return {
         "schema": "TOE.CHEM.C03.v1", "classification": "CONVENTIONAL_REFERENCE_ONLY",
@@ -111,7 +125,7 @@ def run():
                    "closure_ratio": CLOSURE_RATIO, "z_range": [1, 18], "z_guard": Z_GUARD},
         "neutral": {str(z): neutral[z] for z in zs},
         "cation": {str(z): cation[z] for z in zs},
-        "ionisation_ev": {str(z): ie_ev[z] for z in zs},
+        "ionisation_ev": {str(z): ie_ev.get(z) for z in zs},
         "ground_two_s": {str(z): neutral[z]["two_s"] for z in zs},
         "closures_detected": closures(ie_ev),
         "limitations": ["finite basis", "clamped nucleus", "no relativistic or radiative terms",

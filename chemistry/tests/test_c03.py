@@ -1,9 +1,10 @@
 """C03 logic tests. They need no PySCF and use synthetic numbers only, never targets."""
+import json
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from c03 import closures, ionisation_energies, lowest, spin_candidates
+from c03 import closures, ionisation_energies, lowest, select_species, spin_candidates
 from c03_compare import compare
 
 
@@ -47,6 +48,22 @@ class C03LogicTests(unittest.TestCase):
         self.assertEqual(out["closures_computed"], [2])
         self.assertEqual(out["closures_empirical"], [2])
         self.assertTrue(all(out["pass"].values()))
+
+    def test_unconverged_sector_has_null_energy_and_is_skipped(self):
+        sectors = [{"two_s": 0, "converged": False, "energy_hartree": None},
+                   {"two_s": 2, "converged": True, "energy_hartree": -1.0}]
+        best = select_species(sectors)
+        self.assertEqual(best["two_s"], 2)
+        self.assertEqual(best["sectors"], sectors)
+        json.dumps(best, allow_nan=False)
+
+    def test_no_converged_sector_gives_failure_record(self):
+        sectors = [{"two_s": 1, "converged": False, "energy_hartree": None}]
+        best = select_species(sectors)
+        self.assertFalse(best["converged"])
+        self.assertIsNone(best["energy_hartree"])
+        self.assertEqual(best["sectors"], sectors)
+        json.dumps(best, allow_nan=False)
 
 
 if __name__ == "__main__":
