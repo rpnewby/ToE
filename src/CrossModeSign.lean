@@ -21,9 +21,10 @@ On the four states `|n₁ n₂⟩` (index `2 n₁ + n₂`), with the transpose a
 Classification for P5: impossibility result. The cross-mode sign is not a consequence of the
 single-mode algebra; on finitely many modes both signs are realised on the same space, and they
 are related by the parity factor `P₁`, so at this level the sign is a choice of construction.
-The sign −1 needs an input beyond the mode algebra: natively, `PairExchange`'s binding of two-mode
-amplitudes to τ's matrix elements (which stays open), or the cited spin-statistics theorem. Not
-shown: infinitely many modes; any native locality structure that would fix the sign.
+The sign −1 needs an input beyond the mode algebra: at present the cited spin-statistics theorem.
+`PairExchange` does not supply it: its ψ is a one-body transition amplitude, whose antisymmetry
+is τ's skewness (norm conservation), true for bosons and fermions alike. Not shown: infinitely
+many modes; any native locality or rotation structure that would fix the sign.
 -/
 
 namespace ToE.CrossModeSign
