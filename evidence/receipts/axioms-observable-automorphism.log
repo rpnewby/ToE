@@ -1,0 +1,6 @@
+'ToE.ObservableAutomorphism.pullAut_apply' depends on axioms: [propext, Quot.sound]
+'ToE.ObservableAutomorphism.exists_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ObservableAutomorphism.map_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ObservableAutomorphism.exists_unique_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ObservableAutomorphism.pullAut_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ObservableAutomorphism.commutes_iff_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
