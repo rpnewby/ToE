@@ -72,7 +72,6 @@ def uhf_sector(z, charge, two_s):
 
 def species_energy(z, charge):
     """Lowest energy over spin sectors: UHF (with stability check), then UCCSD(T)."""
-    from pyscf import cc
     nelec = z - charge
     if nelec == 0:
         return {"energy_hartree": 0.0, "two_s": 0, "method": "zero-electron", "converged": True,
@@ -89,6 +88,7 @@ def species_energy(z, charge):
             sectors.append(entry)
             continue
         if mf.converged and nelec > 1:
+            from pyscf import cc       # imported only where coupled cluster runs
             mycc = cc.UCCSD(mf)
             mycc.conv_tol = 1e-9
             mycc.kernel()
