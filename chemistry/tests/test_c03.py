@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from c03 import closures, ionisation_energies, lowest, spin_candidates
+from c03_compare import compare
 
 
 class C03LogicTests(unittest.TestCase):
@@ -33,6 +34,19 @@ class C03LogicTests(unittest.TestCase):
     def test_detector_needs_no_labels(self):
         # A flat sequence has no closures; the rule reads only the numbers.
         self.assertEqual(closures({z: 10.0 for z in range(1, 20)}), [])
+
+    def test_compare_synthetic(self):
+        ie = {z: 10.0 + z for z in range(1, 20)}
+        ie[2], ie[3] = 30.0, 5.0
+        result = {"ionisation_ev": {str(z): v + 0.1 for z, v in ie.items()},
+                  "ground_two_s": {str(z): z % 2 for z in range(1, 20)}}
+        targets = {"targets": [{"Z": z, "ie_ev": ie[z], "ground_level": "x"} for z in range(1, 19)],
+                   "guard": {"Z": 19, "ie_ev": ie[19]}}
+        out = compare(result, targets)
+        self.assertAlmostEqual(out["mad_ev"], 0.1)
+        self.assertEqual(out["closures_computed"], [2])
+        self.assertEqual(out["closures_empirical"], [2])
+        self.assertTrue(all(out["pass"].values()))
 
 
 if __name__ == "__main__":

@@ -51,4 +51,4 @@ registration, and this one keeps its result.
 
 ## Amendments
 
-None.
+None. (`c03_compare.py`, added before any result existed, implements comparisons 1 to 3 above unchanged; Z = 19 is read from the same NIST source only for the closure rule at Z = 18, as on the computed side.)
