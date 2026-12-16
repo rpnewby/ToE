@@ -84,6 +84,33 @@ class C04LogicTests(unittest.TestCase):
         self.assertAlmostEqual(c["5_He2_binding"]["computed_neV"], 125.0)
         self.assertTrue(c["5_He2_binding"]["pass"])
 
+    def test_unconverged_or_nonfinite_energy_stops_the_run(self):
+        from c04 import checked
+        self.assertEqual(checked(-1.5, True, "x"), -1.5)
+        with self.assertRaises(RuntimeError):
+            checked(-1.5, False, "x")
+        with self.assertRaises(RuntimeError):
+            checked(float("nan"), True, "x")
+
+    def test_empty_comparison_is_rejected(self):
+        from c04_compare import compare
+        with self.assertRaises(ValueError):
+            compare(None, None, {})
+
+    def test_load_selects_the_requested_molecule(self):
+        import json
+        import os
+        import tempfile
+        from c04_compare import load
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "both.json")
+            with open(p, "w") as f:
+                json.dump({"units": {"u": 1}, "H2": {"tag": "h2"}, "He2": {"tag": "he2"}}, f)
+            self.assertEqual(load(p, "He2")["tag"], "he2")
+            self.assertEqual(load(p, "H2")["tag"], "h2")
+            self.assertEqual(load(p, "He2")["units"], {"u": 1})
+            self.assertIsNone(load(None, "H2"))
+
 
 if __name__ == "__main__":
     unittest.main()

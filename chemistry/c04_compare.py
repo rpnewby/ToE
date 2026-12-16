@@ -53,8 +53,20 @@ def compare(h2, he2, ref):
             "He2_C6_au": he2["tail_C6_C8"][0],
             "3He4He_bound_level_count": len(he2["isotopologues"]["3He4He"]["bound_levels_hartree"]),
             "4He2_levels_neV": [e * to_nev for e in levels]})
+    if not crit:
+        raise ValueError("no result supplied: nothing was compared")
     out["all_pass"] = all(c["pass"] for c in crit.values())
     return out
+
+
+def load(p, molecule):
+    """The section for `molecule` of a c04.py result file (which may hold both), with units."""
+    if not p:
+        return None
+    d = json.loads(Path(p).read_text())
+    part = dict(d[molecule])
+    part["units"] = d["units"]
+    return part
 
 
 def main():
@@ -65,15 +77,10 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    def load(p):
-        if not p:
-            return None
-        d = json.loads(Path(p).read_text())
-        part = d.get("H2") or d.get("He2")
-        part = dict(part)
-        part["units"] = d["units"]
-        return part
-    res = compare(load(a.h2), load(a.he2), json.loads(Path(a.ref).read_text()))
+    if not (a.h2 or a.he2):
+        ap.error("give --h2, --he2 or both")
+
+    res = compare(load(a.h2, "H2"), load(a.he2, "He2"), json.loads(Path(a.ref).read_text()))
     Path(a.out).write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
