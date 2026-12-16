@@ -35,7 +35,7 @@ basis extrapolation and radiative corrections are not included.
 | C00 | Physics bridge | OPEN: derive admissible states, composition, exchange, charge, effective Hamiltonian, observable and unit map. Record every imported premise, including nuclear masses/charges and electromagnetic coupling. |
 | C01 | H | REFERENCE_RUNNABLE: one-electron ionisation and energy, compare to analytic clamped-nucleus Coulomb limit; later compare spectrum and isotope shift to NIST ASD. |
 | C02 | He | REFERENCE_RUNNABLE: neutral/ion energies and correlation; convergence and empirical ionisation remain open. |
-| C03 | Z=1..18 | PLANNED: neutral/ion ground states, ionisation trends and independently detected shell closure; do not input orbital occupations or periodic-group labels as target features. |
+| C03 | Z=1..18 | PASSED, conventional reproduction with a pre-registered empirical comparison (`C03-PREREGISTRATION.md`, `results/c03/`): UHF → UCCSD(T)/def2-TZVPP, spin sector by energy, no occupations or group labels as inputs. Against NIST ASD: mean IE deviation 0.121 eV (limit 0.15), largest 0.280 eV at O (limit 0.30), shell closures {He, Ne, Ar} computed and empirical; ground-state spin multiplicities all match. C00 held; not native. |
 | C04 | H2 and He2 | H2 REFERENCE_RUNNABLE: scan energy relative to separated atoms; He2 deferred pending diffuse bases, dispersion and basis-set-superposition control. |
 | C05 | LiH/HF | PLANNED: polarity and dipole; independent geometrical and unit checks. |
 | C06 | H2O/CO2 | PLANNED: predict minimum-energy geometry from multiple initial geometries, without target bond angles. |

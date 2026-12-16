@@ -1,0 +1,6 @@
+At. num,Sp. Name,Ion Charge,El. Name,Isoel. Seq.,Ground Shells (a),Ground Level,Ionized Level,Prefix,Ionization Energy (eV),Suffix,Uncertainty (eV),References,
+"=""19""","=""K I""","=""0""","=""Potassium""","=""K""","=""[Ar].4s""","=""2S<1/2>""","=""3p6 1S<0>""","=""""","=""4.34066373""","=""""","=""0.00000009""","=""L5451,L5783,L7185""",
+Notes:
+(a) Designations used in the ground shell lists:
+     [Ar] = 1s2.2s2.2p6.3s2.3p6
+
