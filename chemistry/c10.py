@@ -449,7 +449,13 @@ def main():
            "versions": {"pyscf": pyscf.__version__, "numpy": np.__version__,
                         "scipy": scipy.__version__, "python": platform.python_version()}}
     out = Path(a.out)
-    save = lambda: out.write_text(json.dumps(res, indent=1, allow_nan=False))
+
+    def save():
+        # Atomic checkpoint: write a temporary file, then replace the result file.
+        tmp = out.with_name(out.name + ".tmp")
+        tmp.write_text(json.dumps(res, indent=1, allow_nan=False))
+        tmp.replace(out)
+
     try:
         run(res, lambda s: print(s, flush=True), save)
     except EnergyError as e:

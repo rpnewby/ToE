@@ -74,8 +74,9 @@ treatment (1s of C, N and O).
        reaction-path degeneracy 2.
      - Wigner's factor is kappa = 1 + (h c |nu_im| / k T)^2 / 24.
 
-A failure stops the run and keeps every stage computed before it (`res` is written after each
-stage).
+A failure stops the run and keeps every stage computed before it. The result file is written
+atomically (a temporary file, then a rename) after every stage, so a run killed from outside
+keeps its completed stages too.
 
 ## Criteria (`c10_compare.py`)
 
