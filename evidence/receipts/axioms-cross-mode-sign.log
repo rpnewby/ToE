@@ -1,0 +1,6 @@
+'ToE.CrossModeSign.mode_car' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CrossModeSign.commuting_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CrossModeSign.anticommuting_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CrossModeSign.klein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CrossModeSign.products_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CrossModeSign.not_both' depends on axioms: [propext, Classical.choice, Quot.sound]

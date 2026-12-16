@@ -34,7 +34,8 @@ def spin_candidates(nelec, max_2s=MAX_2S):
 
 def lowest(results):
     """The lowest-energy entry among converged results; raises if none converged."""
-    ok = [r for r in results if r.get("converged") and math.isfinite(r["energy_hartree"])]
+    ok = [r for r in results if r.get("converged") and r.get("energy_hartree") is not None
+          and math.isfinite(r["energy_hartree"])]
     if not ok:
         raise RuntimeError("no converged spin sector")
     return min(ok, key=lambda r: r["energy_hartree"])
@@ -50,42 +51,67 @@ def closures(ie, ratio=CLOSURE_RATIO):
     return sorted(z for z in ie if z + 1 in ie and ie[z + 1] < ratio * ie[z])
 
 
+def uhf_sector(z, charge, two_s):
+    """UHF for one spin sector with up to three stability-driven restarts; the final solution is
+    stability-checked too. Returns (mf, stable)."""
+    from pyscf import gto, scf
+    mol = gto.M(atom=f"{SYMBOLS[z - 1]} 0 0 0", charge=charge, spin=two_s, basis=BASIS,
+                unit="Bohr", verbose=0)
+    mf = scf.UHF(mol)
+    mf.conv_tol = SCF_TOL
+    mf.max_cycle = 200
+    mf.kernel()
+    stable = False
+    for attempt in range(4):
+        mo, _, stable, _ = mf.stability(return_status=True)
+        if stable or attempt == 3:
+            break
+        mf.kernel(mf.make_rdm1(mo, mf.mo_occ))
+    return mf, bool(stable)
+
+
 def species_energy(z, charge):
     """Lowest energy over spin sectors: UHF (with stability check), then UCCSD(T)."""
-    from pyscf import gto, scf, cc
     nelec = z - charge
     if nelec == 0:
         return {"energy_hartree": 0.0, "two_s": 0, "method": "zero-electron", "converged": True,
                 "sectors": []}
     sectors = []
     for two_s in spin_candidates(nelec):
-        mol = gto.M(atom=f"{SYMBOLS[z - 1]} 0 0 0", charge=charge, spin=two_s, basis=BASIS,
-                    unit="Bohr", verbose=0)
-        mf = scf.UHF(mol)
-        mf.conv_tol = SCF_TOL
-        mf.max_cycle = 200
-        mf.kernel()
-        for _ in range(3):
-            mo, _, stable, _ = mf.stability(return_status=True)
-            if stable:
-                break
-            dm = mf.make_rdm1(mo, mf.mo_occ)
-            mf.kernel(dm)
+        mf, stable = uhf_sector(z, charge, two_s)
         entry = {"two_s": two_s, "uhf_hartree": float(mf.e_tot), "converged": bool(mf.converged),
-                 "s2": float(mf.spin_square()[0])}
+                 "uhf_stable": stable, "s2": float(mf.spin_square()[0])}
+        if mf.converged and not stable:
+            # Still unstable after three restarts: kept as a failed sector, never selected.
+            entry.update({"converged": False, "energy_hartree": None, "method": "UHF",
+                          "failure": "UHF unstable after three restarts"})
+            sectors.append(entry)
+            continue
         if mf.converged and nelec > 1:
+            from pyscf import cc       # imported only where coupled cluster runs
             mycc = cc.UCCSD(mf)
             mycc.conv_tol = 1e-9
             mycc.kernel()
             entry["converged"] = bool(mycc.converged)
-            t = float(mycc.ccsd_t()) if mycc.converged else float("nan")
-            entry["energy_hartree"] = float(mycc.e_tot) + t
+            # An unconverged sector keeps its record with no energy (JSON null), never NaN.
+            entry["energy_hartree"] = (float(mycc.e_tot) + float(mycc.ccsd_t())
+                                       if mycc.converged else None)
             entry["method"] = "UCCSD(T)"
         else:
             entry["energy_hartree"] = float(mf.e_tot)
             entry["method"] = "UHF"
         sectors.append(entry)
-    best = dict(lowest(sectors))
+    return select_species(sectors)
+
+
+def select_species(sectors):
+    """The species record: the lowest converged sector with every sector attached, or, if no
+    sector converged, an explicit failure record (no energy) that keeps the sectors."""
+    try:
+        best = dict(lowest(sectors))
+    except RuntimeError:
+        best = {"energy_hartree": None, "two_s": None, "method": None, "converged": False,
+                "failure": "no converged spin sector"}
     best["sectors"] = sectors
     return best
 
@@ -97,8 +123,10 @@ def run():
     zs = list(Z_RANGE) + [Z_GUARD]
     neutral = {z: species_energy(z, 0) for z in zs}
     cation = {z: species_energy(z, 1) for z in zs}
-    ie_h = ionisation_energies({z: neutral[z]["energy_hartree"] for z in zs},
-                               {z: cation[z]["energy_hartree"] for z in zs})
+    # A failed species leaves its ionisation energy (and closures needing it) unavailable.
+    ie_h = ionisation_energies(
+        {z: neutral[z]["energy_hartree"] for z in zs if neutral[z]["energy_hartree"] is not None},
+        {z: cation[z]["energy_hartree"] for z in zs if cation[z]["energy_hartree"] is not None})
     ie_ev = {z: v * nist.HARTREE2EV for z, v in ie_h.items()}
     return {
         "schema": "TOE.CHEM.C03.v1", "classification": "CONVENTIONAL_REFERENCE_ONLY",
@@ -111,7 +139,7 @@ def run():
                    "closure_ratio": CLOSURE_RATIO, "z_range": [1, 18], "z_guard": Z_GUARD},
         "neutral": {str(z): neutral[z] for z in zs},
         "cation": {str(z): cation[z] for z in zs},
-        "ionisation_ev": {str(z): ie_ev[z] for z in zs},
+        "ionisation_ev": {str(z): ie_ev.get(z) for z in zs},
         "ground_two_s": {str(z): neutral[z]["two_s"] for z in zs},
         "closures_detected": closures(ie_ev),
         "limitations": ["finite basis", "clamped nucleus", "no relativistic or radiative terms",
