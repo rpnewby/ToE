@@ -1,0 +1,7 @@
+'ToE.MonomialNormaliser.row_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.col_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.monomial_of_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.monomial_mul_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.preserves_of_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.preserves_iff_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MonomialNormaliser.conj_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
