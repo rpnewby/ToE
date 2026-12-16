@@ -1,0 +1,9 @@
+'ToE.LadderRungs.holds_A_of_fin' does not depend on any axioms
+'ToE.LadderRungs.holds_O_of_two' does not depend on any axioms
+'ToE.LadderRungs.settledInj_of_fin' does not depend on any axioms
+'ToE.LadderRungs.settledInj_of_two' does not depend on any axioms
+'ToE.LadderRungs.settledInjFin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LadderRungs.settledInjTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LadderRungs.settled_mark_unique' depends on axioms: [propext, Quot.sound]
+'ToE.LadderRungs.Q_iff_fin_two' depends on axioms: [propext, Quot.sound]
+'ToE.LadderRungs.card_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
