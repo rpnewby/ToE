@@ -1,0 +1,52 @@
+{
+ "schema": "TOE.CHEM.C04.COMPARISON.v1",
+ "criteria": {
+  "1_H2_D0": {
+   "computed": 36125.40964582543,
+   "reference": 36118.06962,
+   "deviation": 7.3400258254259825,
+   "tolerance": 15.0,
+   "unit": "cm^-1",
+   "pass": true
+  },
+  "2_H2_fundamental": {
+   "computed": 4164.239640932176,
+   "reference": 4161.16632,
+   "deviation": 3.0733209321761024,
+   "tolerance": 10.0,
+   "unit": "cm^-1",
+   "pass": true
+  },
+  "3_H2_re": {
+   "computed": 0.7413721991716758,
+   "reference": 0.74144,
+   "deviation": -6.780082832413825e-05,
+   "tolerance": 0.002,
+   "unit": "angstrom",
+   "pass": true
+  },
+  "4_He2_one_bound_level": {
+   "computed_count": 0,
+   "required": 1,
+   "pass": false
+  },
+  "5_He2_binding": {
+   "computed_neV": null,
+   "reference_neV": 151.9,
+   "window_neV": [
+    50.63333333333333,
+    455.70000000000005
+   ],
+   "pass": false
+  }
+ },
+ "reported": {
+  "H2_De_cm": 38306.301237901745,
+  "He2_well_depth_K": 10.441521288898775,
+  "He2_r_min_A": 2.973357167838952,
+  "He2_C6_au": 1.4214244813818946,
+  "3He4He_bound_level_count": 0,
+  "4He2_levels_neV": []
+ },
+ "all_pass": false
+}
