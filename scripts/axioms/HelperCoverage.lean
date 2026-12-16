@@ -8,6 +8,7 @@ import CarrierCount
 import CarrierPatterns
 import Closure
 import ConditionLattice
+import DegenerateGenerator
 import ExteriorBound
 import FockMatter
 import FutureSufficient
@@ -16,6 +17,7 @@ import NativeSelection
 import NewLaws
 import NewLaws3
 import OmegaExists
+import ParitySector
 import ReentryDerived
 import RoleRegister
 import RoleTyping
@@ -220,3 +222,6 @@ import TraceNormalisation
 #print axioms ToE.TraceNormalisation.perm_invariant_entries
 #print axioms ToE.TraceNormalisation.perm_invariant_traceless
 #print axioms ToE.TraceNormalisation.even_sector_square
+#print axioms ToE.DegenerateGenerator.twoVal_dynamical
+#print axioms ToE.DegenerateGenerator.twoVal_support
+#print axioms ToE.ParitySector.parity_apply
