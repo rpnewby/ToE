@@ -82,3 +82,19 @@ A failure on any criterion is recorded and kept; the protocol is not changed to 
 - **Running jobs:** the runs already started from the registration commit keep the original
   code. Their output is identical under the amended code unless no start converges, in which
   case that run stops with an error and is repeated with the amended code.
+
+### Amendment 2 (16 December 2026, after the first CO2 run stopped; no CO2 geometry was read)
+
+- **What happened:** the registered CO2 run (from commit 33cae12) stopped during its first start
+  (r1 = 1.05 Å, θ = 110°). A BFGS line search evaluated a trial point far from the start, at
+  internal coordinates (1.752, 1.691, 2.295 rad), and CCSD did not converge there. Under the
+  registered protocol the whole run then stops. This is recorded as a failure of the registered
+  protocol to complete on CO2 and is kept (`results/c06/`).
+  The H2O run from the same commit finished all 10 starts; Amendments 1 and 2 do not change
+  its output.
+- **Change:** an energy that fails to converge anywhere on a start's path now ends that start
+  only. The start is recorded as not converged, with the error, and the remaining starts run.
+  A Hessian that cannot be evaluated leaves criterion 2 failed as unavailable.
+- **Effect on the criteria:** none is relaxed. Criterion 1 still requires every start to
+  converge, so a start ended this way fails criterion 1 for that molecule. No optimiser setting,
+  step size, convergence threshold or start was changed.

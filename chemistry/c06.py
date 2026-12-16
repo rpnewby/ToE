@@ -125,9 +125,17 @@ def run(name, log=print):
     out = []
     for q0 in start_points(name):
         log(f"{name} start r1={q0[0]} r2={q0[1]} theta={math.degrees(q0[2]):.1f}")
-        res = optimise(f, q0, log)
+        start = {"r1_A": q0[0], "r2_A": q0[1], "theta_deg": math.degrees(q0[2])}
+        try:
+            res = optimise(f, q0, log)
+        except RuntimeError as e:
+            # Amendment 2: an energy that does not converge at any point of a start's path
+            # ends that start, recorded as not converged; the remaining starts still run.
+            log(f"  failed: {e}")
+            out.append({"start": start, "converged": False, "error": str(e)})
+            continue
         r1, r2, t = (float(v) for v in res.x)
-        out.append({"start": {"r1_A": q0[0], "r2_A": q0[1], "theta_deg": math.degrees(q0[2])},
+        out.append({"start": start,
                     "converged": bool(res.success), "iterations": int(res.nit),
                     "energy_hartree": float(res.fun), "r1_A": r1, "r2_A": r2,
                     "angle_deg": bond_angle_deg(t), "grad_norm": float(np.linalg.norm(res.jac))})
@@ -137,9 +145,14 @@ def run(name, log=print):
         return {"runs": out, "lowest": None}
     best = min(converged, key=lambda o: o["energy_hartree"])
     qb = np.array([best["r1_A"], best["r2_A"], math.radians(best["angle_deg"])])
-    H = hessian(f, qb)
     best_out = dict(best)
-    best_out["hessian_eigenvalues"] = [float(x) for x in np.linalg.eigvalsh(H)]
+    try:
+        H = hessian(f, qb)
+        best_out["hessian_eigenvalues"] = [float(x) for x in np.linalg.eigvalsh(H)]
+    except RuntimeError as e:
+        # Amendment 2: a Hessian that cannot be evaluated leaves criterion 2 unavailable.
+        best_out["hessian_eigenvalues"] = None
+        best_out["hessian_error"] = str(e)
     return {"runs": out, "lowest": best_out}
 
 

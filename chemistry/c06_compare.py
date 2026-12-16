@@ -29,6 +29,8 @@ def agreement(runs):
 
 def is_minimum(lowest):
     ev = lowest["hessian_eigenvalues"]
+    if ev is None:
+        return {"hessian_eigenvalues": None, "pass": False, "reason": "Hessian not evaluated"}
     return {"hessian_eigenvalues": ev, "pass": all(x > 0 for x in ev)}
 
 

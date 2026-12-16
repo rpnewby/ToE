@@ -68,6 +68,25 @@ class C06Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare({}, ref)
 
+    def test_failed_start_is_recorded(self):
+        import c06
+        calls = {"n": 0}
+        def energy(name, q):
+            calls["n"] += 1
+            if q[0] > 2.0:
+                raise RuntimeError("not converged")
+            return (q[0] - 1.0) ** 2 + (q[1] - 1.0) ** 2 + 0.1 * (q[2] - 3.0) ** 2
+        saved, saved_starts = c06.energy, c06.STARTS["CO2"]
+        c06.energy, c06.STARTS["CO2"] = energy, {"r": (1.05, 2.5), "theta_deg": (170.0,)}
+        try:
+            out = c06.run("CO2", log=lambda s: None)
+        finally:
+            c06.energy, c06.STARTS["CO2"] = saved, saved_starts
+        self.assertEqual([r["converged"] for r in out["runs"]], [True, False])
+        self.assertIn("error", out["runs"][1])
+        self.assertIsNotNone(out["lowest"]["hessian_eigenvalues"])
+        self.assertFalse(agreement(out["runs"])["pass"])
+
     def test_no_converged_start(self):
         runs = [{"converged": False, "r1_A": 1.0, "r2_A": 1.0, "angle_deg": 100.0}]
         out = compare({"CO2": {"runs": runs, "lowest": None}}, {"CO2_re_A": {"value": 1.16}})
