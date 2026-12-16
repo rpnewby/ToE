@@ -1,4 +1,5 @@
-"""C05 logic tests. They need no PySCF and use synthetic numbers only, never targets."""
+"""C05 logic tests. They need NumPy and SciPy (as pinned for the chemistry environment) but no
+PySCF, and use synthetic numbers only, never targets."""
 import math
 import sys
 import unittest
