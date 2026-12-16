@@ -1,0 +1,5 @@
+'ToE.NativeSymmetry.isSymmetry_iff_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeSymmetry.ops_symmetry_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeSymmetry.consts_symmetry_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeSymmetry.translation_symmetry' depends on axioms: [propext, Quot.sound]
+'ToE.NativeSymmetry.torus_symmetry_card' depends on axioms: [propext, Classical.choice, Quot.sound]
