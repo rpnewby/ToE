@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from c04_compare import compare
 from c04 import (HE2_GRID, H2_GRID, NUC_STEP, bound_levels, cbs, cbs_correlation, curve_minimum,
                  fit_tail, reduced_mass)
 
@@ -63,6 +64,24 @@ class C04LogicTests(unittest.TestCase):
         for g, lo, hi in [(H2_GRID, 0.4, 14.0), (HE2_GRID, 4.0, 14.0)]:
             self.assertEqual(g, sorted(set(g)))
             self.assertEqual((g[0], g[-1]), (lo, hi))
+
+    def test_compare_applies_registered_criteria(self):
+        units = {"hartree_to_wavenumber": 200000.0, "bohr_to_angstrom": 0.5, "hartree_to_ev": 25.0}
+        h2 = {"units": units, "D_0_hartree": 0.18, "nu_01_hartree": 0.02, "r_e_bohr": 1.4,
+              "D_e_hartree": 0.19}
+        levels = [-5e-9]
+        he2 = {"units": units, "well_depth_hartree": 3e-5, "r_min_bohr": 5.6, "tail_C6_C8": [1.4, 14.0],
+               "isotopologues": {"4He2": {"bound_levels_hartree": levels},
+                                 "3He4He": {"bound_levels_hartree": []}}}
+        ref = {"H2_D0_cm": {"value": 36010.0}, "H2_nu01_cm": {"value": 4011.0},
+               "H2_re_A": {"value": 0.7015}, "He2_binding_neV": {"value": 100.0}}
+        c = compare(h2, he2, ref)["criteria"]
+        self.assertTrue(c["1_H2_D0"]["pass"])                  # 36000 vs 36010: within 15
+        self.assertFalse(c["2_H2_fundamental"]["pass"])        # 4000 vs 4011: outside 10
+        self.assertTrue(c["3_H2_re"]["pass"])
+        self.assertTrue(c["4_He2_one_bound_level"]["pass"])
+        self.assertAlmostEqual(c["5_He2_binding"]["computed_neV"], 125.0)
+        self.assertTrue(c["5_He2_binding"]["pass"])
 
 
 if __name__ == "__main__":

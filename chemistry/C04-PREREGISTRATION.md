@@ -72,4 +72,4 @@ registration, and this one keeps its result.
 
 ## Amendments
 
-None.
+None. (`c04_compare.py`, added while the computation was running and before any result existed, implements criteria 1 to 5 above unchanged.)
