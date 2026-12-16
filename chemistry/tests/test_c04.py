@@ -111,6 +111,12 @@ class C04LogicTests(unittest.TestCase):
             self.assertEqual(load(p, "He2")["units"], {"u": 1})
             self.assertIsNone(load(None, "H2"))
 
+    def test_limit_continuation_path(self):
+        from c04 import H2_CONTINUATION, H2_LIMIT_R
+        self.assertEqual(list(H2_CONTINUATION), sorted(H2_CONTINUATION))
+        self.assertLess(H2_CONTINUATION[-1], H2_LIMIT_R)
+        self.assertEqual(H2_CONTINUATION[0], 14.0)    # the end of the H2 grid
+
 
 if __name__ == "__main__":
     unittest.main()
