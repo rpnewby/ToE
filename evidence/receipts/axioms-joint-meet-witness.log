@@ -1,0 +1,3 @@
+'ToE.JointMeetWitness.minimal.future0' depends on axioms: [propext]
+'ToE.JointMeetWitness.minimal.future1' depends on axioms: [propext]
+'ToE.JointMeetWitness.minimal.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

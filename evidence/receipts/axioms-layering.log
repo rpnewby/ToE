@@ -1,0 +1,7 @@
+'ToE.Layering.run_intertwine' does not depend on any axioms
+'ToE.Layering.iterate_intertwine' does not depend on any axioms
+'ToE.Layering.joint_pullback' depends on axioms: [propext]
+'ToE.Layering.meet_pullback' depends on axioms: [propext]
+'ToE.Layering.upper_sufficient_iff' depends on axioms: [propext]
+'ToE.Layering.layering_creates' depends on axioms: [propext]
+'ToE.Layering.layering_removes' depends on axioms: [propext]
