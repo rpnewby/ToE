@@ -16,7 +16,9 @@ separate nothing that each alone leaves together (no emergence for the readout `
 * `sufficient_descends`, `robust_descends`: along a surjective layer map, sufficiency of the
   pulled-back readout and robustness pass up to the upper layer.
 * `robust_restricts`: along an injective layer map (a subsystem), robustness passes down.
-* `robust_of_single`: one operation is always robust; emergence needs two operations.
+* `robust_of_single`: one operation is always robust, so in a nonempty family emergence needs
+  two operations. `empty_not_robust`: the empty family is not robust (meet equivalence is then
+  vacuous, while the empty word still reads the state).
 * `not_robust_ops`: G02's four-state system is not robust.
 * `pair_sufficient`, `branch_combine`: two sufficient readouts give a sufficient paired readout,
   so sufficient branches combine into a sufficient joint readout of the lower layer.
@@ -80,6 +82,11 @@ theorem robust_of_single (f : X → X) : Robust.{u} (fun (_ : Unit) => f) := by
   intro P r x y hm w
   rw [run_single, run_single]
   exact hm () w.length
+
+/-- **The empty family is not robust.** With no operations meet equivalence holds vacuously, but
+the empty word reads the state, so the identity readout on `Bool` is not sufficient. -/
+theorem empty_not_robust (F : Empty → Bool → Bool) : ¬ Robust.{0} F := fun h =>
+  Bool.false_ne_true (h Bool id false true (fun i => i.elim) [])
 
 /-- **G02's four-state system is not robust.** -/
 theorem not_robust_ops : ¬ Robust.{0} ops := fun h =>
