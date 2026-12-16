@@ -1,0 +1,5 @@
+'ToE.TomographyClasses.multiplicative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TomographyClasses.complex_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TomographyClasses.classical_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TomographyClasses.real_not_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TomographyClasses.quaternionic_not_multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
