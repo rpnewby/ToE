@@ -1,0 +1,7 @@
+'ToE.RecipientDistinctness.reg_collapse' depends on axioms: [propext]
+'ToE.RecipientDistinctness.holds_collapse' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientDistinctness.holds_recipientEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RecipientDistinctness.subsingleton_of_recEq' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientDistinctness.recipientEquiv_of_points' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientDistinctness.O_not_recipient' depends on axioms: [propext, Quot.sound]
+'ToE.RecipientDistinctness.R_not_recipient' depends on axioms: [propext, Quot.sound]
