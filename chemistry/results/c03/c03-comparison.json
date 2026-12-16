@@ -1,0 +1,121 @@
+{
+  "schema": "TOE.CHEM.C03.COMPARISON.v1",
+  "classification": "CONVENTIONAL_REFERENCE_ONLY",
+  "criteria": {
+    "mad_limit_ev": 0.15,
+    "max_limit_ev": 0.3,
+    "closure_ratio": 0.5
+  },
+  "deviation_ev": {
+    "1": 0.0020836817513565364,
+    "2": -0.07514935553545143,
+    "3": -0.017896189514240213,
+    "4": -0.051865085496677565,
+    "5": -0.0755080620039319,
+    "6": -0.07704062180492599,
+    "7": -0.07879641137341586,
+    "8": -0.2801036354639983,
+    "9": -0.2673192398023829,
+    "10": -0.2358546408416018,
+    "11": -0.054517909582277646,
+    "12": -0.08524310074662722,
+    "13": -0.07145087978573539,
+    "14": -0.053995015565394766,
+    "15": -0.03537681844166407,
+    "16": -0.2573971052812212,
+    "17": -0.24734646969476515,
+    "18": -0.2095625997988666
+  },
+  "mad_ev": 0.12091704569358525,
+  "max_abs_ev": 0.2801036354639983,
+  "max_at_z": 8,
+  "closures_computed": [
+    2,
+    10,
+    18
+  ],
+  "closures_empirical": [
+    2,
+    10,
+    18
+  ],
+  "pass": {
+    "ie_mad": true,
+    "ie_max": true,
+    "closures": true
+  },
+  "ground_spin_report": {
+    "1": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2S<1/2>"
+    },
+    "2": {
+      "computed_two_s": 0,
+      "nist_ground_level": "1S0"
+    },
+    "3": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2S<1/2>"
+    },
+    "4": {
+      "computed_two_s": 0,
+      "nist_ground_level": "1S0"
+    },
+    "5": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2P*<1/2>"
+    },
+    "6": {
+      "computed_two_s": 2,
+      "nist_ground_level": "3P0"
+    },
+    "7": {
+      "computed_two_s": 3,
+      "nist_ground_level": "4S*<3/2>"
+    },
+    "8": {
+      "computed_two_s": 2,
+      "nist_ground_level": "3P<2>"
+    },
+    "9": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2P*<3/2>"
+    },
+    "10": {
+      "computed_two_s": 0,
+      "nist_ground_level": "1S0"
+    },
+    "11": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2S<1/2>"
+    },
+    "12": {
+      "computed_two_s": 0,
+      "nist_ground_level": "1S0"
+    },
+    "13": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2P*<1/2>"
+    },
+    "14": {
+      "computed_two_s": 2,
+      "nist_ground_level": "3P0"
+    },
+    "15": {
+      "computed_two_s": 3,
+      "nist_ground_level": "4S*<3/2>"
+    },
+    "16": {
+      "computed_two_s": 2,
+      "nist_ground_level": "3P<2>"
+    },
+    "17": {
+      "computed_two_s": 1,
+      "nist_ground_level": "2P*<3/2>"
+    },
+    "18": {
+      "computed_two_s": 0,
+      "nist_ground_level": "1S0"
+    }
+  }
+}
