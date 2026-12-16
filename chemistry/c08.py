@@ -220,11 +220,12 @@ def run(res, log=print):
     # Stage 1: monomer and dimer geometries.
     fg_m = lambda x: mp2_energy_gradient(MONO, x)
     rm = optimise(fg_m, generic_monomer().reshape(-1), log)
-    Hm = hessian(lambda x: fg_m(x)[1], rm.x)
+    # Amendment 3: store the optimised monomer before its Hessian, so a failure there keeps it.
     res["monomer"] = {"converged": bool(rm.success), "energy_mp2": float(rm.fun),
-                      "x_bohr": [float(v) for v in rm.x],
-                      "internal_eigenvalues": internal_eigenvalues(Hm, rm.x),
-                      "harmonic_cm": harmonic_cm(Hm, rm.x, MONO)}
+                      "x_bohr": [float(v) for v in rm.x]}
+    Hm = hessian(lambda x: fg_m(x)[1], rm.x)
+    res["monomer"].update({"internal_eigenvalues": internal_eigenvalues(Hm, rm.x),
+                           "harmonic_cm": harmonic_cm(Hm, rm.x, MONO)})
     fg_d = lambda x: mp2_energy_gradient(DIMER, x)
     runs = []
     for k, x0 in enumerate(dimer_starts()):

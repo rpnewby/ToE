@@ -19,6 +19,9 @@ def compare(res, ref):
     mono, dim = res.get("monomer"), res.get("dimer")
     if not mono or not dim:
         c["1_minimum"] = unavailable("monomer or dimer geometry missing")
+    elif "internal_eigenvalues" not in mono or "internal_eigenvalues" not in dim:
+        # Amendment 3: a structure kept without its Hessian cannot show it is a minimum.
+        c["1_minimum"] = unavailable("monomer or dimer Hessian missing")
     else:
         evd, evm = dim["internal_eigenvalues"], mono["internal_eigenvalues"]
         conv = bool(mono.get("converged")) and bool(dim.get("converged"))

@@ -126,3 +126,17 @@ still reported. The criterion's wording is unchanged; this makes the code read i
 
 **Provenance:** `c08.py` is unchanged, so the run started at 16:32 continues. Its comparison
 uses this amended `c08_compare.py`. No C08 result file existed when the change was made.
+
+### Amendment 3 (16 December 2026, before any C08 result was read)
+
+Codex found that `c08.py` stored the optimised monomer only after its Hessian. A failure in the
+Hessian would therefore lose a completed optimisation, against Amendment 1's rule that a failed
+run keeps everything computed before the failure. The monomer is now stored as soon as its
+optimisation ends, and its eigenvalues and harmonic wavenumbers are added after the Hessian. When
+either Hessian is missing, criterion 1 reports itself unavailable instead of stopping the
+comparison. No quantity, order of computation or criterion changes.
+
+**Provenance:** the running job (started 16:32 from 8e018ae) completed the monomer Hessian
+before this change; its log shows the dimer optimisations under way. This change affects only
+what a failure at that step would keep, so it cannot affect that run, which continues. A rerun,
+if one is needed, uses the amended code.

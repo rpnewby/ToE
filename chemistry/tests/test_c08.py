@@ -84,6 +84,29 @@ class C08Tests(unittest.TestCase):
         self.assertFalse(out["4_D0"]["pass"])
         self.assertTrue(out["3_basis_control"]["pass"])
 
+    def test_monomer_kept_when_its_hessian_fails(self):
+        # Amendment 3: a failure in the monomer Hessian keeps the optimised monomer.
+        class R:
+            success, fun, x = True, -76.3, np.zeros(9)
+
+        def fail(*a, **k):
+            raise c08.EnergyError("injected")
+
+        saved = c08.optimise, c08.hessian
+        c08.optimise, c08.hessian = (lambda *a, **k: R()), fail
+        try:
+            res = {}
+            with self.assertRaises(c08.EnergyError):
+                c08.run(res, log=lambda s: None)
+        finally:
+            c08.optimise, c08.hessian = saved
+        self.assertEqual(res["monomer"]["energy_mp2"], -76.3)
+        self.assertNotIn("internal_eigenvalues", res["monomer"])
+        res["dimer"] = {"converged": True, "internal_eigenvalues": [0.1] * 12, "harmonic_cm": [1.0] * 12}
+        out = compare(res, {"D0_kjmol": 13.2})
+        self.assertFalse(out["criteria"]["1_minimum"]["pass"])
+        self.assertIn("Hessian", out["criteria"]["1_minimum"]["reason"])
+
 
 if __name__ == "__main__":
     unittest.main()
