@@ -1,0 +1,197 @@
+'ToE.AnomalyForcesFive.block_sum_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.sepNull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.sameMarks_iff_usedMarks' depends on axioms: [propext, Quot.sound]
+'ToE.ArenaTyping.restrictMarks_R' does not depend on any axioms
+'ToE.ArenaTyping.restrictMarks_C' does not depend on any axioms
+'ToE.ArenaTyping.restrictMarks_F' does not depend on any axioms
+'ToE.ArenaTyping.restrictMarks_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ArenaTyping.restrictPoss_R' does not depend on any axioms
+'ToE.ArenaTyping.restrictPoss_C' does not depend on any axioms
+'ToE.ArenaTyping.restrictPoss_A' does not depend on any axioms
+'ToE.ArenaTyping.restrictPoss_F' does not depend on any axioms
+'ToE.ArenaTyping.restrictPoss_F_invisible_iff' does not depend on any axioms
+'ToE.BilinearLift.anticommutes_lincomb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFamily.burden_zero_iff_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenFamily.persist_many' does not depend on any axioms
+'ToE.BurdenFlow.coord_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.profile_byMap' depends on axioms: [propext, Quot.sound]
+'ToE.CarrierCount.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierCount.dynamical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierCount.symArena_O' does not depend on any axioms
+'ToE.CarrierCount.symArena_A' does not depend on any axioms
+'ToE.CarrierCount.symArena_F' does not depend on any axioms
+'ToE.CarrierCount.R_not_symArena' depends on axioms: [propext, Quot.sound]
+'ToE.CarrierCount.C_not_symArena' depends on axioms: [propext, Quot.sound]
+'ToE.CarrierCount.symSupport_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierCount.symDynamical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierCount.sum_map_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.sum_R' depends on axioms: [propext]
+'ToE.CarrierPatterns.sum_C' depends on axioms: [propext]
+'ToE.CarrierPatterns.sum_F' depends on axioms: [propext]
+'ToE.CarrierPatterns.sum_A' depends on axioms: [propext, Quot.sound]
+'ToE.CarrierPatterns.empty_R' does not depend on any axioms
+'ToE.CarrierPatterns.empty_C' does not depend on any axioms
+'ToE.CarrierPatterns.empty_F' does not depend on any axioms
+'ToE.CarrierPatterns.empty_A' does not depend on any axioms
+'ToE.CarrierPatterns.opt_R' depends on axioms: [propext]
+'ToE.CarrierPatterns.opt_C' depends on axioms: [propext]
+'ToE.CarrierPatterns.opt_F' depends on axioms: [propext]
+'ToE.CarrierPatterns.opt_A' depends on axioms: [propext]
+'ToE.CarrierPatterns.nat_not_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.base_R' does not depend on any axioms
+'ToE.CarrierPatterns.base_C' does not depend on any axioms
+'ToE.CarrierPatterns.base_F' does not depend on any axioms
+'ToE.CarrierPatterns.base_A' depends on axioms: [propext]
+'ToE.CarrierPatterns.base_O' does not depend on any axioms
+'ToE.CarrierPatterns.dR_R' does not depend on any axioms
+'ToE.CarrierPatterns.dR_C' does not depend on any axioms
+'ToE.CarrierPatterns.dR_F' does not depend on any axioms
+'ToE.CarrierPatterns.dR_A' depends on axioms: [propext]
+'ToE.CarrierPatterns.dA_R' does not depend on any axioms
+'ToE.CarrierPatterns.dA_C' does not depend on any axioms
+'ToE.CarrierPatterns.dA_F' does not depend on any axioms
+'ToE.CarrierPatterns.dA_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.dC_R' does not depend on any axioms
+'ToE.CarrierPatterns.dC_C' does not depend on any axioms
+'ToE.CarrierPatterns.dC_F' does not depend on any axioms
+'ToE.CarrierPatterns.dC_A' depends on axioms: [propext]
+'ToE.CarrierPatterns.dF_R' does not depend on any axioms
+'ToE.CarrierPatterns.dF_C' does not depend on any axioms
+'ToE.CarrierPatterns.dF_F' does not depend on any axioms
+'ToE.CarrierPatterns.dF_A' does not depend on any axioms
+'ToE.CarrierPatterns.unit_notO' does not depend on any axioms
+'ToE.CarrierPatterns.single_R' does not depend on any axioms
+'ToE.CarrierPatterns.dAC_R' does not depend on any axioms
+'ToE.CarrierPatterns.single_C' does not depend on any axioms
+'ToE.CarrierPatterns.single_F' does not depend on any axioms
+'ToE.CarrierPatterns.single_A' depends on axioms: [propext]
+'ToE.CarrierPatterns.dAC_C' does not depend on any axioms
+'ToE.CarrierPatterns.dAC_F' does not depend on any axioms
+'ToE.CarrierPatterns.dAC_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CarrierPatterns.withO_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.Closure.persist_from' does not depend on any axioms
+'ToE.ConditionLattice.ev_of_always' does not depend on any axioms
+'ToE.ConditionLattice.satSet_of_all_but' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.satSet_wit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.mS_not_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.accum_all_but_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.growing_all_but_F' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.canon_holds' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.mRinf_all_but_R' does not depend on any axioms
+'ToE.ConditionLattice.holdsFr_of_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.holds_iff' does not depend on any axioms
+'ToE.ConditionLattice.holdsFr_iff' does not depend on any axioms
+'ToE.ConditionLattice.flick_even' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.flick_odd' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.flick_holds' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.flick_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.flick_not' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fin_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.mA_not_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.not_equiv_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fR_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fR_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fR_not' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fC_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fC_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fC_not' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fF_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fF_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fF_not' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA1_rest' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA1_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA1_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fA2_rest' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA2_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA2_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.fA3_rest' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA3_fr' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.fA3_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.stutter_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.stutter_fr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.stutter_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.finite_static_of_SC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.mS_finite_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.static_of_const' does not depend on any axioms
+'ToE.ConditionLattice.lone_all_but_F' does not depend on any axioms
+'ToE.ConditionLattice.altSR_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.altSA_holds' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.accCR_holds' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.accCA_holds' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.altSR_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.altSA_moving' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.accCR_moving' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.accCA_moving' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.canon_all' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.big_all' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.EvIsoAt.fwd' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.finite_of_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.two_le_card_of_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.two_le_card_of_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.settledEquiv_val' depends on axioms: [Classical.choice, Quot.sound]
+'ToE.ConditionLattice.evEquiv_of_settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.canon_RACFS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.oneMark_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.ownMark_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.noMark_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.EvIsoAt.grows' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.not_countable_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.meets_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.swapping_grows' depends on axioms: [propext]
+'ToE.ConditionLattice.gaining_grows' depends on axioms: [propext, Quot.sound]
+'ToE.ConditionLattice.swapping_holds' depends on axioms: [propext]
+'ToE.ConditionLattice.cnt_le_succ' does not depend on any axioms
+'ToE.ConditionLattice.gaining_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.mk_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.countable_usedFrom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.static_of_settled' does not depend on any axioms
+'ToE.ConditionLattice.settled_of_SCF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ConditionLattice.oneMark_not_inj' depends on axioms: [propext]
+'ToE.ExteriorBound.choose_mono_to_half' depends on axioms: [propext, Quot.sound]
+'ToE.FockMatter.even_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FutureSufficient.τ₁_iter' depends on axioms: [propext, Quot.sound]
+'ToE.NativeLaws.record_monotone' does not depend on any axioms
+'ToE.NativeLaws.growth_breaks_reversal' depends on axioms: [propext, Quot.sound]
+'ToE.NativeLaws.dawn_gains' depends on axioms: [propext, Quot.sound]
+'ToE.NativeLaws.R_hereditary' does not depend on any axioms
+'ToE.NativeLaws.C_hereditary' does not depend on any axioms
+'ToE.NativeLaws.A_hereditary' does not depend on any axioms
+'ToE.NativeSelection.exists_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NewLaws.modeCharge_vals' depends on axioms: [propext, Quot.sound]
+'ToE.NewLaws.Q_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NewLaws.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NewLaws3.qp_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NewLaws3.eta_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.proj_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.proj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.proj_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.K_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.OmegaExists.K_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReentryDerived.restrict_reg' does not depend on any axioms
+'ToE.ReentryDerived.restrict_lift' does not depend on any axioms
+'ToE.SixConditions.always_eventually' does not depend on any axioms
+'ToE.SixConditions.snapshot_conditions' does not depend on any axioms
+'ToE.ScaleRegistration.u_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ScaleRegistration.u_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.Q_imp_P' does not depend on any axioms
+'ToE.SixConditions.Q_of_core' depends on axioms: [propext, Classical.choice]
+'ToE.SixConditions.P_imp_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixConditions.Q_birthWobble' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.PAmended_vanish' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.list_bound' depends on axioms: [propext, Quot.sound]
+'ToE.SixConditions.PBirth_canon' depends on axioms: [propext, Quot.sound]
+'ToE.SpineJoin.toE_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.inner_toE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.toE_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.toE_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.permMatrix_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.sum_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.inner_completed_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.inner_self_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.inner_completed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SpineJoin.selfAction_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TraceNormalisation.exists_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TraceNormalisation.perm_invariant_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TraceNormalisation.perm_invariant_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TraceNormalisation.even_sector_square' depends on axioms: [propext, Classical.choice, Quot.sound]
