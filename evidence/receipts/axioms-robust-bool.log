@@ -1,0 +1,6 @@
+'ToE.RobustBool.meetEquiv_fiber' does not depend on any axioms
+'ToE.RobustBool.jointEquiv_fiber' does not depend on any axioms
+'ToE.RobustBool.sufficient_of_fibers' does not depend on any axioms
+'ToE.RobustBool.robust_iff_bool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RobustBool.robust_iff_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RobustBool.robust_iff_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
