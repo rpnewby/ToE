@@ -51,29 +51,43 @@ def closures(ie, ratio=CLOSURE_RATIO):
     return sorted(z for z in ie if z + 1 in ie and ie[z + 1] < ratio * ie[z])
 
 
+def uhf_sector(z, charge, two_s):
+    """UHF for one spin sector with up to three stability-driven restarts; the final solution is
+    stability-checked too. Returns (mf, stable)."""
+    from pyscf import gto, scf
+    mol = gto.M(atom=f"{SYMBOLS[z - 1]} 0 0 0", charge=charge, spin=two_s, basis=BASIS,
+                unit="Bohr", verbose=0)
+    mf = scf.UHF(mol)
+    mf.conv_tol = SCF_TOL
+    mf.max_cycle = 200
+    mf.kernel()
+    stable = False
+    for attempt in range(4):
+        mo, _, stable, _ = mf.stability(return_status=True)
+        if stable or attempt == 3:
+            break
+        mf.kernel(mf.make_rdm1(mo, mf.mo_occ))
+    return mf, bool(stable)
+
+
 def species_energy(z, charge):
     """Lowest energy over spin sectors: UHF (with stability check), then UCCSD(T)."""
-    from pyscf import gto, scf, cc
+    from pyscf import cc
     nelec = z - charge
     if nelec == 0:
         return {"energy_hartree": 0.0, "two_s": 0, "method": "zero-electron", "converged": True,
                 "sectors": []}
     sectors = []
     for two_s in spin_candidates(nelec):
-        mol = gto.M(atom=f"{SYMBOLS[z - 1]} 0 0 0", charge=charge, spin=two_s, basis=BASIS,
-                    unit="Bohr", verbose=0)
-        mf = scf.UHF(mol)
-        mf.conv_tol = SCF_TOL
-        mf.max_cycle = 200
-        mf.kernel()
-        for _ in range(3):
-            mo, _, stable, _ = mf.stability(return_status=True)
-            if stable:
-                break
-            dm = mf.make_rdm1(mo, mf.mo_occ)
-            mf.kernel(dm)
+        mf, stable = uhf_sector(z, charge, two_s)
         entry = {"two_s": two_s, "uhf_hartree": float(mf.e_tot), "converged": bool(mf.converged),
-                 "s2": float(mf.spin_square()[0])}
+                 "uhf_stable": stable, "s2": float(mf.spin_square()[0])}
+        if mf.converged and not stable:
+            # Still unstable after three restarts: kept as a failed sector, never selected.
+            entry.update({"converged": False, "energy_hartree": None, "method": "UHF",
+                          "failure": "UHF unstable after three restarts"})
+            sectors.append(entry)
+            continue
         if mf.converged and nelec > 1:
             mycc = cc.UCCSD(mf)
             mycc.conv_tol = 1e-9

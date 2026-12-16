@@ -59,3 +59,10 @@ recorded as an explicit failure instead of stopping the run, and the comparison 
 ionisation energy and fails criteria 1 and 2 for it. Protocol, criteria and results are unchanged:
 every sector converged in the recorded run, and re-running the comparison on it reproduces the
 recorded comparison exactly.
+
+Amendment 2 (16 Dec 2026, after the run, from code review): the UHF solution left by the third
+stability restart is now stability-checked too, and a sector still unstable is recorded as a failed
+sector with no energy and is never selected. Re-running the UHF step for all 117 recorded sectors
+reproduces every recorded UHF energy exactly; two sectors stay unstable (neutral S at 2S = 4 and
+Cl⁺ at 2S = 4), neither of them the selected ground state, so every selected species, ionisation
+energy and comparison in the recorded result is unchanged (`results/c03/stability-recheck.json`).

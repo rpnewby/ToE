@@ -80,6 +80,27 @@ class C03LogicTests(unittest.TestCase):
         self.assertEqual(best["sectors"], sectors)
         json.dumps(best, allow_nan=False)
 
+    def test_unstable_uhf_sector_is_recorded_and_not_selected(self):
+        import c03
+        class FakeMF:
+            converged = True
+            def __init__(self, e):
+                self.e_tot = e
+            def spin_square(self):
+                return (0.75, 2.0)
+        def fake_uhf(z, charge, two_s):
+            return (FakeMF(-2.0), False) if two_s == 1 else (FakeMF(-1.0), True)
+        real = c03.uhf_sector
+        c03.uhf_sector = fake_uhf
+        try:
+            best = c03.species_energy(1, 0)      # one electron: only 2S = 1, which is unstable
+        finally:
+            c03.uhf_sector = real
+        self.assertFalse(best["converged"])
+        self.assertIsNone(best["energy_hartree"])
+        self.assertEqual(best["sectors"][0]["failure"], "UHF unstable after three restarts")
+        json.dumps(best, allow_nan=False)
+
 
 if __name__ == "__main__":
     unittest.main()
