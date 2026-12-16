@@ -1,0 +1,6 @@
+'ToE.RobustCriterion.eq_of_chain' does not depend on any axioms
+'ToE.RobustCriterion.sufficient_of_connected' does not depend on any axioms
+'ToE.RobustCriterion.connected_of_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RobustCriterion.robust_iff_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RobustCriterion.robust_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RobustCriterion.connected_of_cover' does not depend on any axioms
