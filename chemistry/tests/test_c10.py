@@ -94,6 +94,29 @@ class C10Tests(unittest.TestCase):
         self.assertFalse(compare(res, ref)["1_stationary_points"]["pass"])
         self.assertFalse(compare({"stage1": s1}, ref)["2_barrier"]["pass"])
 
+    def test_unconverged_optimisation_stops_the_run(self):
+        import c10
+
+        class R:
+            success, fun, message = False, -1.0, "maxiter"
+
+            def __init__(self, x):
+                self.x = np.asarray(x, float)
+
+        called = []
+        saved = c10.optimise, c10.hessian_from_gradient
+        c10.optimise = lambda fg, x0, log: R(x0)
+        c10.hessian_from_gradient = lambda *a: called.append(1)
+        try:
+            res, snaps = {}, []
+            with self.assertRaises(c10.EnergyError):
+                c10.run(res, log=lambda s: None, save=lambda: snaps.append(1))
+        finally:
+            c10.optimise, c10.hessian_from_gradient = saved
+        self.assertEqual(called, [])
+        self.assertFalse(res["stage1"]["H2"]["converged"])
+        self.assertEqual(len(snaps), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

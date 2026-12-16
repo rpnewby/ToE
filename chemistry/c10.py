@@ -386,6 +386,13 @@ def run(res, log=print, save=lambda: None):
         log(f"stage 1 {name}")
         fg = lambda x, n=name: mp2_energy_gradient(n, x)
         o = optimise(fg, x0, log)
+        if not o.success:
+            # Amendment 1: an unconverged structure is recorded and stops the run; nothing is
+            # computed from it.
+            res["stage1"][name] = {"converged": False, "energy_mp2": float(o.fun),
+                                   "x_bohr": [float(v) for v in o.x], "message": str(o.message)}
+            save()
+            raise EnergyError(f"{name} MP2 optimisation not converged: {o.message}")
         H = hessian_from_gradient(lambda x, n=name: mp2_energy_gradient(n, x)[1], o.x)
         w = frequencies(o.x, [MASS[a] for a in sym], H)
         log(f"  wavenumbers {[round(v, 1) for v in w]}")
@@ -409,6 +416,10 @@ def run(res, log=print, save=lambda: None):
     r2, _, ok2 = minimise_1d(lambda r: e_h2(h2_at(r)[1]), 0.65, 0.85)
     r3, _, ok3 = minimise_1d(lambda r: e_h3(h3_collinear(r)[1]), 0.85, 1.05)
     x2, x3 = h2_at(r2)[1], h3_collinear(r3)[1]
+    if not (ok2 and ok3):
+        res["stage3"] = {"h2": {"r_A": r2, "converged": ok2}, "saddle": {"r_A": r3, "converged": ok3}}
+        save()
+        raise EnergyError("stage 3 one-dimensional minimisation not converged")
     H2h = hessian_from_energy(e_h2, x2)
     H3h = hessian_from_energy(e_h3, x3)
     res["stage3"] = {

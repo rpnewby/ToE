@@ -134,3 +134,13 @@ A criterion whose inputs are missing is reported unavailable and fails.
 
 C10 runs after C08 and C09 finish, never alongside them. Concurrent heavy jobs killed the first
 C08 run.
+
+## Amendment 1 (16 December 2026, before C10 was run)
+
+Codex found that an optimisation ending unconverged (BFGS at its iteration limit, or stopped by
+lost precision) still fed its structure into the Hessian, the CCSD(T) energies and the
+thermochemistry. Only criterion 1 would then fail, while results from a structure not shown
+to be stationary would still be reported. An unconverged stage-1 optimisation or stage-3
+minimisation now records what it reached, writes the checkpoint and stops the run, as a
+failure does. No quantity or criterion changes. C10 has not been run, so it will be run from
+this code.
