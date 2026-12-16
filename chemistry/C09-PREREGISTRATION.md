@@ -92,3 +92,12 @@ A failure on any criterion is recorded and kept; the protocol is not changed to 
 ## Amendments
 
 None.
+
+### Amendment 1 (16 December 2026, before C09 was run)
+
+Codex found that `c09.run()` stores a molecule's cc-pVTZ structure before its Mayer
+calculation. If that calculation fails, the saved partial result has the structure but no
+`mayer_cc`, and `c09_compare.py` stopped with an error instead of reporting criterion 5(b). The
+comparison now decides 5(b) on its own: it is unavailable when either molecule's Mayer bond orders
+are missing, and the other criteria are still reported. No calculation, quantity or criterion
+changes. C09 has not been run, so it will be run from this code.

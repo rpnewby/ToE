@@ -63,6 +63,16 @@ class C09Tests(unittest.TestCase):
         self.assertFalse(compare(res, ref)["criteria"]["5c_energetic"]["pass"])
         self.assertFalse(compare({}, ref)["all_pass"])
 
+    def test_missing_mayer_is_unavailable(self):
+        ref = {"r_CC_A": {"value": 1.3914}, "r_CH_A": {"value": 1.0802}}
+        res = self._result()
+        del res["tz"]["butadiene"]["mayer_cc"]
+        c = compare(res, ref)["criteria"]
+        self.assertFalse(c["5b_electronic_mayer"]["pass"])
+        self.assertIn("Mayer", c["5b_electronic_mayer"]["reason"])
+        self.assertTrue(c["5a_structural_homa"]["pass"])
+        self.assertTrue(c["3_symmetry"]["pass"])
+
 
 if __name__ == "__main__":
     unittest.main()

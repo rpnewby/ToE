@@ -62,12 +62,15 @@ def compare(res, ref):
                                "pass": abs(rcc - ref_cc) <= TOL_R and abs(rch - ref_ch) <= TOL_R}
     d = tz.get("butadiene")
     if not b or not d:
-        for k in ("5a_structural_homa", "5b_electronic_mayer"):
-            c[k] = unavailable("cc-pVTZ structures missing")
+        c["5a_structural_homa"] = unavailable("cc-pVTZ structures missing")
     else:
         hb, hd = b["structure"]["homa"], d["structure"]["homa"]
         c["5a_structural_homa"] = {"benzene": hb, "butadiene": hd,
                                    "pass": hb >= HOMA_AROMATIC and hd <= HOMA_CONTROL}
+    if not b or not d or "mayer_cc" not in b or "mayer_cc" not in d:
+        # Amendment 1: a structure can be stored before its Mayer calculation fails.
+        c["5b_electronic_mayer"] = unavailable("Mayer bond orders missing")
+    else:
         mb = b["mayer_cc"]
         pairs, md = d["structure"]["cc_pairs"], d["mayer_cc"]
         deg = {}
