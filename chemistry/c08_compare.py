@@ -7,6 +7,7 @@ ASYMPTOTE_FRACTION = 0.05   # |E_int| at the last scan point below 5% of |E_int|
 CBS_CP_GAP_KJMOL = 0.3
 TOL_D0_KJMOL = 1.0
 BASES = ("aug-cc-pvdz", "aug-cc-pvtz", "aug-cc-pvqz")
+SCAN_A = (0.0, 0.5, 1.0, 2.0, 4.0, 7.0)   # the registered shifts (c08.py); +7 A is the endpoint
 
 
 def unavailable(why):
@@ -25,8 +26,14 @@ def compare(res, ref):
                           "dimer_harmonic_cm": dim["harmonic_cm"], "optimisations_converged": conv,
                           "pass": conv and len(evd) == 12 and len(evm) == 3 and all(v > 0 for v in evd + evm)}
     scan = res.get("scan")
-    if not scan or len(scan) < 2:
+    if not scan:
         c["2_dissociation"] = unavailable("scan missing")
+    elif tuple(p.get("shift_A") for p in scan) != SCAN_A:
+        # Amendment 2: a scan stopped early keeps its points, but its last point is not the
+        # registered +7 A endpoint, so the criterion cannot be met.
+        c["2_dissociation"] = {**unavailable("scan incomplete: not every registered shift was computed"),
+                               "shifts_A": [p.get("shift_A") for p in scan],
+                               "eint_cp_kjmol": [p.get("eint_cp_kjmol") for p in scan]}
     else:
         e = [p["eint_cp_kjmol"] for p in scan]
         mono_inc = all(b > a for a, b in zip(e, e[1:]))
