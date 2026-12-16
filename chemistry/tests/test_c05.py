@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from c05 import GRIDS, four_point_derivative, vibrational_average, vibrational_ground
+from c05 import GRIDS, HEAVY, four_point_derivative, vibrational_average, vibrational_ground
 from c05_compare import compare
 
 
@@ -28,6 +28,11 @@ class C05LogicTests(unittest.TestCase):
         self.assertAlmostEqual(vibrational_average(r, r, grid, psi), 3.0, places=6)
         self.assertAlmostEqual(vibrational_average(r, [(x - 3) ** 2 for x in r], grid, psi),
                                1 / (2 * mu * w), delta=1e-5)
+
+    def test_heavy_atoms(self):
+        # Amendment 1: "HF"[:-1] is "H", which computed H2; the heavy atom is now named.
+        self.assertEqual(HEAVY, {"LiH": "Li", "HF": "F"})
+        self.assertEqual(set(HEAVY), set(GRIDS))
 
     def test_grids_sorted(self):
         for g in GRIDS.values():

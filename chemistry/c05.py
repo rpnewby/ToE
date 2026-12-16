@@ -34,6 +34,8 @@ Z = {"H": 1, "Li": 3, "F": 9}
 
 # Grids reach at least six ground-state widths either side of the minimum (estimated from typical
 # hydride force constants), so the Dirichlet ends do not perturb v = 0 (tests/test_c05.py).
+HEAVY = {"LiH": "Li", "HF": "F"}       # the heavy atom of each molecule (C05 amendment 1)
+
 GRIDS = {"LiH": [round(1.8 + 0.1 * i, 1) for i in range(31)],      # 1.8 .. 4.8 bohr
          "HF": [round(1.0 + 0.05 * i, 2) for i in range(33)]}      # 1.0 .. 2.6 bohr
 
@@ -94,7 +96,7 @@ def energy_in_field(heavy, rb, field):
 
 def run_molecule(name, log):
     from pyscf.data import nist
-    heavy = name[:-1]
+    heavy = HEAVY[name]
     points = []
     for rb in GRIDS[name]:
         e = {f: energy_in_field(heavy, rb, f * FIELD) for f in (-2, -1, 0, 1, 2)}

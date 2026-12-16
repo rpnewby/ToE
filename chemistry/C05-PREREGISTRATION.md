@@ -57,4 +57,8 @@ registration, and this one keeps its result.
 
 ## Amendments
 
-None.
+Amendment 1 (16 Dec 2026, before any HF result): the heavy atom was taken as the molecule name
+minus its last letter, which is right for LiH but gave H for HF, so the first HF run computed H2.
+It was stopped after four grid points (H2 energies, no information about HF) and restarted with
+the heavy atom named explicitly (`HEAVY`). LiH is unaffected and kept running. Protocol and
+criteria are unchanged.
