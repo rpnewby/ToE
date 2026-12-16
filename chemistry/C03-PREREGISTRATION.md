@@ -52,6 +52,8 @@ registration, and this one keeps its result.
 ## Amendments
 
 None. (`c03_compare.py`, added before any result existed, implements comparisons 1 to 3 above unchanged; Z = 19 is read from the same NIST source only for the closure rule at Z = 18, as on the computed side.)
+<<<<<<< HEAD
+=======
 
 Amendment 1 (16 Dec 2026, after the run, from code review): failure handling only. An unconverged
 spin sector is recorded with a null energy instead of NaN, a species with no converged sector is
@@ -66,3 +68,4 @@ sector with no energy and is never selected. Re-running the UHF step for all 117
 reproduces every recorded UHF energy exactly; two sectors stay unstable (neutral S at 2S = 4 and
 Cl⁺ at 2S = 4), neither of them the selected ground state, so every selected species, ionisation
 energy and comparison in the recorded result is unchanged (`results/c03/stability-recheck.json`).
+>>>>>>> origin/main
