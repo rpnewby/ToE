@@ -72,4 +72,6 @@ registration, and this one keeps its result.
 
 ## Amendments
 
-None. (`c04_compare.py`, added while the computation was running and before any result existed, implements criteria 1 to 5 above unchanged.)
+Amendment 1 (16 Dec 2026, before any H2 energy was produced): the H2 full CI is computed as CISD on the same RHF orbitals, which for two electrons is the same wavefunction space, so the same energy. PySCF's FCI module at 160 orbitals ran for 42 minutes without finishing one grid point. Checked before the change: CISD and FCI agree to within 6×10⁻¹⁰ hartree with aug-cc-pVDZ and aug-cc-pVTZ at R = 0.8, 1.4, 4.0 and 10.0 bohr. He2 is unchanged and kept running.
+
+Also (`c04_compare.py`, added while the computation was running and before any result existed, implements criteria 1 to 5 above unchanged.)

@@ -10,7 +10,7 @@ curve (J = 0), and the observables are read off the computed levels.
 
 Electronic protocol (both molecules): correlation energy extrapolated to the basis-set limit from
 aug-cc-pVQZ and aug-cc-pV5Z with the two-point X^-3 formula, added to the aug-cc-pV5Z SCF
-energy. H2: full configuration interaction (exact within each basis for two electrons). He2:
+energy. H2: full configuration interaction, computed as CISD (identical for two electrons). He2:
 CCSD(T), with the Boys-Bernardi counterpoise correction at every R.
 """
 import argparse
@@ -108,14 +108,20 @@ def curve_minimum(r, v):
 # ---- electronic structure (pyscf) ----
 
 def h2_energy(rb, basis):
-    """(SCF, FCI) energies of H2 at R = rb bohr: RHF reference, FCI on its orbitals."""
-    from pyscf import gto, scf, fci
+    """(SCF, correlated) energies of H2 at R = rb bohr: RHF reference, then CISD on its orbitals,
+    which for two electrons is the full configuration interaction within the basis (C04
+    amendment 1)."""
+    from pyscf import gto, scf, ci
     mol = gto.M(atom=f"H 0 0 0; H 0 0 {rb}", unit="Bohr", basis=basis, verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = SCF_TOL
     e_scf = float(mf.kernel())
-    e_fci = float(fci.FCI(mf).kernel()[0])
-    return e_scf, e_fci
+    c = ci.CISD(mf)
+    c.conv_tol = 1e-12
+    c.kernel()
+    if not c.converged:
+        raise RuntimeError(f"H2 CISD not converged at R={rb} ({basis})")
+    return e_scf, float(c.e_tot)
 
 
 def he_ccsdt(atoms, basis):
@@ -148,7 +154,7 @@ def run_h2(log):
         per = {b: h2_energy(rb, b) for b in BASES}
         e = cbs(per)
         points.append({"r_bohr": rb, "energy_hartree": e,
-                       "by_basis": {b: {"scf": s, "fci": t} for b, (s, t) in per.items()}})
+                       "by_basis": {b: {"scf": s, "full_ci": t} for b, (s, t) in per.items()}})
         log(f"H2 R={rb} E={e:.10f}")
     r = [p["r_bohr"] for p in points]
     v = [p["energy_hartree"] - limit for p in points]
