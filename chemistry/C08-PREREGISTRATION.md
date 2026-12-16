@@ -1,0 +1,88 @@
+# C08 pre-registration: the water dimer, with dissociation and basis controls (G10)
+
+Registered 16 December 2026, before any C08 result was computed.
+
+## Status
+
+Conditional reference calculation. Classification `CONVENTIONAL_REFERENCE_ONLY`. C00 is held:
+the Coulomb Hamiltonian, nuclear charges, isotope masses and the basis sets are imported
+premises, not derived. A result says how well this conventional protocol reproduces a measured
+noncovalent binding energy. It says nothing native.
+
+## Question
+
+Starting from random relative orientations of two generic water monomers, does the protocol
+find a bound minimum? Does the interaction vanish on dissociation? Does it behave as basis-set
+theory requires? Does it reproduce the measured dissociation energy D₀?
+
+## Protocol (`c08.py`)
+
+1. **Geometry:**
+   - **Optimisation:** MP2/aug-cc-pVTZ with the O 1s orbitals frozen, using analytic gradients
+     and SciPy BFGS on Cartesian coordinates. The gradient tolerance is 3×10⁻⁵ Eh/bohr, with at
+     most 150 iterations.
+   - **Monomer start:** a generic geometry (O–H 1.0 Å, 100°), not a target.
+   - **Dimer starts:** 3 seeded starts (`default_rng(8)`), each placing two generic monomers in
+     random orientations with O–O 2.9 Å along a random direction. Any start with an
+     intermolecular distance below 1.5 Å is rejected.
+   - **Hessians:** at the monomer and at the lowest converged dimer, central differences of
+     analytic gradients (step 0.002 bohr). Internal eigenvalues are taken with translations and
+     rotations projected out. Harmonic wavenumbers come from the mass-weighted Hessian, with
+     ¹⁶O and ¹H masses.
+2. **Interaction energy** at the lowest dimer geometry, counterpoise-corrected (CP, monomers in
+   the dimer basis) and uncorrected (monomers in their own basis):
+   - MP2 in aug-cc-pVDZ, aug-cc-pVTZ and aug-cc-pVQZ, and CCSD(T) in aug-cc-pVTZ, all frozen
+     core.
+   - The complete-basis estimate is MP2 extrapolated from TZ and QZ (Hartree–Fock at QZ,
+     correlation as X⁻³), plus the CP CCSD(T) − MP2 difference in aug-cc-pVTZ.
+3. **Binding energies:**
+   - D_e = −E_int(CP) − E_def, where E_def is the CCSD(T)/aug-cc-pVTZ energy needed to deform
+     both monomers from their own minimum to their geometry in the dimer.
+   - D₀ = D_e − ΔZPE, from harmonic zero-point energies.
+4. **Dissociation:** the CP CCSD(T)/aug-cc-pVDZ interaction energy, with monomer B translated
+   rigidly along the O–O axis by 0, 0.5, 1, 2, 4 and 7 Å.
+
+**Failure handling:** a failed SCF or CCSD convergence ends that dimer start, or, outside the
+starts, ends the run. Everything computed so far is kept, and criteria needing missing stages
+fail as unavailable.
+
+## Criteria (`c08_compare.py`)
+
+The reference is ingested in a separate later step and never read by `c08.py`. The named
+source is the measured D₀ of Rocher-Casterline, Ch'ng, Mollner and Reisler, J. Chem. Phys. 134,
+211101 (2011).
+
+1. **Minimum:** every internal Hessian eigenvalue is positive, all 12 for the lowest dimer and
+   all 3 for the monomer.
+2. **Dissociation:** the scan energies rise strictly with separation from a negative value at
+   the minimum. At the last point (+7 Å) their magnitude is below 5% of the value at the
+   minimum. This allows for the slow dipole–dipole tail, which is still a few tenths of a
+   kJ/mol at 10 Å. A fixed absolute threshold was considered and rejected for that reason
+   before registration.
+3. **Basis control:** the MP2 basis-set superposition error |E_unc − E_CP| decreases strictly
+   from aug-cc-pVDZ to TZ to QZ. The CP and uncorrected extrapolated MP2 interaction energies
+   agree within 0.3 kJ/mol.
+4. **Dissociation energy:** |D₀ − D₀(ref)| ≤ 1.0 kJ/mol.
+
+C08 passes iff all four criteria pass. Agreement between the three dimer starts is reported but
+is not a criterion: the water dimer has several stationary points.
+
+## Disclosure
+
+- **Known answers:** the water dimer's D₀ (about 13.2 kJ/mol) and D_e (about 21 kJ/mol) are
+  known to the author. Criterion 4 is a reproduction check, not a blind prediction.
+- **Approximations:**
+  - Harmonic zero-point energies at MP2/aug-cc-pVTZ omit anharmonicity. This is an expected
+    error of a few tenths of a kJ/mol in ΔZPE, and the 1.0 kJ/mol tolerance was set with that
+    in mind.
+  - CCSD(T) is not extrapolated beyond aug-cc-pVTZ.
+- **Lessons from C06 and C07:** the failure handling and the lambda-free gradient method (MP2,
+  whose analytic gradient needs no amplitude equations) follow those experiences.
+- **Checks before registration:** 6 logic tests, and a run of the whole pipeline with small
+  basis sets.
+
+A failure on any criterion is recorded and kept; the protocol is not changed to make it pass.
+
+## Amendments
+
+None.
