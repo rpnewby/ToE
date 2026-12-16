@@ -1,0 +1,7 @@
+'ToE.RobustSaturation.run_append' does not depend on any axioms
+'ToE.RobustSaturation.saturate_single' depends on axioms: [Quot.sound]
+'ToE.RobustSaturation.run_saturate' does not depend on any axioms
+'ToE.RobustSaturation.saturate_robust' depends on axioms: [Quot.sound]
+'ToE.RobustSaturation.run_extend' does not depend on any axioms
+'ToE.RobustSaturation.robust_extend' does not depend on any axioms
+'ToE.RobustSaturation.robustness_depends_on_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
