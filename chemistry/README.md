@@ -37,7 +37,7 @@ basis extrapolation and radiative corrections are not included.
 | C02 | He | REFERENCE_RUNNABLE: neutral/ion energies and correlation; convergence and empirical ionisation remain open. |
 | C03 | Z=1..18 | PASSED, conventional reproduction with a pre-registered empirical comparison (`C03-PREREGISTRATION.md`, `results/c03/`): UHF → UCCSD(T)/def2-TZVPP, spin sector by energy, no occupations or group labels as inputs. Against NIST ASD: mean IE deviation 0.121 eV (limit 0.15), largest 0.280 eV at O (limit 0.30), shell closures {He, Ne, Ar} computed and empirical; ground-state spin multiplicities all match. C00 held; not native. |
 | C04 | H2 and He2 | PREREGISTERED (`C04-PREREGISTRATION.md`, `c04.py`): potential curves at the basis-set limit (H2 full CI; He2 CCSD(T) with counterpoise at every R, dispersion tail fitted), J = 0 levels from the curves. Compared with measured H2 D₀, fundamental and r_e, and the ⁴He₂ bound-state count and binding energy; tolerances fixed before computation. C00 held; not native. |
-| C05 | LiH/HF | PLANNED: polarity and dipole; independent geometrical and unit checks. |
+| C05 | LiH/HF | PREREGISTERED (`C05-PREREGISTRATION.md`, `c05.py`): CCSD(T)/aug-cc-pVQZ curves and finite-field dipoles, v = 0 dipole averages from the computed curves; compared with measured polarity (which end is positive), v = 0 dipole magnitudes and r_e, tolerances fixed before computation. C00 held; not native. |
 | C06 | H2O/CO2 | PLANNED: predict minimum-energy geometry from multiple initial geometries, without target bond angles. |
 | C07 | NH3/CH4 | PLANNED: 3D minima, stability and symmetry. |
 | C08 | Water dimer | PLANNED: noncovalent interaction including dissociation and basis controls. |
