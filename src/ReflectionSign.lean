@@ -19,11 +19,14 @@ settles every `η ≠ 0`, with no spectral theorem and no finiteness assumption.
   `η ≠ 0`.
 * `eigen_sign`: when some `η ≠ 0` works, every eigenvalue `μ` of `T` satisfies `0 ≤ η μ`, so `η`
   fixes the sign of the whole spectrum.
+* `zero_signRP`: for the zero transfer every `η` works, so uniqueness needs `T ≠ 0`.
+* `sign_unique`, `sign_unique_of_ne_zero`: once `⟪x, T x⟫ ≠ 0` for some `x` (for a symmetric
+  transfer, iff `T ≠ 0`, `exists_quad_ne_zero`), any two admissible `η` have the same sign.
 * `vacuum_fixes_sign`: a vacuum (a nonzero `Ω` with `T Ω = Ω`) forces `η > 0`, and then `T` is
   positive.
 
 Classification for G07: exact reduction. The sign `η` is not a free choice: it is determined by
-the transfer up to positive scale, it exists only when the transfer's quadratic form has one
+a nonzero transfer up to positive scale (every `η` works for `T = 0`), it exists only when the transfer's quadratic form has one
 sign, and a transfer with vacuum value `1` (as the admitted WOP850 statement gives for `T_hat`)
 forces `η = +1` and a non-negative spectrum. Not shown: that the WOP850 operator is the P17
 reflection transfer, or obligation (a), the binding of the physical cylinder amplitude to the
@@ -109,5 +112,44 @@ theorem vacuum_fixes_sign {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) {Ω : E} (h
   have h1 : 0 ≤ η * 1 := eigen_sign T h hΩ (by rw [hv, one_smul])
   have hp : 0 < η := lt_of_le_of_ne (by simpa using h1) (Ne.symm hη)
   exact ⟨hp, (signRP_one_iff hT).1 ((signRP_pos_iff T hp).1 h)⟩
+
+/-- For the zero transfer every sign works: the link form vanishes. -/
+theorem zero_signRP (η : ℝ) : SignRP (0 : E →ₗ[ℝ] E) η := by
+  intro N v
+  rw [form_eq (T := (0 : E →ₗ[ℝ] E)) (fun x y => by simp), pow_one]
+  simp
+
+/-- **The sign is unique once the quadratic form is nonzero somewhere.** -/
+theorem sign_unique (T : E →ₗ[ℝ] E) {x : E} (hx : ⟪x, T x⟫ ≠ 0) {η η' : ℝ} (hη : η ≠ 0)
+    (hη' : η' ≠ 0) (h : SignRP T η) (h' : SignRP T η') : 0 < η * η' := by
+  have a := h 0 (fun _ => x)
+  have b := h' 0 (fun _ => x)
+  rw [form_single] at a b
+  have ha : 0 < η * ⟪x, T x⟫ := lt_of_le_of_ne a (Ne.symm (mul_ne_zero hη hx))
+  have hb : 0 < η' * ⟪x, T x⟫ := lt_of_le_of_ne b (Ne.symm (mul_ne_zero hη' hx))
+  have hq : 0 < ⟪x, T x⟫ * ⟪x, T x⟫ := mul_self_pos.2 hx
+  by_contra hc
+  have := mul_le_mul_of_nonneg_right (not_lt.1 hc) hq.le
+  nlinarith [mul_pos ha hb]
+
+/-- A nonzero symmetric transfer has a state of nonzero quadratic form (polarisation). -/
+theorem exists_quad_ne_zero {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) (h0 : T ≠ 0) :
+    ∃ x : E, ⟪x, T x⟫ ≠ 0 := by
+  by_contra hc0
+  have hc : ∀ x : E, ⟪x, T x⟫ = 0 := fun x => by_contra fun hx => hc0 ⟨x, hx⟩
+  have key : ∀ x y : E, ⟪x, T y⟫ = 0 := fun x y => by
+    have h1 := hc (x + y)
+    rw [map_add, inner_add_left, inner_add_right, inner_add_right, hc x, hc y] at h1
+    have e : ⟪y, T x⟫ = ⟪x, T y⟫ := by rw [← hT y x]; exact real_inner_comm _ _
+    linarith
+  refine h0 (LinearMap.ext fun y => ?_)
+  rw [LinearMap.zero_apply]
+  exact inner_self_eq_zero.1 (key (T y) y)
+
+/-- **For a nonzero symmetric transfer, the transfer fixes the sign of `η`.** -/
+theorem sign_unique_of_ne_zero {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) (h0 : T ≠ 0) {η η' : ℝ}
+    (hη : η ≠ 0) (hη' : η' ≠ 0) (h : SignRP T η) (h' : SignRP T η') : 0 < η * η' := by
+  obtain ⟨x, hx⟩ := exists_quad_ne_zero hT h0
+  exact sign_unique T hx hη hη' h h'
 
 end ToE.ReflectionSign

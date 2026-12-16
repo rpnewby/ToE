@@ -7,3 +7,7 @@
 'ToE.ReflectionSign.no_sign_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ReflectionSign.eigen_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.ReflectionSign.vacuum_fixes_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionSign.zero_signRP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionSign.sign_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionSign.exists_quad_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReflectionSign.sign_unique_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

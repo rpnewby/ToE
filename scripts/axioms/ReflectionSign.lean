@@ -8,3 +8,7 @@ import ReflectionSign
 #print axioms ToE.ReflectionSign.no_sign_of_mixed
 #print axioms ToE.ReflectionSign.eigen_sign
 #print axioms ToE.ReflectionSign.vacuum_fixes_sign
+#print axioms ToE.ReflectionSign.zero_signRP
+#print axioms ToE.ReflectionSign.sign_unique
+#print axioms ToE.ReflectionSign.exists_quad_ne_zero
+#print axioms ToE.ReflectionSign.sign_unique_of_ne_zero
