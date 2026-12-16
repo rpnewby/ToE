@@ -1,0 +1,174 @@
+{
+ "schema": "TOE.CHEM.C06.RESULT.v1",
+ "basis": "cc-pvtz",
+ "method": "CCSD(T), frozen core",
+ "versions": {
+  "pyscf": "2.8.0",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "python": "3.14.7"
+ },
+ "H2O": {
+  "runs": [
+   {
+    "start": {
+     "r1_A": 0.85,
+     "r2_A": 0.87,
+     "theta_deg": 70.0
+    },
+    "converged": true,
+    "iterations": 8,
+    "energy_hartree": -76.33221651963673,
+    "r1_A": 0.9594263011088836,
+    "r2_A": 0.9594275745461435,
+    "angle_deg": 103.58221789578984,
+    "grad_norm": 1.9797197127794056e-06
+   },
+   {
+    "start": {
+     "r1_A": 0.85,
+     "r2_A": 0.87,
+     "theta_deg": 100.0
+    },
+    "converged": true,
+    "iterations": 7,
+    "energy_hartree": -76.33221651928235,
+    "r1_A": 0.9594232322384548,
+    "r2_A": 0.9594150740178863,
+    "angle_deg": 103.58556082359782,
+    "grad_norm": 2.217127968911569e-05
+   },
+   {
+    "start": {
+     "r1_A": 0.85,
+     "r2_A": 0.87,
+     "theta_deg": 130.0
+    },
+    "converged": true,
+    "iterations": 7,
+    "energy_hartree": -76.33221651957574,
+    "r1_A": 0.9594270876581009,
+    "r2_A": 0.959428751823994,
+    "angle_deg": 103.58370132404876,
+    "grad_norm": 6.7044608062116975e-06
+   },
+   {
+    "start": {
+     "r1_A": 0.85,
+     "r2_A": 0.87,
+     "theta_deg": 160.0
+    },
+    "converged": true,
+    "iterations": 9,
+    "energy_hartree": -76.33221651959605,
+    "r1_A": 0.9594290137389986,
+    "r2_A": 0.9594302985593712,
+    "angle_deg": 103.58136813906894,
+    "grad_norm": 5.843592228948888e-06
+   },
+   {
+    "start": {
+     "r1_A": 0.85,
+     "r2_A": 0.87,
+     "theta_deg": 175.0
+    },
+    "converged": true,
+    "iterations": 11,
+    "energy_hartree": -76.3322165190886,
+    "r1_A": 0.95942781493437,
+    "r2_A": 0.9594256534772952,
+    "angle_deg": 103.58194757483109,
+    "grad_norm": 3.5802656477075883e-06
+   },
+   {
+    "start": {
+     "r1_A": 1.1,
+     "r2_A": 1.12,
+     "theta_deg": 70.0
+    },
+    "converged": true,
+    "iterations": 9,
+    "energy_hartree": -76.33221651959634,
+    "r1_A": 0.9594276609170282,
+    "r2_A": 0.9594190216748743,
+    "angle_deg": 103.58241054789876,
+    "grad_norm": 1.613535412477248e-05
+   },
+   {
+    "start": {
+     "r1_A": 1.1,
+     "r2_A": 1.12,
+     "theta_deg": 100.0
+    },
+    "converged": true,
+    "iterations": 10,
+    "energy_hartree": -76.33221651907154,
+    "r1_A": 0.9594256807474664,
+    "r2_A": 0.9594265359872294,
+    "angle_deg": 103.58223330090767,
+    "grad_norm": 3.686977242095648e-06
+   },
+   {
+    "start": {
+     "r1_A": 1.1,
+     "r2_A": 1.12,
+     "theta_deg": 130.0
+    },
+    "converged": true,
+    "iterations": 9,
+    "energy_hartree": -76.33221651958482,
+    "r1_A": 0.9594320287125427,
+    "r2_A": 0.9594232987249076,
+    "angle_deg": 103.58268890417486,
+    "grad_norm": 1.21690070031128e-05
+   },
+   {
+    "start": {
+     "r1_A": 1.1,
+     "r2_A": 1.12,
+     "theta_deg": 160.0
+    },
+    "converged": true,
+    "iterations": 10,
+    "energy_hartree": -76.33221651959953,
+    "r1_A": 0.9594310941342836,
+    "r2_A": 0.9594302229469415,
+    "angle_deg": 103.58209195309276,
+    "grad_norm": 9.140106122797125e-06
+   },
+   {
+    "start": {
+     "r1_A": 1.1,
+     "r2_A": 1.12,
+     "theta_deg": 175.0
+    },
+    "converged": true,
+    "iterations": 14,
+    "energy_hartree": -76.33221651951025,
+    "r1_A": 0.9594300638875042,
+    "r2_A": 0.9594365692414686,
+    "angle_deg": 103.5811003669541,
+    "grad_norm": 1.7431391536743412e-05
+   }
+  ],
+  "lowest": {
+   "start": {
+    "r1_A": 0.85,
+    "r2_A": 0.87,
+    "theta_deg": 70.0
+   },
+   "converged": true,
+   "iterations": 8,
+   "energy_hartree": -76.33221651963673,
+   "r1_A": 0.9594263011088836,
+   "r2_A": 0.9594275745461435,
+   "angle_deg": 103.58221789578984,
+   "grad_norm": 1.9797197127794056e-06,
+   "hessian_eigenvalues": [
+    0.16198951620350144,
+    1.927453812334341,
+    1.967180752527635
+   ]
+  }
+ }
+}
