@@ -37,6 +37,9 @@ HE2_GRID = ([round(4.0 + 0.25 * i, 2) for i in range(4)]           # 4.00 .. 4.7
             + [round(6.75 + 0.25 * i, 2) for i in range(14)]       # 6.75 .. 10.0
             + [round(10.5 + 0.5 * i, 1) for i in range(8)])        # 10.5 .. 14.0
 H2_LIMIT_R = 100.0              # bohr
+# RHF at H2_LIMIT_R from the default guess does not converge; it is reached by continuation,
+# each step starting from the previous density, and must be stable (C04 amendment 3).
+H2_CONTINUATION = (14.0, 20.0, 30.0, 50.0, 70.0)
 HE2_TAIL_FIT = (9.0, 14.0)      # fit -C6/R^6 - C8/R^8 on this range; used beyond the grid
 
 # Nuclear-motion grid, bohr. Second-order finite differences: on an H2-like Morse curve the
@@ -116,19 +119,39 @@ def checked(value, converged, what):
     return value
 
 
-def h2_energy(rb, basis):
-    """(SCF, correlated) energies of H2 at R = rb bohr: RHF reference, then CISD on its orbitals,
-    which for two electrons is the full configuration interaction within the basis (C04
-    amendment 1)."""
-    from pyscf import gto, scf, ci
+def h2_scf(rb, basis, dm0=None, require_stable=False):
+    """Converged RHF for H2 at R = rb bohr, optionally from the density dm0."""
+    from pyscf import gto, scf
     mol = gto.M(atom=f"H 0 0 0; H 0 0 {rb}", unit="Bohr", basis=basis, verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = SCF_TOL
-    e_scf = checked(mf.kernel(), mf.converged, f"H2 RHF R={rb} {basis}")
+    mf.max_cycle = 300
+    checked(mf.kernel(dm0), mf.converged, f"H2 RHF R={rb} {basis}")
+    if require_stable:
+        _, _, stable, _ = mf.stability(return_status=True)
+        if not stable:
+            raise RuntimeError(f"H2 RHF R={rb} {basis}: converged to an unstable solution")
+    return mf
+
+
+def h2_energy(rb, basis, dm0=None, require_stable=False):
+    """(SCF, correlated) energies of H2 at R = rb bohr: RHF reference, then CISD on its orbitals,
+    which for two electrons is the full configuration interaction within the basis (C04
+    amendment 1)."""
+    from pyscf import ci
+    mf = h2_scf(rb, basis, dm0, require_stable)
     c = ci.CISD(mf)
     c.conv_tol = 1e-12
     c.kernel()
-    return e_scf, checked(c.e_tot, c.converged, f"H2 CISD R={rb} {basis}")
+    return float(mf.e_tot), checked(c.e_tot, c.converged, f"H2 CISD R={rb} {basis}")
+
+
+def h2_limit_energy(basis):
+    """h2_energy at H2_LIMIT_R, with RHF reached by stable continuation (amendment 3)."""
+    dm = None
+    for rb in H2_CONTINUATION:
+        dm = h2_scf(rb, basis, dm, require_stable=True).make_rdm1()
+    return h2_energy(H2_LIMIT_R, basis, dm, require_stable=True)
 
 
 def he_ccsdt(atoms, basis):
@@ -155,7 +178,7 @@ def cbs(values_by_basis):
 def run_h2(log):
     # Dissociation limit: the same protocol at H2_LIMIT_R (FCI is size-consistent, so this is the
     # protocol's own R -> infinity value, consistent with the curve).
-    limit = cbs({b: h2_energy(H2_LIMIT_R, b) for b in BASES})
+    limit = cbs({b: h2_limit_energy(b) for b in BASES})
     points = []
     for rb in H2_GRID:
         per = {b: h2_energy(rb, b) for b in BASES}
