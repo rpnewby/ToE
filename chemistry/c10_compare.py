@@ -28,7 +28,9 @@ def unavailable(why):
 def compare(res, ref):
     c = {}
     s1, s3 = res.get("stage1", {}), res.get("stage3")
-    if set(s1) != set(SPECIES) or not s3:
+    if (set(s1) != set(SPECIES) or not s3
+            or not s3.get("h2", {}).get("wavenumbers")
+            or not s3.get("saddle", {}).get("wavenumbers_HHH")):
         c["1_stationary_points"] = unavailable("stage 1 or stage 3 incomplete")
     else:
         mins = {n: {"converged": s1[n]["converged"], "n_modes": len(s1[n]["wavenumbers"]),
