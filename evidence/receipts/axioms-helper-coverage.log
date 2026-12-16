@@ -195,3 +195,6 @@
 'ToE.TraceNormalisation.perm_invariant_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.TraceNormalisation.perm_invariant_traceless' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.TraceNormalisation.even_sector_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DegenerateGenerator.twoVal_dynamical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.DegenerateGenerator.twoVal_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ParitySector.parity_apply' depends on axioms: [propext, Quot.sound]
