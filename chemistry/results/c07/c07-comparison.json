@@ -1,0 +1,82 @@
+{
+ "schema": "TOE.CHEM.C07.COMPARISON.v1",
+ "criteria": {
+  "NH3_1_agreement": {
+   "n_runs": 8,
+   "spread_r_A": 2.8005261935470926e-05,
+   "spread_angle_deg": 0.014282956647349465,
+   "spread_E_h": 4.667946029712766e-09,
+   "pass": true
+  },
+  "NH3_2_minimum": {
+   "eigenvalues": [
+    0.11735504062608074,
+    0.14402539215658652,
+    0.1440270533136046,
+    0.6153561003280887,
+    1.0648800732778927,
+    1.0649097122542142
+   ],
+   "pass": true
+  },
+  "NH3_3_symmetry": {
+   "spread_r_A": 4.275591871882867e-06,
+   "spread_angle_deg": 0.0017971214157483928,
+   "pyramid_height_A": 0.3920690296540579,
+   "pass": true
+  },
+  "NH3_4_re": {
+   "computed_A": 1.011844353259092,
+   "reference_A": 1.012,
+   "deviation_A": -0.0001556467409080664,
+   "pass": true
+  },
+  "NH3_5_angle": {
+   "computed_deg": 105.94946162818236,
+   "reference_deg": 106.67,
+   "deviation_deg": -0.7205383718176392,
+   "pass": true
+  },
+  "NH3_6_inversion_saddle": {
+   "negative_eigenvalues": 1,
+   "barrier_hartree": 0.009869034900994222,
+   "pass": true
+  },
+  "CH4_1_agreement": {
+   "n_runs": 8,
+   "spread_r_A": 4.5372441963120735e-05,
+   "spread_angle_deg": 0.01780284435308488,
+   "spread_E_h": 1.5798207186890068e-08,
+   "pass": true
+  },
+  "CH4_2_minimum": {
+   "eigenvalues": [
+    0.0953514084525349,
+    0.09535373721179798,
+    0.11953457237133966,
+    0.11953562241848385,
+    0.11953696398100078,
+    0.35497280292442446,
+    0.8407877232608112,
+    0.8407979085931218,
+    0.8408407433477798
+   ],
+   "pass": true
+  },
+  "CH4_3_symmetry": {
+   "spread_r_A": 4.575500614834027e-06,
+   "spread_angle_deg": 0.006610564705198385,
+   "max_dev_from_tetrahedral_deg": 0.00412203046847992,
+   "pass": true
+  },
+  "CH4_4_re": {
+   "computed_A": 1.087701424983396,
+   "reference_A": 1.087,
+   "deviation_A": 0.0007014249833960928,
+   "pass": true
+  }
+ },
+ "missing": [],
+ "complete": true,
+ "all_pass": true
+}
