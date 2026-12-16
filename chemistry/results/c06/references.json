@@ -1,0 +1,14 @@
+{
+ "schema": "TOE.CHEM.C06.REF.v1",
+ "ingested": "2026-12-16, after the H2O run finished and before any CO2 geometry existed; the H2O run's output had been seen only as optimiser log lines",
+ "source": "NIST CCCBDB Release 22 (May 2022), 'Listing of experimental geometry data'",
+ "H2O_re_A": {"value": 0.958, "label_on_page": "re", "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185",
+   "citation": "A. R. Hoy and P. R. Bunker, J. Mol. Spectrosc. 74, 1-8 (1979), doi:10.1016/0022-2852(79)90019-5",
+   "note": "listed to three decimals; the page's Cartesian coordinates give 0.9578 A. The comparison uses the listed 0.958."},
+ "H2O_angle_deg": {"value": 104.4776, "label_on_page": "equilibrium", "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185",
+   "citation": "Hoy and Bunker 1979 (as above)"},
+ "CO2_re_A": {"value": 1.162, "label_on_page": "none (Comment column empty)", "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=124389",
+   "citation": "G. Herzberg, Electronic spectra and electronic structure of polyatomic molecules, Van Nostrand (1966)",
+   "note": "Not established as an equilibrium value. The listed length equals the one implied by the page's B = 0.39021 cm-1 for linear 16O12C16O (I = 2 m_O r^2 gives 1.16210 A); the page does not say whether that B is B_e or B_0. No other value is adopted. Criterion 3 for CO2 is evaluated against this value and the caveat is reported with it."},
+ "CO2_angle_deg": {"value": 180, "label_on_page": "none; fixed by D-infinity-h symmetry", "citation": "Herzberg 1966"}
+}

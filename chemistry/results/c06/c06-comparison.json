@@ -1,0 +1,63 @@
+{
+ "schema": "TOE.CHEM.C06.COMPARISON.v1",
+ "criteria": {
+  "H2O_1_agreement": {
+   "all_converged": true,
+   "n_runs": 10,
+   "spread_r_A": 2.1495223582301826e-05,
+   "spread_angle_deg": 0.004460456643712973,
+   "pass": true
+  },
+  "H2O_2_minimum": {
+   "hessian_eigenvalues": [
+    0.16198951620350144,
+    1.927453812334341,
+    1.967180752527635
+   ],
+   "pass": true
+  },
+  "H2O_3_re": {
+   "computed_A": 0.9594269378275135,
+   "reference_A": 0.958,
+   "deviation_A": 0.0014269378275135747,
+   "tolerance_A": 0.005,
+   "pass": true
+  },
+  "H2O_4_angle": {
+   "computed_deg": 103.58221789578984,
+   "reference_deg": 104.4776,
+   "deviation_deg": -0.8953821042101566,
+   "tolerance_deg": 1.0,
+   "pass": true
+  },
+  "CO2_1_agreement": {
+   "all_converged": false,
+   "pass": false,
+   "n_runs": 8,
+   "n_converged": 7
+  },
+  "CO2_2_minimum": {
+   "hessian_eigenvalues": [
+    0.1748478870099648,
+    3.3883287139513283,
+    3.9183489027741603
+   ],
+   "pass": true
+  },
+  "CO2_3_re": {
+   "computed_A": 1.1662879617367605,
+   "reference_A": 1.162,
+   "deviation_A": 0.004287961736760604,
+   "tolerance_A": 0.005,
+   "pass": true
+  },
+  "CO2_4_linear": {
+   "computed_deg": 179.99983442293296,
+   "minimum_deg": 179.0,
+   "pass": true
+  }
+ },
+ "missing": [],
+ "complete": true,
+ "all_pass": false
+}
