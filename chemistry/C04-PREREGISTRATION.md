@@ -83,3 +83,15 @@ the run stops (`checked`). The runs started before this change (H2 from ee5acf5,
 restarted from this commit. The comparison now takes each molecule's section by name from a
 result file that may hold both, and refuses to report a comparison when no result was supplied.
 Protocol and criteria are unchanged.
+
+Amendment 3 (16 Dec 2026, before any C04 result): with amendment 2's checks the H2 run stopped
+at its first step, the limit point: RHF at R = 100 bohr from the default guess does not converge
+(aug-cc-pVQZ, E = −0.4419 Eh at the iteration limit), so the unchecked runs before amendment 2
+had used an unconverged reference there. A second-order solver converges to an unstable
+solution (−0.4978 Eh), not the RHF ground state. The limit's RHF is now reached by continuation,
+each step starting from the previous density, through R = 14, 20, 30, 50, 70 and 100 bohr, and
+must be converged and stable at every step; a test gave −0.7202837860 (aug-cc-pVQZ) and
+−0.7203901692 Eh (aug-cc-pV5Z) at R = 100, both stable. The correlated energy (CISD, which is
+full CI for two electrons) does not depend on the orbitals; the RHF solution enters only through
+the SCF/correlation split used by the extrapolation. Grid points, protocol and criteria are
+unchanged. The H2 run restarts from this commit; the He2 run (amendment 2) is unaffected.
