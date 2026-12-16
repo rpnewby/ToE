@@ -1,0 +1,45 @@
+{
+ "schema": "TOE.CHEM.C05.COMPARISON.v1",
+ "criteria": {
+  "1_polarity": {
+   "computed_H_end": {
+    "LiH": "negative",
+    "HF": "positive"
+   },
+   "reference_H_end": {
+    "LiH": "negative",
+    "HF": null
+   },
+   "pass": false
+  },
+  "2_LiH_dipole": {
+   "computed_D": 5.857075944713086,
+   "reference_D": 5.882,
+   "deviation_D": -0.024924055286914104,
+   "tolerance_D": 0.05,
+   "pass": true
+  },
+  "3_HF_dipole": {
+   "computed_D": 1.8239578534859304,
+   "reference_D": 1.82618,
+   "deviation_D": -0.0022221465140694896,
+   "tolerance_D": 0.05,
+   "pass": true
+  },
+  "4_LiH_re": {
+   "computed_A": 1.570317252229991,
+   "reference_A": 1.5957,
+   "deviation_A": -0.025382747770008818,
+   "tolerance_A": 0.005,
+   "pass": false
+  },
+  "5_HF_re": {
+   "computed_A": 0.9166727737008478,
+   "reference_A": 0.916808,
+   "deviation_A": -0.0001352262991521913,
+   "tolerance_A": 0.005,
+   "pass": true
+  }
+ },
+ "all_pass": false
+}
