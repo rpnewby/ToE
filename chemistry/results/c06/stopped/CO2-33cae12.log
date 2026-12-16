@@ -1,0 +1,66 @@
+CO2 start r1=1.05 r2=1.07 theta=110.0
+CCSD(T) correction = -0.0285877690681857
+CCSD(T) correction = -0.0286156979404904
+CCSD(T) correction = -0.028559744392609
+CCSD(T) correction = -0.0286109273596539
+CCSD(T) correction = -0.0285645186831675
+CCSD(T) correction = -0.0285658968783398
+CCSD(T) correction = -0.0286097635566178
+Traceback (most recent call last):
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 158, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 153, in main
+    res[name] = run(name, lambda s: print(s, flush=True))
+                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 128, in run
+    res = optimise(f, q0, log)
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 112, in optimise
+    res = minimize(f, np.asarray(q0, float), jac=lambda q: gradient(f, q), method="BFGS",
+                   options={"gtol": GTOL, "maxiter": MAXITER})
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_minimize.py", line 779, in minimize
+    res = _minimize_bfgs(fun, x0, args, jac, callback, **options)
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_optimize.py", line 1443, in _minimize_bfgs
+    _line_search_wolfe12(f, myfprime, xk, pk, gfk,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         old_fval, old_old_fval, amin=1e-100,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         amax=1e100, c1=c1, c2=c2)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_optimize.py", line 1172, in _line_search_wolfe12
+    ret = line_search_wolfe1(f, fprime, xk, pk, gfk,
+                             old_fval, old_old_fval,
+                             **kwargs)
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_linesearch.py", line 93, in line_search_wolfe1
+    stp, fval, old_fval = scalar_search_wolfe1(
+                          ~~~~~~~~~~~~~~~~~~~~^
+            phi, derphi, old_fval, old_old_fval, derphi0,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            c1=c1, c2=c2, amax=amax, amin=amin, xtol=xtol)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_linesearch.py", line 170, in scalar_search_wolfe1
+    stp, phi1, phi0, task = dcsrch(
+                            ~~~~~~^
+        alpha1, phi0=phi0, derphi0=derphi0, maxiter=maxiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_dcsrch.py", line 255, in __call__
+    phi1 = self.phi(stp)
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_linesearch.py", line 84, in phi
+    return f(xk + s*pk, *args)
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py", line 394, in fun
+    self._update_fun()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/optimize/_differentiable_functions.py", line 362, in _update_fun
+    fx = self._wrapped_fun(self.x)
+  File "/home/robn/.venvs/toe-chem/lib/python3.14/site-packages/scipy/_lib/_util.py", line 603, in __call__
+    fx = self.f(np.copy(x), *self.args)
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 124, in <lambda>
+    f = lambda q: energy(name, q)
+                  ~~~~~~^^^^^^^^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 74, in energy
+    e_ccsd = checked(mycc.e_tot, mycc.converged, f"{name} CCSD {q}")
+  File "/mnt/d/Writing/Physics Book/ToE-g10c6/chemistry/c06.py", line 45, in checked
+    raise RuntimeError(f"{what}: not converged or not finite ({value})")
+RuntimeError: CO2 CCSD [1.75236246 1.69137362 2.29493791]: not converged or not finite (-187.87281331892433)
