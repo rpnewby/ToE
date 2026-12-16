@@ -1,0 +1,7 @@
+'ToE.CompositeExchange.anticomm_prod' depends on axioms: [propext]
+'ToE.CompositeExchange.exchange_sign' depends on axioms: [propext]
+'ToE.CompositeExchange.identical_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CompositeExchange.proton_fermion' depends on axioms: [propext, Quot.sound]
+'ToE.CompositeExchange.hydrogen_boson' depends on axioms: [propext, Quot.sound]
+'ToE.CompositeExchange.helium4_boson' depends on axioms: [propext, Quot.sound]
+'ToE.CompositeExchange.helium3_fermion' depends on axioms: [propext, Quot.sound]

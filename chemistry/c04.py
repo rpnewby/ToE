@@ -107,6 +107,15 @@ def curve_minimum(r, v):
 
 # ---- electronic structure (pyscf) ----
 
+def checked(value, converged, what):
+    """A solver energy, accepted only if the solver converged and the value is finite; otherwise
+    the run stops, so no failed point can enter a curve (C04 amendment 2)."""
+    value = float(value)
+    if not converged or not math.isfinite(value):
+        raise RuntimeError(f"{what}: not converged or not finite ({value})")
+    return value
+
+
 def h2_energy(rb, basis):
     """(SCF, correlated) energies of H2 at R = rb bohr: RHF reference, then CISD on its orbitals,
     which for two electrons is the full configuration interaction within the basis (C04
@@ -115,13 +124,11 @@ def h2_energy(rb, basis):
     mol = gto.M(atom=f"H 0 0 0; H 0 0 {rb}", unit="Bohr", basis=basis, verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = SCF_TOL
-    e_scf = float(mf.kernel())
+    e_scf = checked(mf.kernel(), mf.converged, f"H2 RHF R={rb} {basis}")
     c = ci.CISD(mf)
     c.conv_tol = 1e-12
     c.kernel()
-    if not c.converged:
-        raise RuntimeError(f"H2 CISD not converged at R={rb} ({basis})")
-    return e_scf, float(c.e_tot)
+    return e_scf, checked(c.e_tot, c.converged, f"H2 CISD R={rb} {basis}")
 
 
 def he_ccsdt(atoms, basis):
@@ -130,11 +137,11 @@ def he_ccsdt(atoms, basis):
     mol = gto.M(atom=atoms, unit="Bohr", basis=basis, verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = SCF_TOL
-    e_scf = float(mf.kernel())
+    e_scf = checked(mf.kernel(), mf.converged, f"RHF {atoms} {basis}")
     mycc = cc.CCSD(mf)
     mycc.conv_tol = 1e-10
-    e_ccsd = float(mycc.kernel()[0])
-    e_t = float(mycc.ccsd_t())
+    e_ccsd = checked(mycc.kernel()[0], mycc.converged, f"CCSD {atoms} {basis}")
+    e_t = checked(mycc.ccsd_t(), True, f"(T) {atoms} {basis}")
     return e_scf, e_scf + e_ccsd + e_t
 
 
