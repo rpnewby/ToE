@@ -1,0 +1,6 @@
+commit 22962f4 started 2026-12-16T01:11:31+00:00
+H2: commit ee5acf5 (amendment 1) started 2026-12-16T01:58:15+00:00; the first H2 process (22962f4, FCI) was stopped before producing any point
+H2: commit ee5acf5 (amendment 1) started 2026-12-16T02:08:09+00:00 as systemd unit c04-h2; the first H2 process (22962f4, FCI) was stopped before producing any point; a setsid relaunch at 01:58 died with its launching session before starting
+finished 2026-12-16T04:29:13+00:00
+Both runs stopped 2026-12-16T04:29:15+00:00 for amendment 2 (no convergence check); restarted from commit b28f197 as units c04-h2 and c04-he2
+H2: the b28f197 run stopped at the limit (RHF at R=100 not converged); restarted from commit e175c8a (amendment 3) 2026-12-16T06:10:20+00:00 as unit c04-h2

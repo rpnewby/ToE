@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/mnt/d/Writing/Physics Book/ToE-g10c4/chemistry/c04.py", line 226, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c4/chemistry/c04.py", line 219, in main
+    result["H2"] = run_h2(log)
+                   ~~~~~~^^^^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c4/chemistry/c04.py", line 158, in run_h2
+    limit = cbs({b: h2_energy(H2_LIMIT_R, b) for b in BASES})
+                    ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/mnt/d/Writing/Physics Book/ToE-g10c4/chemistry/c04.py", line 127, in h2_energy
+    e_scf = checked(mf.kernel(), mf.converged, f"H2 RHF R={rb} {basis}")
+  File "/mnt/d/Writing/Physics Book/ToE-g10c4/chemistry/c04.py", line 115, in checked
+    raise RuntimeError(f"{what}: not converged or not finite ({value})")
+RuntimeError: H2 RHF R=100.0 aug-cc-pvqz: not converged or not finite (-0.44187341241410794)

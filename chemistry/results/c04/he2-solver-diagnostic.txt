@@ -1,0 +1,4 @@
+scale 1.04 depth 10.859 K levels_neV []
+scale 1.06 depth 11.068 K levels_neV []
+scale 1.08 depth 11.277 K levels_neV [-60.05810382083316]
+scale 1.10 depth 11.486 K levels_neV [-247.52139349679297]

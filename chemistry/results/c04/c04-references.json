@@ -1,0 +1,15 @@
+{
+ "schema": "TOE.CHEM.C04.REF.v1",
+ "ingested": "2026-12-16, after C04 was registered (22962f4) and while c04.py was running; never read by c04.py",
+ "H2_D0_cm": {"value": 36118.06962, "uncertainty": 0.00037, "unit": "cm^-1", "state": "para-H2, N=0",
+   "source": "Liu et al., J. Chem. Phys. 130, 174306 (2009), doi:10.1063/1.3120443",
+   "access": "value as indexed from the paper's text by web search; the paper's PDF was not reachable to the fetcher",
+   "cross_check": {"value": 36118.069734, "how": "Cheng et al., Phys. Rev. Lett. 121, 013001 (2018), arXiv:1804.11143 (read at ar5iv): D0(N=1) = 35999.582894(25) cm^-1 plus the quoted X(v=0, N=1) term 118.48684(10) cm^-1", "difference_cm": 0.000114}},
+ "H2_nu01_cm": {"value": 4161.16632, "uncertainty": 0.00018, "unit": "cm^-1",
+   "quantity": "X(v=0, J=0) to X(v=1, J=0) splitting, experiment",
+   "source": "Dickenson et al., Phys. Rev. Lett. 110, 193601 (2013), arXiv:1304.6390, Table II (read at ar5iv)"},
+ "H2_re_A": {"value": 0.74144, "uncertainty": null, "unit": "angstrom",
+   "source": "Huber and Herzberg (1979), NIST Chemistry WebBook, constants of diatomic molecules, H2 X state, https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1000"},
+ "He2_binding_neV": {"value": 151.9, "uncertainty": 13.3, "unit": "neV", "isotopologue": "4He2",
+   "source": "Zeller et al., Proc. Natl. Acad. Sci. USA 113, 14651 (2016), arXiv:1601.03247v2 abstract"}
+}
