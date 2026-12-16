@@ -1,0 +1,9 @@
+'ToE.PhysicalDistinctness.holds_iso' depends on axioms: [propext, Quot.sound]
+'ToE.PhysicalDistinctness.holds_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PhysicalDistinctness.holds_physEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PhysicalDistinctness.physEquiv_of_iso' depends on axioms: [propext, Quot.sound]
+'ToE.PhysicalDistinctness.holds_addMark' depends on axioms: [propext, Quot.sound]
+'ToE.PhysicalDistinctness.physEquiv_addMark' depends on axioms: [Quot.sound]
+'ToE.PhysicalDistinctness.not_iso_addMark' depends on axioms: [Quot.sound]
+'ToE.PhysicalDistinctness.canon_used' does not depend on any axioms
+'ToE.PhysicalDistinctness.every_class_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
