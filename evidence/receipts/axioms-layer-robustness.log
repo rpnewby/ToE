@@ -1,0 +1,10 @@
+'ToE.LayerRobustness.sufficient_restricts' depends on axioms: [propext]
+'ToE.LayerRobustness.sufficient_descends' depends on axioms: [propext]
+'ToE.LayerRobustness.robust_descends' depends on axioms: [propext]
+'ToE.LayerRobustness.robust_restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LayerRobustness.run_single' does not depend on any axioms
+'ToE.LayerRobustness.robust_of_single' does not depend on any axioms
+'ToE.LayerRobustness.not_robust_ops' depends on axioms: [propext]
+'ToE.LayerRobustness.pair_sufficient' does not depend on any axioms
+'ToE.LayerRobustness.branch_combine' depends on axioms: [propext]
+'ToE.LayerRobustness.pair_not_inherited' depends on axioms: [propext]
