@@ -57,6 +57,10 @@ def energy_gradient(name, x):
     m.kernel()
     e = checked(m.e_tot, m.converged, f"{name} CCSD")
     g = np.asarray(m.nuc_grad_method().kernel(), float).reshape(-1)
+    # Amendment 1: the gradient needs converged lambda equations, which PySCF reports
+    # separately from the CCSD energy and does not enforce.
+    if not getattr(m, "converged_lambda", False):
+        raise EnergyError(f"{name} CCSD lambda equations not converged")
     if not np.all(np.isfinite(g)):
         raise EnergyError(f"{name} gradient not finite")
     return e, g

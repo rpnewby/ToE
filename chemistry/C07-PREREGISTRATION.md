@@ -79,4 +79,15 @@ A failure on any criterion is recorded and kept; the protocol is not changed to 
 
 ## Amendments
 
-None.
+### Amendment 1 (16 December 2026, review of the registration; no C07 geometry was read)
+
+- **What was missing:** PySCF 2.8's CCSD gradient solves the lambda equations but does not reject
+  a failure to converge them. It records the status as `converged_lambda`, separately from the
+  CCSD energy's `converged`. The registered `c07.py` could therefore accept a finite gradient
+  computed from unconverged lambda amplitudes.
+- **Change:** a gradient whose lambda equations did not converge is now a failed evaluation
+  (`EnergyError`), handled like any other non-converging energy.
+- **Runs:** the runs started from the registration commit (23ed0b6) were stopped before
+  finishing, because their logs do not show whether every lambda solve converged. Their logs are
+  kept (`results/c07/stopped/`), but no geometry from them is used. Both molecules were restarted
+  from the amended commit. No criterion, start, tolerance or setting was changed.
