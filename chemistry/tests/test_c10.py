@@ -94,6 +94,16 @@ class C10Tests(unittest.TestCase):
         self.assertFalse(compare(res, ref)["1_stationary_points"]["pass"])
         self.assertFalse(compare({"stage1": s1}, ref)["2_barrier"]["pass"])
 
+    def test_compare_incomplete_stage3_checkpoint(self):
+        s1 = {n: {"converged": True, "wavenumbers": [100.0] * N_INTERNAL[n]} for n in SPECIES}
+        for failed in ("h2", "saddle"):
+            with self.subTest(failed=failed):
+                s3 = {n: {"r_A": 0.9, "converged": n != failed} for n in ("h2", "saddle")}
+                criteria = compare({"stage1": s1, "stage3": s3}, {})
+                self.assertFalse(criteria["1_stationary_points"]["pass"])
+                self.assertIn("incomplete", criteria["1_stationary_points"]["reason"])
+                self.assertTrue(all(not c["pass"] for c in criteria.values()))
+
     def test_unconverged_optimisation_stops_the_run(self):
         import c10
 
