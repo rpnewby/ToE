@@ -131,7 +131,11 @@ def run(name, log=print):
                     "converged": bool(res.success), "iterations": int(res.nit),
                     "energy_hartree": float(res.fun), "r1_A": r1, "r2_A": r2,
                     "angle_deg": bond_angle_deg(t), "grad_norm": float(np.linalg.norm(res.jac))})
-    best = min((o for o in out if o["converged"]), key=lambda o: o["energy_hartree"])
+    converged = [o for o in out if o["converged"]]
+    if not converged:
+        # Amendment 1: keep every run; the minimum checks are then unavailable and fail.
+        return {"runs": out, "lowest": None}
+    best = min(converged, key=lambda o: o["energy_hartree"])
     qb = np.array([best["r1_A"], best["r2_A"], math.radians(best["angle_deg"])])
     H = hessian(f, qb)
     best_out = dict(best)

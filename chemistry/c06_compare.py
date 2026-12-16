@@ -36,13 +36,19 @@ def compare(res, ref):
     if not any(m in res for m in ("H2O", "CO2")):
         raise ValueError("no result supplied: nothing was compared")
     c = {}
+    missing = [m for m in ("H2O", "CO2") if m not in res]
     for m in ("H2O", "CO2"):
         if m not in res:
             continue
         d = res[m]
         low = d["lowest"]
-        r = (low["r1_A"] + low["r2_A"]) / 2
         c[f"{m}_1_agreement"] = agreement(d["runs"])
+        if low is None:
+            # Amendment 1: no start converged, so criteria 2-4 are unavailable and fail.
+            for k in ("2_minimum", "3_re", "4_angle" if m == "H2O" else "4_linear"):
+                c[f"{m}_{k}"] = {"pass": False, "reason": "no start converged"}
+            continue
+        r = (low["r1_A"] + low["r2_A"]) / 2
         c[f"{m}_2_minimum"] = is_minimum(low)
         refr = ref[f"{m}_re_A"]["value"]
         c[f"{m}_3_re"] = {"computed_A": r, "reference_A": refr, "deviation_A": r - refr,
@@ -55,8 +61,10 @@ def compare(res, ref):
         else:
             c["CO2_4_linear"] = {"computed_deg": low["angle_deg"], "minimum_deg": LINEAR_MIN_DEG,
                                  "pass": low["angle_deg"] >= LINEAR_MIN_DEG}
-    return {"schema": "TOE.CHEM.C06.COMPARISON.v1", "criteria": c,
-            "all_pass": all(x["pass"] for x in c.values())}
+    # Amendment 1: C06 passes only when both molecules were compared (all eight criteria).
+    return {"schema": "TOE.CHEM.C06.COMPARISON.v1", "criteria": c, "missing": missing,
+            "complete": not missing,
+            "all_pass": not missing and all(x["pass"] for x in c.values())}
 
 
 def main():

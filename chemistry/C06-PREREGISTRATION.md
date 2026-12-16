@@ -71,4 +71,14 @@ A failure on any criterion is recorded and kept; the protocol is not changed to 
 
 ## Amendments
 
-None.
+### Amendment 1 (16 December 2026, review of the registration; no C06 result had been read)
+
+- **Incomplete comparisons:** `c06_compare.py` passed a comparison that covered only one
+  molecule. C06 now passes only when both molecules are compared and all eight criteria pass.
+  A partial comparison is reported as incomplete (`complete: false`, `missing`).
+- **No converged start:** if no start of a molecule converged, `c06.py` raised an error at the
+  choice of the lowest point and lost every run. It now keeps all runs and records no lowest
+  point. Criterion 1 then fails, and criteria 2–4 for that molecule fail as unavailable.
+- **Running jobs:** the runs already started from the registration commit keep the original
+  code. Their output is identical under the amended code unless no start converges, in which
+  case that run stops with an error and is repeated with the amended code.

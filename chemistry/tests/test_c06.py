@@ -56,9 +56,24 @@ class C06Tests(unittest.TestCase):
         res = {"CO2": {"runs": [dict(low, converged=True)], "lowest": low}}
         ref = {"CO2_re_A": {"value": 1.003}}
         out = compare(res, ref)
-        self.assertTrue(out["all_pass"])
+        self.assertFalse(out["complete"])
+        self.assertFalse(out["all_pass"])          # one molecule alone never passes C06
+        self.assertTrue(all(x["pass"] for x in out["criteria"].values()))
+        hlow = {"r1_A": 0.958, "r2_A": 0.958, "angle_deg": 104.4,
+                "hessian_eigenvalues": [0.1, 0.2, 0.5]}
+        res["H2O"] = {"runs": [dict(hlow, converged=True)], "lowest": hlow}
+        ref.update({"H2O_re_A": {"value": 0.9578}, "H2O_angle_deg": {"value": 104.48}})
+        both = compare(res, ref)
+        self.assertTrue(both["complete"] and both["all_pass"])
         with self.assertRaises(ValueError):
             compare({}, ref)
+
+    def test_no_converged_start(self):
+        runs = [{"converged": False, "r1_A": 1.0, "r2_A": 1.0, "angle_deg": 100.0}]
+        out = compare({"CO2": {"runs": runs, "lowest": None}}, {"CO2_re_A": {"value": 1.16}})
+        self.assertFalse(out["all_pass"])
+        self.assertEqual(sorted(out["criteria"]), ["CO2_1_agreement", "CO2_2_minimum",
+                                                   "CO2_3_re", "CO2_4_linear"])
 
 
 if __name__ == "__main__":
