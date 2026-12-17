@@ -1,0 +1,4 @@
+'ToE.SixNoSpace.usedEquiv_val' depends on axioms: [Classical.choice, Quot.sound]
+'ToE.SixNoSpace.perm_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixNoSpace.perm_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixNoSpace.invariant_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
