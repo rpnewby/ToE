@@ -16,7 +16,9 @@ ref=${1:-HEAD}
 
 git -C "$root" fetch -q origin
 sha=$(git -C "$root" rev-parse --verify "$ref^{commit}")
-if [ -z "$(git -C "$root" branch -r --contains "$sha")" ]; then
+# Published: on a branch of origin, or the head of a pull request (a fork's head is only there).
+if [ -z "$(git -C "$root" branch -r --contains "$sha")" ] &&
+   ! git -C "$root" ls-remote origin 'refs/pull/*/head' | grep -q "^$sha"; then
   echo "Push $sha first: the status is posted on the pushed commit." >&2
   exit 2
 fi
