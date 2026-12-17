@@ -1,0 +1,27 @@
+benzene start 0 (cc-pvdz)
+  converged=True nit=12 E=-231.5064538187
+benzene start 1 (cc-pvdz)
+  converged=True nit=12 E=-231.5064538187
+benzene start 2 (cc-pvdz)
+  converged=True nit=37 E=-231.5064538060
+benzene start 3 (cc-pvdz)
+  converged=True nit=34 E=-231.5064537977
+benzene start 4 (cc-pvdz)
+  converged=True nit=36 E=-231.5064538043
+benzene start 5 (cc-pvdz)
+  converged=True nit=38 E=-231.5064538114
+butadiene start 0 (cc-pvdz)
+  converged=True nit=53 E=-155.4697220349
+butadiene start 1 (cc-pvdz)
+  converged=True nit=69 E=-155.4697220810
+ethylene start 0 (cc-pvdz)
+  converged=True nit=27 E=-78.3153018105
+benzene Hessian (cc-pvdz)
+butadiene Hessian (cc-pvdz)
+ethylene Hessian (cc-pvdz)
+benzene (cc-pvtz)
+  converged=True nit=5 E=-231.7294802612
+butadiene (cc-pvtz)
+  converged=True nit=22 E=-155.6279112987
+ethylene (cc-pvtz)
+  converged=True nit=7 E=-78.3993063228
