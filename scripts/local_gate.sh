@@ -18,18 +18,24 @@ ref=${1:-HEAD}
 
 git -C "$root" fetch -q origin
 sha=$(git -C "$root" rev-parse --verify "$ref^{commit}")
+# The pull requests, open or closed, whose head is this commit, read from the full ref listing.
+prs=$(git -C "$root" ls-remote origin 'refs/pull/*/head' |
+  awk -v s="$sha" '$1 == s { sub("^refs/pull/", "", $2); sub("/head$", "", $2); print $2 }')
 # Published: on a branch of origin, or the head of a pull request (a fork's head is only there).
-if [ -z "$(git -C "$root" branch -r --contains "$sha")" ] &&
-   ! git -C "$root" ls-remote origin 'refs/pull/*/head' | grep "^$sha" > /dev/null; then
+if [ -z "$(git -C "$root" branch -r --contains "$sha")" ] && [ -z "$prs" ]; then
   echo "Push $sha first: the status is posted on the pushed commit." >&2
   exit 2
 fi
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 
-# Only code the owner put up for review runs on this machine: a head belonging to someone else's open pull
-# request is refused unless LOCAL_GATE_TRUST=1 says the owner has read it.
+# Only code the owner put up for review runs on this machine: a head of someone else's pull request, open or
+# closed, is refused unless LOCAL_GATE_TRUST=1 says the owner has read it. Each pull request is looked up by
+# number, so neither a closed pull request nor a long result list hides its author.
 owner=${repo%%/*}
-others=$(gh api "repos/$repo/commits/$sha/pulls" --jq "[.[] | select(.state == \"open\" and .head.sha == \"$sha\" and .user.login != \"$owner\") | .user.login] | unique | join(\" \")")
+others=$(for n in $prs; do
+  gh api "repos/$repo/pulls/$n" --jq "select(.user.login != \"$owner\") | .user.login"
+done | sort -u | tr '\n' ' ')
+others=${others% }
 if [ -n "$others" ] && [ "${LOCAL_GATE_TRUST:-}" != 1 ]; then
   echo "Refusing to run: $sha heads a pull request opened by $others, not $owner. Read it, then rerun with LOCAL_GATE_TRUST=1." >&2
   exit 3
