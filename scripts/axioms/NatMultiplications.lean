@@ -12,3 +12,5 @@ import NatMultiplications
 #print axioms ToE.NatMultiplications.zero_two_robust
 #print axioms ToE.NatMultiplications.zero_two_not_cyclic
 #print axioms ToE.NatMultiplications.cyclic_not_necessary
+#print axioms ToE.NatMultiplications.no_finite_of_support
+#print axioms ToE.NatMultiplications.finite_robust_same_support

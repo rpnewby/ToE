@@ -11,3 +11,5 @@
 'ToE.NatMultiplications.zero_two_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.NatMultiplications.zero_two_not_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ToE.NatMultiplications.cyclic_not_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatMultiplications.no_finite_of_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatMultiplications.finite_robust_same_support' depends on axioms: [propext, Classical.choice, Quot.sound]

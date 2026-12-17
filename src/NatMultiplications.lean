@@ -23,9 +23,14 @@ multiplications `z ↦ z * k`.
   is not necessary. Multiplications by 0 and 2 generate a monoid that is not cyclic, yet the
   pair is robust: every reached multiplier is 0 or a power of 2.
 
-Classification for G11 on multiplications of ℕ: an exact robustness criterion and two
-classified examples. The translation pattern "finite exactly when cyclic" fails, and zero is
-the reason. An exact characterisation of finiteness for multiplications remains open.
+* `no_finite_of_support`, `finite_robust_same_support`: a necessary condition. If a finite family
+  is robust, every reached multiplier above 1 has the same prime factors as every positive reached
+  multiplier. This covers 2 and 3 and every case with mismatched prime factors.
+
+Classification for G11 on multiplications of ℕ: an exact robustness criterion, a necessary
+condition for finiteness (one prime support), and two classified examples. The translation
+pattern "finite exactly when cyclic" fails, and zero is the reason. Open: whether, without zero and with one prime support, finite robust presentations
+need a cyclic monoid.
 -/
 
 namespace ToE.NatMultiplications
@@ -248,5 +253,54 @@ theorem cyclic_not_necessary :
     Robust.{u} (mulN ![0, 2]) ∧
       ∀ c, Submonoid.closure (Set.range (![0, 2] : Fin 2 → ℕ)) ≠ Submonoid.closure {c} :=
   ⟨zero_two_robust, fun c => by rw [range_zero_two]; exact zero_two_not_cyclic c⟩
+
+/-! ## A necessary condition: one prime support -/
+
+/-- **Different prime supports exclude a finite robust family.** If a positive reached multiplier
+`a` has a prime factor `p` that a reached multiplier `b > 1` lacks, no finite multiplication
+family with those multipliers is robust. Each `a * b ^ N` is `m ^ k` for a member `m`; the
+exponent of `p` bounds `k`, and distinct `N` need distinct pairs `(m, k)`. -/
+theorem no_finite_of_support {κ : Type*} [Finite κ] (s' : κ → ℕ) (hR : Robust.{u} (mulN s'))
+    {a b : ℕ} (ha : a ∈ Submonoid.closure (Set.range s'))
+    (hb : b ∈ Submonoid.closure (Set.range s')) (ha0 : 0 < a) (hb1 : 1 < b)
+    {p : ℕ} (hp : p.Prime) (hpa : p ∣ a) (hpb : ¬ p ∣ b) : False := by
+  have hall := (robust_iff_mul s').1 hR
+  have hmem : ∀ N : ℕ, a * b ^ N ∈ Submonoid.closure (Set.range s') := fun N =>
+    Submonoid.mul_mem _ ha (Submonoid.pow_mem _ hb N)
+  choose i k hk using fun N => hall _ (hmem N)
+  have hva : 0 < a.factorization p := hp.factorization_pos_of_dvd ha0.ne' hpa
+  have hbN : ∀ N, (b ^ N).factorization p = 0 := fun N => by
+    rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
+      Nat.factorization_eq_zero_of_not_dvd hpb, mul_zero]
+  have hkle : ∀ N, k N ≤ a.factorization p := fun N => by
+    have hf := congrArg (fun m => Nat.factorization m p) (hk N)
+    simp only [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul] at hf
+    rw [Nat.factorization_mul ha0.ne' (pow_ne_zero N (by omega)), Finsupp.add_apply, hbN,
+      add_zero] at hf
+    have hpos : 0 < (s' (i N)).factorization p := by
+      rcases Nat.eq_zero_or_pos ((s' (i N)).factorization p) with h0 | h0
+      · rw [h0, mul_zero] at hf; omega
+      · exact h0
+    calc k N = k N * 1 := (mul_one _).symm
+      _ ≤ k N * (s' (i N)).factorization p := Nat.mul_le_mul_left _ hpos
+      _ = a.factorization p := hf.symm
+  let f : ℕ → κ × Fin (a.factorization p + 1) := fun N => (i N, ⟨k N, by have := hkle N; omega⟩)
+  have hinj : Injective f := fun N₁ N₂ h => by
+    simp only [f, Prod.mk.injEq, Fin.mk.injEq] at h
+    have e : a * b ^ N₁ = a * b ^ N₂ := by rw [hk N₁, hk N₂, h.1, h.2]
+    exact Nat.pow_right_injective hb1 (Nat.eq_of_mul_eq_mul_left ha0 e)
+  exact not_injective_infinite_finite f hinj
+
+/-- **A finite robust presentation forces one prime support.** If some family with the reach of
+`mulN s` and finitely many operations is robust, then every prime factor of a positive reached
+multiplier divides every reached multiplier above 1. -/
+theorem finite_robust_same_support {ι : Type*} (s : ι → ℕ) {κ : Type*} [Finite κ]
+    (G : κ → ℕ → ℕ) (hG : Set.range (run G) = Set.range (run (mulN s))) (hR : Robust.{u} G)
+    {a b : ℕ} (ha : a ∈ Submonoid.closure (Set.range s))
+    (hb : b ∈ Submonoid.closure (Set.range s)) (ha0 : 0 < a) (hb1 : 1 < b)
+    {p : ℕ} (hp : p.Prime) (hpa : p ∣ a) : p ∣ b := by
+  obtain ⟨s', rfl, hs'⟩ := presentation_mul s G hG
+  by_contra hpb
+  exact no_finite_of_support s' hR (hs' ▸ ha) (hs' ▸ hb) ha0 hb1 hp hpa hpb
 
 end ToE.NatMultiplications
