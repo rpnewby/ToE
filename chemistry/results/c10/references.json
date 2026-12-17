@@ -1,0 +1,31 @@
+{
+  "schema": "TOE.CHEM.C10.REF.v1",
+  "note": "Ingested after the C10 run finished; never read by c10.py.",
+  "dH298_kJmol": {
+    "R1": -91.074,
+    "R2": -41.157,
+    "R3": 205.776,
+    "R4": -802.573,
+    "R5": -483.596
+  },
+  "dH298_uncertainty_kJmol_uncorrelated": {
+    "R1": 0.058,
+    "R2": 0.037,
+    "R3": 0.054,
+    "R4": 0.063,
+    "R5": 0.044
+  },
+  "dH298_source": "Active Thermochemical Tables, version 1.228 (https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php): DfH(298.15 K) in kJ/mol, H2 0, N2 0, O2 0 (exact), CH4 -74.500 +- 0.042, CO2 -393.477 +- 0.015, H2O -241.798 +- 0.022, NH3 -45.537 +- 0.029, CO -110.522 +- 0.025. Reaction uncertainties combine species uncertainties in quadrature, ignoring ATcT covariances.",
+  "barrier_kJmol": 40.166,
+  "barrier_source": "Peterson, Woon and Dunning, J. Chem. Phys. 100, 7410 (1994): CBS-extrapolated classical barrier 9.60 +- 0.02 kcal/mol (OSTI 5041227 abstract), times 4.184 kJ/kcal",
+  "saddle_r_A": 0.92977,
+  "saddle_source": "R = 1.757 a0 (x 0.529177 A/a0 = 0.92977 A), the collinear symmetric saddle. Not read from Peterson, Woon and Dunning (1994): neither its abstract nor any reachable page states the geometry, and the full text is behind a bot challenge. The value is the one Mielke, Schwenke and Peterson state for the H3 saddle in their complete-CI Born-Oppenheimer diagonal correction benchmark, which attributes it to Woon and Dunning, J. Chem. Phys. 100, 2975 (1994), as reported by a search index; that page was also behind a bot challenge. Secondary provenance, disclosed in results/c10/README.md.",
+  "rate_D_H2": {
+    "A_cm3_s": 3.76e-10,
+    "Ea_over_R_K": 4985,
+    "A_uncertainty": 3.1e-11,
+    "Ea_over_R_uncertainty_K": 80,
+    "stated_accuracy": "+-28% over 655-1979 K"
+  },
+  "rate_source": "Michael and Fisher, J. Phys. Chem. 94 (1990), doi 10.1021/j100371a022, OSTI 6902675: flash photolysis-shock tube, 655-1979 K"
+}
