@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Local gate: run this repository's check on a pushed commit on this machine and post the
+# result as the `local-gate` commit status, which `main` requires. GitHub-hosted runs are
+# manual only, so nothing here uses Actions minutes.
+#
+# Usage: scripts/local_gate.sh [ref]     (default: the current branch's head)
+# Needs: git, gh (signed in), elan. One gate runs at a time per clone.
+set -euo pipefail
+
+CHECK='./scripts/check.sh'
+CONTEXT='local-gate'
+
+root=$(git rev-parse --show-toplevel)
+gitdir=$(git -C "$root" rev-parse --absolute-git-dir)
+ref=${1:-HEAD}
+
+git -C "$root" fetch -q origin
+sha=$(git -C "$root" rev-parse --verify "$ref^{commit}")
+if [ -z "$(git -C "$root" branch -r --contains "$sha")" ]; then
+  echo "Push $sha first: the status is posted on the pushed commit." >&2
+  exit 2
+fi
+repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+
+lock="$gitdir/local-gate.lock"
+if ! mkdir "$lock" 2>/dev/null; then
+  echo "Refusing to run: another local gate is running ($(cat "$lock/info" 2>/dev/null))." >&2
+  exit 4
+fi
+echo "pid $$, $sha, started $(date -u +%FT%TZ)" > "$lock/info"
+trap 'rm -rf "$lock"' EXIT
+
+post() {
+  gh api -X POST "repos/$repo/statuses/$sha" -f state="$1" -f context="$CONTEXT" \
+    -f description="$2" > /dev/null
+}
+
+# A kept worktree inside .git, so build caches (Mathlib's .lake) survive between runs.
+work="$gitdir/local-gate/worktree"
+logs="$gitdir/local-gate/logs"
+mkdir -p "$logs"
+if [ ! -e "$work/.git" ]; then
+  git -C "$root" worktree prune
+  git -C "$root" worktree add -q --detach "$work" "$sha"
+fi
+git -C "$work" checkout -q --detach -f "$sha"
+git -C "$work" clean -q -fdx -e .lake
+log="$logs/$sha.log"
+
+post pending "Running on $(hostname)"
+start=$(date +%s)
+if (cd "$work" && $CHECK) > "$log" 2>&1; then
+  result=success; word=PASS
+else
+  result=failure; word=FAIL
+fi
+mins=$(( ($(date +%s) - start + 59) / 60 ))
+post "$result" "Local gate $word on $(hostname) in ${mins} min"
+tail -n 20 "$log"
+echo "Local gate $word for $sha (${mins} min). Full log: $log"
+[ "$result" = success ]

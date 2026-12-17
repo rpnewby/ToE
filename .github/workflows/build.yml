@@ -1,10 +1,8 @@
 name: Build and check
-# Branches are checked through their pull request; only pushes to main run here, so a branch
-# with an open pull request is not built twice.
+# Manual only: the required `local-gate` status comes from scripts/local_gate.sh, run on the
+# owner's machine, so pushes and pull requests use no Actions minutes. Start this by hand only
+# when a hosted run is wanted.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 jobs:
   build:
