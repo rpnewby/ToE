@@ -1,0 +1,5 @@
+'ToE.TranslationRobustness.run_tr' depends on axioms: [propext]
+'ToE.TranslationRobustness.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationRobustness.robust_of_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationRobustness.not_robust_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationRobustness.robust_iff_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
