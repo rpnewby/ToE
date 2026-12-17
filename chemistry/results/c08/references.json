@@ -5,8 +5,8 @@
  "D0_kjmol": {
   "value": 13.219,
   "uncertainty": 0.12,
-  "measured": "D0 = 1105 ± 10 cm^-1",
+  "measured": "D0 = 1105 Â± 10 cm^-1",
   "conversion": "1 cm^-1 = 0.01196266 kJ/mol",
-  "note": "the paper states 13.2 ± 0.12 kJ/mol; the registered criterion uses the converted value"
+  "note": "the paper states 13.2 Â± 0.12 kJ/mol; the registered criterion uses the converted value"
  }
 }
