@@ -35,15 +35,16 @@ post() {
     -f description="$2" > /dev/null
 }
 
-# A kept worktree inside .git, so build caches (Mathlib's .lake) survive between runs.
+# A kept worktree inside .git, so build caches (Mathlib's .lake) survive between runs. It is checked out
+# byte for byte (no CRLF conversion), because check.sh verifies the sources against recorded hashes.
 work="$gitdir/local-gate/worktree"
 logs="$gitdir/local-gate/logs"
 mkdir -p "$logs"
 if [ ! -e "$work/.git" ]; then
   git -C "$root" worktree prune
-  git -C "$root" worktree add -q --detach "$work" "$sha"
+  git -C "$root" -c core.autocrlf=false worktree add -q --detach "$work" "$sha"
 fi
-git -C "$work" checkout -q --detach -f "$sha"
+git -C "$work" -c core.autocrlf=false checkout -q --detach -f "$sha"
 git -C "$work" clean -q -fdx -e .lake
 log="$logs/$sha.log"
 
