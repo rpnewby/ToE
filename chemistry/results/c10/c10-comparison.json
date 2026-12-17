@@ -1,0 +1,117 @@
+{
+ "criteria": {
+  "1_stationary_points": {
+   "minima": {
+    "H2": {
+     "converged": true,
+     "n_modes": 1,
+     "lowest_cm": 4517.731687758296
+    },
+    "N2": {
+     "converged": true,
+     "n_modes": 1,
+     "lowest_cm": 2186.728119457322
+    },
+    "O2": {
+     "converged": true,
+     "n_modes": 1,
+     "lowest_cm": 1454.7457831905463
+    },
+    "CO": {
+     "converged": true,
+     "n_modes": 1,
+     "lowest_cm": 2109.676343514733
+    },
+    "CO2": {
+     "converged": true,
+     "n_modes": 4,
+     "lowest_cm": 658.97533287147
+    },
+    "H2O": {
+     "converged": true,
+     "n_modes": 3,
+     "lowest_cm": 1628.43944630424
+    },
+    "NH3": {
+     "converged": true,
+     "n_modes": 6,
+     "lowest_cm": 1037.142158508321
+    },
+    "CH4": {
+     "converged": true,
+     "n_modes": 9,
+     "lowest_cm": 1356.119035342688
+    }
+   },
+   "saddle_wavenumbers": [
+    -1509.7798554261494,
+    881.5907442087484,
+    881.5908014213013,
+    2044.2297889358704
+   ],
+   "saddle_negative_modes": 1,
+   "pass": true
+  },
+  "2_barrier": {
+   "barrier_kJmol": 39.97754023469533,
+   "delta_kJmol": -0.18845976530466402,
+   "saddle_r_A": 0.9312642772733707,
+   "delta_r_A": 0.0014942772733707033,
+   "pass": true
+  },
+  "3_reaction_enthalpies": {
+   "reactions": {
+    "R1": {
+     "computed": -95.40958427573787,
+     "delta": -4.335584275737872,
+     "pass": false
+    },
+    "R2": {
+     "computed": -38.029301181183655,
+     "delta": 3.1276988188163415,
+     "pass": true
+    },
+    "R3": {
+     "computed": 206.86838389531476,
+     "delta": 1.0923838953147538,
+     "pass": true
+    },
+    "R4": {
+     "computed": -811.3028584286803,
+     "delta": -8.729858428680359,
+     "pass": false
+    },
+    "R5": {
+     "computed": -490.0709705714253,
+     "delta": -6.474970571425274,
+     "pass": false
+    }
+   },
+   "pass": false
+  },
+  "4_rate": {
+   "temperatures": {
+    "700.0": {
+     "computed": 4.0882080928505207e-13,
+     "measured_fit": 3.0366218529384013e-13,
+     "ratio": 1.3463013476289605,
+     "pass": true
+    },
+    "1000.0": {
+     "computed": 2.506167657584678e-12,
+     "measured_fit": 2.571756538324935e-12,
+     "ratio": 0.9744964658346015,
+     "pass": true
+    },
+    "1500.0": {
+     "computed": 1.3259806044541182e-11,
+     "measured_fit": 1.3548228625797871e-11,
+     "ratio": 0.9787114176160647,
+     "pass": true
+    }
+   },
+   "pass": true
+  }
+ },
+ "passed": false
+}

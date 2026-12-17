@@ -1,0 +1,34 @@
+stage 1 H2
+  converged=True nit=2 E=-1.1650230858
+  wavenumbers [4517.7]
+stage 1 N2
+  converged=True nit=1 E=-109.3647999170
+  wavenumbers [2186.7]
+stage 1 O2
+  converged=True nit=3 E=-150.1209380306
+  wavenumbers [1454.7]
+stage 1 CO
+  converged=True nit=1 E=-113.1424111362
+  wavenumbers [2109.7]
+stage 1 CO2
+  converged=True nit=3 E=-188.3216407343
+  wavenumbers [659.0, 659.0, 1325.8, 2401.4]
+stage 1 H2O
+  converged=True nit=5 E=-76.3289924030
+  wavenumbers [1628.4, 3821.6, 3947.4]
+stage 1 NH3
+  converged=True nit=5 E=-56.4605409203
+  wavenumbers [1037.1, 1668.9, 1668.9, 3503.0, 3650.0, 3650.0]
+stage 1 CH4
+  converged=True nit=2 E=-40.4144591454
+  wavenumbers [1356.1, 1356.1, 1356.1, 1588.6, 1588.6, 3069.1, 3204.5, 3204.5, 3204.5]
+stage 2 H2 CBS -1.17442945
+stage 2 N2 CBS -109.42096757
+stage 2 O2 CBS -150.19825635
+stage 2 CO CBS -113.20528474
+stage 2 CO2 CBS -188.41587201
+stage 2 H2O CBS -76.37516631
+stage 2 NH3 CBS -56.50415051
+stage 2 CH4 CBS -40.45769562
+stage 3 r(H2)=0.74298 r(H3)=0.93126 HHH [-1509.7798554261494, 881.5907442087484, 881.5908014213013, 2044.2297889358704]
+stage 4 barrier 39.9775 kJ/mol (FCI corr -1.25e-04 Eh)
