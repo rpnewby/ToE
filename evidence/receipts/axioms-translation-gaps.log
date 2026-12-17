@@ -1,0 +1,3 @@
+'ToE.TranslationGaps.not_robust_of_two_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationGaps.connected_of_cofinite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationGaps.robust_iff_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
