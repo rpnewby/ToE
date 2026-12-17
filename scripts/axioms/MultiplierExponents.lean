@@ -1,0 +1,14 @@
+import MultiplierExponents
+#print axioms ToE.MultiplierExponents.prod_map_pow
+#print axioms ToE.MultiplierExponents.mem_closure_pow
+#print axioms ToE.MultiplierExponents.no_finite_of_independent
+#print axioms ToE.MultiplierExponents.finite_robust_parallel
+#print axioms ToE.MultiplierExponents.six_twelve_no_finite
+#print axioms ToE.MultiplierExponents.finite_robust_iff_cyclic_pow
+#print axioms ToE.MultiplierExponents.range_two_three_exp
+#print axioms ToE.MultiplierExponents.four_eight_no_finite
+#print axioms ToE.MultiplierExponents.pos_of_mem_closure
+#print axioms ToE.MultiplierExponents.factorization_prod
+#print axioms ToE.MultiplierExponents.mem_closure_factorization
+#print axioms ToE.MultiplierExponents.finite_robust_iff_cyclic_pos
+#print axioms ToE.MultiplierExponents.finite_robust_iff_pos_cyclic
