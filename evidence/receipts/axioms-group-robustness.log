@@ -1,0 +1,6 @@
+'ToE.GroupRobustness.run_rm' depends on axioms: [propext]
+'ToE.GroupRobustness.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupRobustness.iterate_rm' depends on axioms: [propext]
+'ToE.GroupRobustness.robust_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupRobustness.not_robust_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupRobustness.robust_iff_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
