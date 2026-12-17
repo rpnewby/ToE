@@ -1,0 +1,12 @@
+'ToE.PeriodicStasis.sd_one' does not depend on any axioms
+'ToE.PeriodicStasis.s_imp_sd' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.P_imp_PSd' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.periodic' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.cycle_reg' does not depend on any axioms
+'ToE.PeriodicStasis.mark_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PeriodicStasis.mark_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PeriodicStasis.cycle_PSd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PeriodicStasis.mod_succ_ne' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.cycle_not_S' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.cycle_not_P' depends on axioms: [propext, Quot.sound]
+'ToE.PeriodicStasis.PSd_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
