@@ -4,6 +4,8 @@
 # manual only, so nothing here uses Actions minutes.
 #
 # Usage: scripts/local_gate.sh [ref]     (default: the current branch's head)
+# Run main's copy, from a clone kept on main, and pass the commit to check: the gate builds that commit in its
+# own worktree. Never run the copy in a pull request's checkout, which is that pull request's code.
 # Needs: git, gh (signed in), elan. One gate runs at a time per clone.
 set -euo pipefail
 
@@ -18,7 +20,7 @@ git -C "$root" fetch -q origin
 sha=$(git -C "$root" rev-parse --verify "$ref^{commit}")
 # Published: on a branch of origin, or the head of a pull request (a fork's head is only there).
 if [ -z "$(git -C "$root" branch -r --contains "$sha")" ] &&
-   ! git -C "$root" ls-remote origin 'refs/pull/*/head' | grep -q "^$sha"; then
+   ! git -C "$root" ls-remote origin 'refs/pull/*/head' | grep "^$sha" > /dev/null; then
   echo "Push $sha first: the status is posted on the pushed commit." >&2
   exit 2
 fi
