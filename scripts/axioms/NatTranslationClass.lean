@@ -1,0 +1,6 @@
+import NatTranslationClass
+#print axioms ToE.NatTranslationClass.reach_eq_of_closure_eq
+#print axioms ToE.NatTranslationClass.presentation
+#print axioms ToE.NatTranslationClass.cyclic_of_multiples
+#print axioms ToE.NatTranslationClass.finite_robust_iff_cyclic
+#print axioms ToE.NatTranslationClass.two_three_not_cyclic
