@@ -32,10 +32,16 @@ repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 # closed, is refused unless LOCAL_GATE_TRUST=1 says the owner has read it. Each pull request is looked up by
 # number, so neither a closed pull request nor a long result list hides its author.
 owner=${repo%%/*}
-others=$(for n in $prs; do
-  gh api "repos/$repo/pulls/$n" --jq "select(.user.login != \"$owner\") | .user.login"
-done | sort -u | tr '\n' ' ')
-others=${others% }
+# A failed lookup stops the gate: it cannot show whose code the commit is.
+others=''
+for n in $prs; do
+  if ! author=$(gh api "repos/$repo/pulls/$n" --jq .user.login) || [ -z "$author" ]; then
+    echo "Refusing to run: could not look up who opened pull request $n." >&2
+    exit 3
+  fi
+  [ "$author" = "$owner" ] || others="$others $author"
+done
+others=${others# }
 if [ -n "$others" ] && [ "${LOCAL_GATE_TRUST:-}" != 1 ]; then
   echo "Refusing to run: $sha heads a pull request opened by $others, not $owner. Read it, then rerun with LOCAL_GATE_TRUST=1." >&2
   exit 3
