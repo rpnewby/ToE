@@ -1,0 +1,2 @@
+'ToE.SixNoGrading.invariant_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixNoGrading.invariant_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
