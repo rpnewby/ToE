@@ -1,0 +1,64 @@
+{
+ "schema": "TOE.CHEM.C09.COMPARISON.v1",
+ "criteria": {
+  "1_agreement": {
+   "all_converged": true,
+   "spread_E_h": 2.0967888758605113e-08,
+   "spread_cc_A": 3.071651791497487e-05,
+   "pass": true
+  },
+  "2_minimum": {
+   "smallest_eigenvalue": {
+    "benzene": 0.01425117132764519,
+    "butadiene": 0.0026725875634571474,
+    "ethylene": 0.03040662733623791
+   },
+   "tz_converged": true,
+   "pass": true
+  },
+  "3_symmetry": {
+   "spread_cc_A": 1.6543302394644854e-07,
+   "spread_ch_A": 1.8451906669270102e-13,
+   "planarity_A": 7.960061137475121e-16,
+   "max_angle_dev_deg": 7.958078640513122e-12,
+   "pass": true
+  },
+  "4_bond_lengths": {
+   "r_CC_A": 1.3936437791186018,
+   "ref_CC_A": 1.3914,
+   "dev_CC_A": 0.002243779118601852,
+   "r_CH_A": 1.0814516256087507,
+   "ref_CH_A": 1.0802,
+   "dev_CH_A": 0.001251625608750695,
+   "pass": true
+  },
+  "5a_structural_homa": {
+   "benzene": 0.9917916770442502,
+   "butadiene": 0.23994878045702328,
+   "pass": true
+  },
+  "5b_electronic_mayer": {
+   "benzene": [
+    1.3754934861024386,
+    1.3754926940390417,
+    1.375492694073395,
+    1.3754934861241321,
+    1.3754926940796217,
+    1.3754934861279473
+   ],
+   "benzene_spread": 7.920889055768043e-07,
+   "butadiene": [
+    1.8138123697416089,
+    1.0161006987032761,
+    1.813811131799916
+   ],
+   "butadiene_alternation": 0.7977110520674862,
+   "pass": true
+  },
+  "5c_energetic": {
+   "homodesmotic_kjmol": 114.64331764998391,
+   "pass": true
+  }
+ },
+ "all_pass": true
+}

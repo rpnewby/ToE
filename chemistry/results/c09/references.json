@@ -1,0 +1,13 @@
+{
+  "schema": "TOE.CHEM.C09.REF.v1",
+  "source": "Gauss and Stanton, J. Phys. Chem. A 104, 2865 (2000): semi-experimental equilibrium structure of benzene (least-squares fit)",
+  "note": "Ingested after the C09 run finished; never read by c09.py.",
+  "r_CC_A": {
+    "value": 1.3914,
+    "uncertainty": 0.001
+  },
+  "r_CH_A": {
+    "value": 1.0802,
+    "uncertainty": 0.002
+  }
+}
