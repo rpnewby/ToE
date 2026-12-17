@@ -25,7 +25,7 @@ repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 # Only code the owner put up for review runs on this machine: a head belonging to someone else's open pull
 # request is refused unless LOCAL_GATE_TRUST=1 says the owner has read it.
 owner=${repo%%/*}
-others=$(gh api "repos/$repo/commits/$sha/pulls" --jq "[.[] | select(.state == \"open\" and .user.login != \"$owner\") | .user.login] | unique | join(\" \")")
+others=$(gh api "repos/$repo/commits/$sha/pulls" --jq "[.[] | select(.state == \"open\" and .head.sha == \"$sha\" and .user.login != \"$owner\") | .user.login] | unique | join(\" \")")
 if [ -n "$others" ] && [ "${LOCAL_GATE_TRUST:-}" != 1 ]; then
   echo "Refusing to run: $sha heads a pull request opened by $others, not $owner. Read it, then rerun with LOCAL_GATE_TRUST=1." >&2
   exit 3
