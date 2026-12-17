@@ -1,0 +1,5 @@
+'ToE.NatTranslationClass.reach_eq_of_closure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatTranslationClass.presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatTranslationClass.cyclic_of_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatTranslationClass.finite_robust_iff_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NatTranslationClass.two_three_not_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
