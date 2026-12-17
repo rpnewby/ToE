@@ -1,0 +1,3 @@
+'ToE.SixNoCausalOrder.irrefl_of_asymm' does not depend on any axioms
+'ToE.SixNoCausalOrder.no_invariant_asymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SixNoCausalOrder.no_invariant_strict_order' depends on axioms: [propext, Classical.choice, Quot.sound]
