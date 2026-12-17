@@ -1,0 +1,9 @@
+'ToE.PartialCoverage.fj_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PartialCoverage.f_imp_fj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PartialCoverage.P_imp_PFj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PartialCoverage.finite_of_PFj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PartialCoverage.partialSys_reg' does not depend on any axioms
+'ToE.PartialCoverage.partialSys_PFj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.PartialCoverage.partialSys_not_F' depends on axioms: [propext]
+'ToE.PartialCoverage.partialSys_not_P' depends on axioms: [propext]
+'ToE.PartialCoverage.PFj_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
