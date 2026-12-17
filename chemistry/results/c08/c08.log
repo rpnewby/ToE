@@ -1,0 +1,54 @@
+  converged=True nit=6 E=-76.3289924026
+dimer start 0
+  converged=True nit=82 E=-152.6662400311
+dimer start 1
+  converged=True nit=100 E=-152.6662409309
+dimer start 2
+  converged=True nit=102 E=-152.6662409243
+  aug-cc-pvdz done
+CCSD(T) correction = -0.017789065304758
+CCSD(T) correction = -0.00871620058116973
+CCSD(T) correction = -0.00870384391043961
+CCSD(T) correction = -0.00869810270819497
+CCSD(T) correction = -0.00867512839797721
+  aug-cc-pvtz done
+  aug-cc-pvqz done
+CCSD(T) correction = -0.00866915448432075
+CCSD(T) correction = -0.00869810270819788
+CCSD(T) correction = -0.00867512839797741
+CCSD(T) correction = -0.0109538393587467
+CCSD(T) correction = -0.0053150069569828
+CCSD(T) correction = -0.005355218150955
+CCSD(T) correction = -0.00526076813937468
+CCSD(T) correction = -0.00524379456698898
+  aug-cc-pvdz done
+CCSD(T) correction = -0.0107024450628585
+CCSD(T) correction = -0.00529223786080131
+CCSD(T) correction = -0.00530406717304219
+CCSD(T) correction = -0.00526076813937423
+CCSD(T) correction = -0.00524379456698987
+  aug-cc-pvdz done
+CCSD(T) correction = -0.0105799973840164
+CCSD(T) correction = -0.00527867564353052
+CCSD(T) correction = -0.00527071162538211
+CCSD(T) correction = -0.00526076813937414
+CCSD(T) correction = -0.00524379456698994
+  aug-cc-pvdz done
+CCSD(T) correction = -0.0105092943209275
+CCSD(T) correction = -0.00526686866893948
+CCSD(T) correction = -0.00524851222998348
+CCSD(T) correction = -0.00526076813937444
+CCSD(T) correction = -0.00524379456698963
+  aug-cc-pvdz done
+CCSD(T) correction = -0.0104998331489419
+CCSD(T) correction = -0.00526132563713021
+CCSD(T) correction = -0.00524416080739694
+CCSD(T) correction = -0.00526076813937445
+CCSD(T) correction = -0.00524379456698925
+  aug-cc-pvdz done
+CCSD(T) correction = -0.010502393313386
+CCSD(T) correction = -0.00526078370529607
+CCSD(T) correction = -0.00524381173378621
+CCSD(T) correction = -0.00526076813937485
+CCSD(T) correction = -0.00524379456698879
+  aug-cc-pvdz done

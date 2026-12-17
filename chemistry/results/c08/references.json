@@ -1,0 +1,12 @@
+{
+ "schema": "TOE.CHEM.C08.REF.v1",
+ "ingested": "2026-12-17, after the C08 run had finished and before the comparison was run; c08.py never reads this file",
+ "source": "B. E. Rocher-Casterline, L. C. Ch'ng, A. K. Mollner and H. Reisler, Communication: Determination of the bond dissociation energy (D0) of the water dimer, (H2O)2, by velocity map imaging, J. Chem. Phys. 134, 211101 (2011)",
+ "D0_kjmol": {
+  "value": 13.219,
+  "uncertainty": 0.12,
+  "measured": "D0 = 1105 ± 10 cm^-1",
+  "conversion": "1 cm^-1 = 0.01196266 kJ/mol",
+  "note": "the paper states 13.2 ± 0.12 kJ/mol; the registered criterion uses the converted value"
+ }
+}
