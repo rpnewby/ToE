@@ -1,0 +1,7 @@
+'ToE.FiniteRobustSize.run_reachFam_mem' depends on axioms: [Quot.sound]
+'ToE.FiniteRobustSize.reach_reachFam' depends on axioms: [propext, Quot.sound]
+'ToE.FiniteRobustSize.reachFam_covered' depends on axioms: [Quot.sound]
+'ToE.FiniteRobustSize.reachFam_robust' depends on axioms: [Quot.sound]
+'ToE.FiniteRobustSize.finite_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FiniteRobustSize.card_reach_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FiniteRobustSize.finite_robust_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
