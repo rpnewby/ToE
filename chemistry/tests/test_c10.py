@@ -94,6 +94,34 @@ class C10Tests(unittest.TestCase):
         self.assertFalse(compare(res, ref)["1_stationary_points"]["pass"])
         self.assertFalse(compare({"stage1": s1}, ref)["2_barrier"]["pass"])
 
+    def test_compare_missing_reference_is_unavailable(self):
+        s1 = {n: {"converged": True, "wavenumbers": [100.0] * N_INTERNAL[n]} for n in SPECIES}
+        s3 = {"h2": {"converged": True, "wavenumbers": [4400.0], "r_A": 0.742},
+              "saddle": {"converged": True, "r_A": 0.931,
+                         "wavenumbers_HHH": [-1500.0, 900.0, 900.0, 2050.0]}}
+        res = {"stage1": s1, "stage3": s3, "stage4": {"barrier_kJmol": 40.3},
+               "derived": {"reactions": {r: {"dH298_kJmol": 10.0} for r in ("R1", "R2", "R3", "R4", "R5")},
+                           "rate_D_H2": {str(T): {"k_cm3_s": 1e-12} for T in (700.0, 1000.0, 1500.0)}}}
+        full = {"barrier_kJmol": 40.17, "saddle_r_A": 0.930,
+                "dH298_kJmol": {"R1": 10.0, "R2": 10.0, "R3": 10.0, "R4": 10.0, "R5": 10.0},
+                "rate_D_H2": {"A_cm3_s": 3.76e-10, "Ea_over_R_K": 4985.0}}
+        cases = {"2_barrier": [("saddle_r_A", None), ("barrier_kJmol", None)],
+                 "3_reaction_enthalpies": [("dH298_kJmol", {"R1": 10.0})],
+                 "4_rate": [("rate_D_H2", {"A_cm3_s": 3.76e-10})]}
+        for criterion, edits in cases.items():
+            for key, value in edits:
+                with self.subTest(criterion=criterion, key=key):
+                    ref = dict(full)
+                    if value is None:
+                        ref.pop(key)
+                    else:
+                        ref[key] = value
+                    c = compare(res, ref)
+                    self.assertFalse(c[criterion]["pass"])
+                    self.assertIn("reference", c[criterion]["reason"])
+        c = compare({"stage1": s1, "stage3": {"h2": s3["h2"]}, "stage4": {"barrier_kJmol": 40.3}}, full)
+        self.assertIn("saddle", c["2_barrier"]["reason"])
+
     def test_compare_incomplete_stage3_checkpoint(self):
         s1 = {n: {"converged": True, "wavenumbers": [100.0] * N_INTERNAL[n]} for n in SPECIES}
         for failed in ("h2", "saddle"):

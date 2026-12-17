@@ -38,7 +38,10 @@ Conditional reference calculation, `CONVENTIONAL_REFERENCE_ONLY`; C00 held. Noth
   - The comparison names Peterson, Woon and Dunning (1994) for the saddle structure. Its abstract gives the barrier but not the geometry, and the full text and every other page found were behind bot challenges, which were not bypassed.
   - The value used, R = 1.757 a₀ (0.92977 Å), is the H3 saddle geometry that a later benchmark by Mielke, Schwenke and Peterson states and attributes to Woon and Dunning, J. Chem. Phys. 100, 2975 (1994). It was seen through a search index, not read from either paper.
   - **Strict reading:** if the saddle half of criterion 2 is taken as unavailable, criterion 2 fails and C10 passes 2 of 4. The outcome is FAILED either way.
-- **A defect in the comparison:** with `saddle_r_A` missing, `c10_compare.py` raises an error instead of reporting the criterion unavailable, as the registration requires. It is recorded here and not changed after the result.
+- **A defect in the comparison, fixed after the result:**
+  - With `saddle_r_A` missing, `c10_compare.py` raised an error instead of reporting the criterion unavailable, as the registration requires. The same held for any missing reference value.
+  - A later tooling change makes each such criterion report "unavailable" and reads and writes the files as UTF-8; no criterion or tolerance changed.
+  - Rerun on the committed `c10.json` and `references.json`, the fixed script reproduces `c10-comparison.json` exactly, so this result is unaffected.
 - **Criterion 3:** the combustion reactions R4 and R5 miss by 8.7 and 6.5 kJ/mol, and R1 just misses at 4.3. The registration disclosed this risk: core-valence, scalar-relativistic and anharmonic zero-point effects, left out of the method, can each shift a combustion enthalpy by 1–4 kJ/mol. All three misses have the same sign: the reactions come out too exothermic.
 - **Barrier and rate:**
   - The CCSD(T)/CBS barrier with its FCI correction lands within 0.19 kJ/mol of the benchmark.
