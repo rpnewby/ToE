@@ -1,0 +1,21 @@
+import ComplexAffine
+#print axioms ToE.ComplexAffine.far_from_pow
+#print axioms ToE.ComplexAffine.iter_one
+#print axioms ToE.ComplexAffine.iter_fix
+#print axioms ToE.ComplexAffine.re_neg_I_mul_real
+#print axioms ToE.ComplexAffine.normSq_diff
+#print axioms ToE.ComplexAffine.member_avoid
+#print axioms ToE.ComplexAffine.shift_avoid
+#print axioms ToE.ComplexAffine.exists_off_lines
+#print axioms ToE.ComplexAffine.run_affS
+#print axioms ToE.ComplexAffine.coe_iterate
+#print axioms ToE.ComplexAffine.covered_of_robust
+#print axioms ToE.ComplexAffine.robust_iff
+#print axioms ToE.ComplexAffine.run_eq_of_const
+#print axioms ToE.ComplexAffine.run_sub
+#print axioms ToE.ComplexAffine.lift
+#print axioms ToE.ComplexAffine.chain_to_sub
+#print axioms ToE.ComplexAffine.chain_of_sub
+#print axioms ToE.ComplexAffine.robust_iff_sub
+#print axioms ToE.ComplexAffine.robust_iff_all
+#print axioms ToE.ComplexAffine.robust_iff_gaussian
