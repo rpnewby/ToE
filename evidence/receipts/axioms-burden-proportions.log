@@ -1,0 +1,5 @@
+'ToE.BurdenProportions.card_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenProportions.collision_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenProportions.kappa_needs_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenProportions.balanced_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BurdenProportions.floor_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
