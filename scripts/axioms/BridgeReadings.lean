@@ -1,0 +1,20 @@
+import BridgeReadings
+#print axioms ToE.BridgeReadings.r1_coherent
+#print axioms ToE.BridgeReadings.r1_anomaly_free
+#print axioms ToE.BridgeReadings.w_invariant_iff
+#print axioms ToE.BridgeReadings.constTower_futEq
+#print axioms ToE.BridgeReadings.r1_H1a_not_forced
+#print axioms ToE.BridgeReadings.r1_H1b_not_forced
+#print axioms ToE.BridgeReadings.coupling_scale_form
+#print axioms ToE.BridgeReadings.coupling_literal_S_iff
+#print axioms ToE.BridgeReadings.r2_no_go
+#print axioms ToE.BridgeReadings.closed_iterate
+#print axioms ToE.BridgeReadings.r3_futEq_iff
+#print axioms ToE.BridgeReadings.r3_iff
+#print axioms ToE.BridgeReadings.r3_iff_R
+#print axioms ToE.BridgeReadings.r3_H3_needed
+#print axioms ToE.BridgeReadings.r4_coherent
+#print axioms ToE.BridgeReadings.r4_H4b_needed
+#print axioms ToE.BridgeReadings.r4_H4a_needed
+#print axioms ToE.BridgeReadings.r5_burden_is_count
+#print axioms ToE.BridgeReadings.r5_every_count
