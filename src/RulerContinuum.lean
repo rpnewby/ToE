@@ -38,7 +38,8 @@ The floor and a continuum limit.
   to zero.
 
 Classification: exact. For WOP850 (`c = log (35/27)`): a ruler can turn the floor into a lower
-bound on the step, or into an upper bound on the gap, never into a value; and a floor that holds
+bound on the gap at a given step (`E ≥ c / a`), or on the step for a given gap (`a ≥ c / m`),
+never into a value; and a floor that holds
 in native-step units at every refinement is incompatible with a finite continuum gap. A physical
 gap export therefore needs one of: a physical, non-vanishing step (discreteness is physical), or a
 floor that weakens along the refinement in native-step units (equivalently, is stated in fixed
