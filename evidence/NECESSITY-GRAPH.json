@@ -1,0 +1,84 @@
+{
+  "title": "End-to-end derivation and necessity audit: first pass",
+  "date": "2026-12-18",
+  "status": "DRAFT, read-only first pass; not submitted to EKOS; not reviewed",
+  "sources": {
+    "book_repo": "rpnewby/ToE main c50a6d4 (PREMISES.md, STATEMENTS.md, evidence/)",
+    "toe_authority": "PG-AUTH-TOE-e03e7948a37af3b6-6be91160 (AUTH-RECEIPT-TOE-6be91160, auto-admission: record admission only, not scientific validation)",
+    "gm_authority": "PG-AUTH-GM-f5118ed868330a0a-6be91160",
+    "g01_record": "gm:gate:g01-foundational-completeness-closure:20261217-v2 sha256:2dae80ae60fd37651ae58bddcc48c23ee083feae83c2b3e2cd919ac2ac96053f",
+    "toe_reconciliation": "toe:book-evidence-20261217:audit:rpnewby-toe-c39645d sha256:a07d5e4772c66e64a9ac5fd47df24d45b1ddece6e7378fee7f4279d7d42cf937",
+    "programme": "GRA Forward Research Programme v1.0 (14 Dec 2026, owner upload)"
+  },
+  "grading": {
+    "math": {
+      "LEAN": "kernel-checked, standard axioms, exact statement",
+      "LEAN_COND": "kernel-checked under named hypotheses",
+      "LEAN_NOGO": "kernel-checked result that the claim does NOT follow from what is admitted",
+      "CITED": "established mathematics or physics, not formalised here",
+      "OPEN": "neither proof nor no-go",
+      "NA": "not a mathematical claim"
+    },
+    "link": {
+      "NECESSARY": "follows from the six (A0) with no further premise or reading",
+      "CONDITIONAL": "follows given named premises or readings that are themselves not derived",
+      "EMPIRICAL": "a choice made openly to match data",
+      "TARGET_SELECTED": "a construction, cut or principle chosen because it reproduces a known result",
+      "ASSUMED": "a stated law or definition of the theory",
+      "UNRESOLVED": "open, or blocked by an active obstruction"
+    },
+    "note": "Each node is graded twice: math = what Lean accepted; link = whether the physical identification is derived. A node can be math LEAN and link ASSUMED."
+  },
+  "nodes": [
+    {"id": "A0", "stage": "foundations", "claim": "The six conditions (O,R,A,C,F,S) are consistent and independent", "math": "LEAN", "link": "NECESSARY", "lean": ["PBirth_canon", "independence_O..S"], "deps": []},
+    {"id": "G01", "stage": "foundations", "claim": "G01 formal core certified (18 theorem records; Codex reviews x6)", "math": "LEAN", "link": "CONDITIONAL", "lean": ["gm:theorem:g01-formal-core-*"], "deps": ["A0"], "note": "Record boundaries: no identification with realised Atlas rows or physical constants; interpretation records keep CONDITIONAL; scientific_validation=false"},
+    {"id": "PQ", "stage": "foundations", "claim": "P iff Q: the six are a retained finite count", "math": "LEAN", "link": "NECESSARY", "lean": ["P_iff_Q"], "deps": ["A0"], "note": "characterisation lemma; Q mirrors the six clause by clause"},
+    {"id": "ARROW", "stage": "foundations", "claim": "Persistence S gives exactly one growth direction of the replay order", "math": "LEAN", "link": "NECESSARY", "lean": ["arrow_unique", "two_way_frozen", "dawn_arrow"], "deps": ["A0"]},
+    {"id": "KAPPA", "stage": "foundations", "claim": "Delta0 settles to an injective countable kappa", "math": "LEAN", "link": "CONDITIONAL", "lean": ["kappa_formation", "kappa_countable"], "deps": ["A0"], "note": "reading: Delta0 as pre-completion history"},
+    {"id": "BURDEN", "stage": "foundations", "claim": "Burden family = residual failures of C,R,F", "math": "LEAN", "link": "CONDITIONAL", "lean": ["burden_zero_iff_kappa"], "deps": ["KAPPA"], "note": "reading: source obligations = residuals"},
+    {"id": "UPSILON", "stage": "foundations", "claim": "Upsilon is a Lyapunov function reaching 0 at closure", "math": "LEAN", "link": "CONDITIONAL", "lean": ["upsilon_antitone", "upsilon_zero_iff_kappa"], "deps": ["BURDEN"], "note": "weights matter only pre-persistence; there L9 stays a law"},
+    {"id": "ROMEGA", "stage": "foundations", "claim": "Replay fixed point; R_omega is the completed registration; re-entry rho = kappa^-1", "math": "LEAN", "link": "NECESSARY", "lean": ["replay_fixed_point", "completion_fixed_point", "reentry_exists"], "deps": ["KAPPA"]},
+    {"id": "SPINE", "stage": "foundations", "claim": "Operator spine kappa+tau+sigma -> omega well defined; counting kappa = zeros at closure", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["resolvent_firm", "spine_resolvent_exists", "completed_zero_full"], "deps": ["ROMEGA"], "note": "linear (and Lipschitz) forcing; tau as kappa self-action needs a second identification"},
+    {"id": "ROLESPLIT", "stage": "foundations", "claim": "3+2+1 role split (R,C,F | O,A | S) from single-replay / image-determined criteria", "math": "LEAN", "link": "CONDITIONAL", "lean": ["role_split", "S_not_single_replay"], "deps": ["A0"], "note": "dynamical/support/selector names are readings"},
+
+    {"id": "COMPOSE", "stage": "composition", "claim": "Future-sufficient representations compose; joint vs meet equivalence; layering/emergence criterion", "math": "LEAN", "link": "ASSUMED", "lean": ["Composition", "Layering", "JointMeetWitness"], "deps": ["ROMEGA"], "note": "emergence = joint != meet is a definition; no physical identification"},
+    {"id": "ROBUST", "stage": "composition", "claim": "G11 robustness classifications (finite, countable, N translations/multiplications, affine)", "math": "LEAN", "link": "ASSUMED", "lean": ["FiniteRobustSize", "CountableRobustSize", "MultiplierExponents"], "deps": ["COMPOSE"], "note": "pure mathematics; scope set by owner 17 Dec; no physical consumer yet"},
+    {"id": "MODEINDEP", "stage": "composition", "claim": "Carrier modes independent under joining (FockJoin premise)", "math": "LEAN_NOGO", "link": "ASSUMED", "lean": ["CarrierContingency", "O_join_reads_E"], "deps": ["COMPOSE"], "note": "irreducible relative to the generator space"},
+
+    {"id": "LATTICE", "stage": "selection", "claim": "64 distinct classes, 42 realisable profiles, exactly 2^42 generated conditions", "math": "LEAN", "link": "NECESSARY", "lean": ["classOf_injective", "card_admissible", "sixAlgebra_ncard"], "deps": ["A0"], "note": "closes the GCPU-F01 gap; evidence/GCPU-F01-RECONCILIATION.md is stale (still INCONCLUSIVE)"},
+    {"id": "MANYUNIV", "stage": "selection", "claim": "Every configuration has infinitely many universes; the six have one eventual universe per n>=2", "math": "LEAN_NOGO", "link": "UNRESOLVED", "lean": ["infinitely_many_universes", "six_eventual_classes", "carrier_size_not_forced"], "deps": ["LATTICE"], "note": "the six do not select our universe"},
+    {"id": "NATSEL", "stage": "selection", "claim": "No native selection: every model is eventually fully symmetric; a native reference is an involution", "math": "LEAN_NOGO", "link": "UNRESOLVED", "lean": ["perm_aut", "central_involution"], "deps": ["A0"]},
+    {"id": "WHYSIX", "stage": "selection", "claim": "Why the six (GCPU-08)", "math": "OPEN", "link": "UNRESOLVED", "lean": [], "deps": ["LATTICE"]},
+    {"id": "BRIDGE", "stage": "selection", "claim": "Bridge law (scale form): physical observables register configurations by scale under the six; least burden realised", "math": "LEAN_COND", "link": "ASSUMED", "lean": ["bridge_consistent", "bridge_iff_laws", "bridge_weakest"], "deps": ["A0", "BURDEN"], "note": "postulate; exactly equivalent to L0,L5,L7,L14 relative to its registration readings"},
+    {"id": "CARRIER5", "stage": "selection", "claim": "Carrier has five modes (L1)", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["CarrierCount", "CarrierDistinctions", "dim_forced", "five_maximal_iff"], "deps": ["MANYUNIV", "ROLESPLIT", "BRIDGE"], "note": "least-matter derivation uses SU(N) exterior anomaly content; distinctions route to be checked for hidden targets"},
+    {"id": "ARENA", "stage": "selection", "claim": "Arena choice giving support {O,A} (L4 / P2)", "math": "LEAN_NOGO", "link": "ASSUMED", "lean": ["typing_by_marks_arena", "F_arena_symmetric", "four_one_anomaly_free"], "deps": ["ROLESPLIT"], "note": "symmetric arena gives 1+3+2; anomalies cannot select a breaking"},
+
+    {"id": "SPACE", "stage": "structure", "claim": "Spatial structure", "math": "LEAN_NOGO", "link": "UNRESOLVED", "lean": ["SixNoSpace", "ScaleSpaces"], "deps": ["A0", "BRIDGE"], "note": "six give none; R^4 is registered by the scale bridge, not generated"},
+    {"id": "CAUSAL", "stage": "structure", "claim": "Causal order among possibilities", "math": "LEAN_NOGO", "link": "UNRESOLVED", "lean": ["SixNoCausalOrder"], "deps": ["A0"], "note": "the arrow is a time direction of replays, not a causal order"},
+    {"id": "CONTINUUM", "stage": "structure", "claim": "Continuum (U(1), R^4, continuous state spaces)", "math": "LEAN_NOGO", "link": "ASSUMED", "lean": ["finite_of_RAF", "circle_not_in_tau", "ScaleRegistration"], "deps": ["A0", "BRIDGE"], "note": "six force finiteness; continuum only via scale-form bridge"},
+    {"id": "D4", "stage": "structure", "claim": "Dimension D = 4", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["persistence_iff_marginal", "all_marginal_iff_four"], "deps": ["BRIDGE", "SPACE"], "note": "that D counts spacetime dimensions is P7"},
+    {"id": "SIGNATURE", "stage": "structure", "claim": "Lorentzian signature (1,3)", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["one_time", "signature_one_three", "ArrowSignature"], "deps": ["ARROW", "D4"], "note": "L10 postulated; growth-rate functional reading"},
+    {"id": "GLOBALTIME", "stage": "structure", "claim": "Global time orientation (L18)", "math": "CITED", "link": "ASSUMED", "lean": ["global_orientation"], "deps": ["SIGNATURE"]},
+    {"id": "COMPLEX", "stage": "structure", "claim": "Complex amplitudes", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["local_tomography_selects_complex", "multiplicative_iff", "NativeComplex"], "deps": ["BRIDGE", "SPINE"], "note": "needs a non-classical premise (P4); Born rule taken, not derived"},
+
+    {"id": "GAUGE", "stage": "laws", "claim": "Gauge group S(U(3)xU(2)) = (SU3xSU2xU1)/Z6", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["phi_kernel", "det_exp_traceless", "u1_anomaly_free_iff_real"], "deps": ["CARRIER5", "ARENA", "BRIDGE"]},
+    {"id": "GAUGELOCUS", "stage": "laws", "claim": "Where a continuous gauge symmetry acts", "math": "LEAN_NOGO", "link": "UNRESOLVED", "lean": ["SymmetryLocus", "SymmetryKernel", "SUNRootClosed"], "deps": ["A0"], "note": "root-closed groups (U(1), SU(n)) act trivially on finite records"},
+    {"id": "MATTER", "stage": "laws", "claim": "One family 1+10+5bar, anomaly free", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["even_sector", "even_sector_anomaly_free", "ParitySector"], "deps": ["CARRIER5", "MODEINDEP", "CHIRAL"], "note": "open: matter states are occupation states of the carrier modes"},
+    {"id": "CHIRAL", "stage": "laws", "claim": "Chirality: matter is one parity sector once (L3)", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["ChiralSector", "BilinearLift"], "deps": ["SPINE"], "note": "irreducibility premise remains"},
+    {"id": "HYPER", "stage": "laws", "claim": "Hypercharge direction 3a+2b=0", "math": "LEAN", "link": "CONDITIONAL", "lean": ["even_anomaly_forces_direction"], "deps": ["MATTER", "BRIDGE"]},
+    {"id": "HIGGS", "stage": "laws", "claim": "Scalar charge 3, in the support block", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["higgs_charge_forced", "ScalarTensorCharge"], "deps": ["HYPER"], "note": "coupling pattern is premise C5; charge 3 also occurs off the support block"},
+    {"id": "EXCHANGE", "stage": "laws", "claim": "Fermionic exchange sign -1", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["lift_forces_minus_one", "SpinStatistics"], "deps": ["SPINE", "MODEINDEP"], "note": "PairExchange reading withdrawn 16 Dec; spin-statistics cited (P5)"},
+    {"id": "FAMILIES", "stage": "laws", "claim": "Three families", "math": "LEAN_NOGO", "link": "EMPIRICAL", "lean": ["admissible_set", "three_not_forced", "least_three"], "deps": ["MATTER"], "note": "window {3..8}; three needs L6 minimality and CP violation as empirical input"},
+    {"id": "WEAKANGLE", "stage": "laws", "claim": "sin^2 theta = 3/8 at unification", "math": "LEAN_COND", "link": "ASSUMED", "lean": ["weak_angle_L14", "trace_ratio"], "deps": ["GAUGE", "BRIDGE"], "note": "L14: unified group SU(5) not the split group is the law's content; split form gives 3/7"},
+    {"id": "RUNNING", "stage": "laws", "claim": "Light content restoring unification (L11, L15)", "math": "LEAN_COND", "link": "TARGET_SELECTED", "lean": ["unique_minimal_content", "unique_at_TeV", "not_identified"], "deps": ["WEAKANGLE", "FAMILIES"], "note": "CERTIFIED_NON_IDENTIFIABLE; cuts chosen, B window from measured couplings"},
+    {"id": "BURDENLAWS", "stage": "laws", "claim": "L9, L12, L17 from the spine", "math": "LEAN_COND", "link": "CONDITIONAL", "lean": ["BurdenFlow", "BurdenSymmetry", "ReplayIdentifications"], "deps": ["SPINE"]},
+    {"id": "SINGLERULER", "stage": "laws", "claim": "One scale; no fundamental mass", "math": "LEAN_COND", "link": "UNRESOLVED", "lean": ["single_ruler", "no_fundamental_mass"], "deps": ["BRIDGE"], "note": "both premises unproved (RTP_SINGLE_RULER open)"},
+
+    {"id": "WOP850", "stage": "observable", "claim": "Physical proper-time ruler, Hamiltonian and mass export", "math": "OPEN", "link": "UNRESOLVED", "lean": ["TimeRuler", "TimeGenerator"], "deps": ["SPINE", "SINGLERULER"], "note": "active obstruction toe:obstruction:p1422-wop850-...-v1; native decay floor log(35/27) per step is dimensionless"},
+    {"id": "P17", "stage": "observable", "claim": "P17 Step 8 (0 of 82 application paths)", "math": "LEAN_COND", "link": "UNRESOLVED", "lean": ["link_rp_iff", "vacuum_fixes_sign", "VacuumReader", "TransferIdentification"], "deps": ["WOP850", "SIGNATURE"], "note": "obligation (b) proved for positive transfer; (a) and WOP850=P17 transfer identification open"},
+    {"id": "SMRUN", "stage": "observable", "claim": "SM content does not unify at one loop", "math": "LEAN", "link": "EMPIRICAL", "lean": ["sm_running_refuted"], "deps": ["WEAKANGLE"], "note": "beta coefficients and measured B cited"},
+
+    {"id": "C00", "stage": "chemistry", "claim": "Native physics-to-chemistry binder", "math": "OPEN", "link": "UNRESOLVED", "lean": [], "deps": ["WOP850", "P17", "MATTER", "EXCHANGE"], "note": "HELD NATIVE (TOE-F02)"},
+    {"id": "CREF", "stage": "chemistry", "claim": "C01-C10 reference chemistry", "math": "NA", "link": "EMPIRICAL", "lean": [], "deps": [], "note": "REFERENCE lane: imported QM; C09 passed, C10 failed (R1,R4,R5 enthalpies); not a derivation"}
+  ]
+}

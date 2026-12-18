@@ -36,6 +36,20 @@ The DNF construction must quotient formulas by semantic equality as functions `S
 
 ## Status
 
-GCPU-F01 bounded reconciliation: **INCONCLUSIVE / exact missing lemma identified**.
+GCPU-F01 bounded reconciliation (14 December cut): **INCONCLUSIVE / exact missing lemma identified**.
 
-This dossier does not claim the 2^42 theorem. It records the exact theorem gap needed to establish it and preserves the already kernel-checked 64-class and 42-profile results.
+## Update, 18 December 2026: lemma proved
+
+`src/ConditionAlgebra.lean` (commit `c792a9c`, G03) proves the missing lemma by the route set out above:
+
+- `dnf_truth`: every truth table over finitely many atoms is the table of a formula in disjunctive normal form;
+- `sixAlgebra_eq_range_ofTable`: the generated algebra is exactly the set of truth-table conditions;
+- `ofTable_eq_iff`: two truth-table conditions are equal exactly when the tables agree on the realisable profiles;
+- `card_realisable`: there are 42 realisable profiles;
+- **`sixAlgebra_ncard`: the six generate exactly 2^42 distinct conditions.**
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound` only (`evidence/receipts/axioms-condition-algebra.log`).
+
+Status now: **PASS**. The 64 conjunction classes, the 42 realisable truth profiles and the 2^42 semantic conditions are
+three distinct, proved counts. None of them counts universes: every class has infinitely many
+(`infinitely_many_universes`). Recorded in the necessity audit (`evidence/NECESSITY-AUDIT.md`, node LATTICE).
