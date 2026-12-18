@@ -1,0 +1,24 @@
+import RatFuncAffine
+#print axioms ToE.RatFuncAffine.deg_add_of_lt
+#print axioms ToE.RatFuncAffine.deg_sub_ge
+#print axioms ToE.RatFuncAffine.deg_pow
+#print axioms ToE.RatFuncAffine.deg_far_from_pow
+#print axioms ToE.RatFuncAffine.iterate_aff
+#print axioms ToE.RatFuncAffine.iter_one
+#print axioms ToE.RatFuncAffine.iter_fix
+#print axioms ToE.RatFuncAffine.iterate_mod
+#print axioms ToE.RatFuncAffine.finite_order_const
+#print axioms ToE.RatFuncAffine.member_avoid_fin
+#print axioms ToE.RatFuncAffine.member_avoid_deg
+#print axioms ToE.RatFuncAffine.shift_avoid_fin
+#print axioms ToE.RatFuncAffine.shift_avoid_deg
+#print axioms ToE.RatFuncAffine.run_affF
+#print axioms ToE.RatFuncAffine.covered_of_robust
+#print axioms ToE.RatFuncAffine.robust_iff
+#print axioms ToE.RatFuncAffine.run_eq_of_const
+#print axioms ToE.RatFuncAffine.run_sub
+#print axioms ToE.RatFuncAffine.lift
+#print axioms ToE.RatFuncAffine.chain_to_sub
+#print axioms ToE.RatFuncAffine.chain_of_sub
+#print axioms ToE.RatFuncAffine.robust_iff_sub
+#print axioms ToE.RatFuncAffine.robust_iff_all
