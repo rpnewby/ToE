@@ -1,0 +1,7 @@
+'ToE.TranslationAnyGroup.link_iff' depends on axioms: [propext, Quot.sound]
+'ToE.TranslationAnyGroup.chain_of_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationAnyGroup.cond_of_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationAnyGroup.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationAnyGroup.covered_of_robust_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationAnyGroup.klein_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.TranslationAnyGroup.klein_not_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
