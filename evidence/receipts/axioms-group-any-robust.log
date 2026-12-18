@@ -1,0 +1,7 @@
+'ToE.GroupAnyRobust.link_iff' depends on axioms: [propext, Quot.sound]
+'ToE.GroupAnyRobust.chain_of_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupAnyRobust.cond_of_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupAnyRobust.robust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupAnyRobust.covered_of_robust_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupAnyRobust.d3_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.GroupAnyRobust.d3_not_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
