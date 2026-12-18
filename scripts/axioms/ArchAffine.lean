@@ -1,0 +1,25 @@
+import ArchAffine
+#print axioms ToE.ArchAffine.run_affA
+#print axioms ToE.ArchAffine.inL_of_den
+#print axioms ToE.ArchAffine.inL_sub
+#print axioms ToE.ArchAffine.inL_nat_mul
+#print axioms ToE.ArchAffine.not_inL_frac
+#print axioms ToE.ArchAffine.exists_unit_functional
+#print axioms ToE.ArchAffine.functional_rat
+#print axioms ToE.ArchAffine.inL_comb
+#print axioms ToE.ArchAffine.far_from_pow
+#print axioms ToE.ArchAffine.iter_one
+#print axioms ToE.ArchAffine.iter_neg_one
+#print axioms ToE.ArchAffine.iter_fix
+#print axioms ToE.ArchAffine.member_avoid
+#print axioms ToE.ArchAffine.covered_of_robust
+#print axioms ToE.ArchAffine.robust_iff
+#print axioms ToE.ArchAffine.run_eq_of_const
+#print axioms ToE.ArchAffine.run_sub
+#print axioms ToE.ArchAffine.lift
+#print axioms ToE.ArchAffine.chain_to_sub
+#print axioms ToE.ArchAffine.chain_of_sub
+#print axioms ToE.ArchAffine.robust_iff_sub
+#print axioms ToE.ArchAffine.robust_iff_all
+#print axioms ToE.ArchAffine.subfield_archimedean
+#print axioms ToE.ArchAffine.robust_iff_subfield
