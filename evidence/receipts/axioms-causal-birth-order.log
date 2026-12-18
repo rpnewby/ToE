@@ -1,0 +1,7 @@
+'ToE.CausalBirthOrder.before_strictOrder' does not depend on any axioms
+'ToE.CausalBirthOrder.bornBy_iff_reg' depends on axioms: [propext]
+'ToE.CausalBirthOrder.before_iso' depends on axioms: [propext, Quot.sound]
+'ToE.CausalBirthOrder.stagger_P' depends on axioms: [propext, Quot.sound]
+'ToE.CausalBirthOrder.stagger_before' depends on axioms: [propext, Quot.sound]
+'ToE.CausalBirthOrder.birth_order_not_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.CausalBirthOrder.birth_order_invisible_to_six' depends on axioms: [propext, Classical.choice, Quot.sound]
