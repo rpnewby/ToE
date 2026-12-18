@@ -1,0 +1,20 @@
+import RatAffineSlopes
+#print axioms ToE.RatAffineSlopes.run_affR
+#print axioms ToE.RatAffineSlopes.inL_of_den
+#print axioms ToE.RatAffineSlopes.inL_sub
+#print axioms ToE.RatAffineSlopes.inL_nat_mul
+#print axioms ToE.RatAffineSlopes.not_inL_frac
+#print axioms ToE.RatAffineSlopes.far_from_pow
+#print axioms ToE.RatAffineSlopes.iter_one
+#print axioms ToE.RatAffineSlopes.iter_neg_one
+#print axioms ToE.RatAffineSlopes.iter_fix
+#print axioms ToE.RatAffineSlopes.member_avoid
+#print axioms ToE.RatAffineSlopes.covered_of_robust
+#print axioms ToE.RatAffineSlopes.robust_iff
+#print axioms ToE.RatAffineSlopes.run_eq_of_const
+#print axioms ToE.RatAffineSlopes.run_sub
+#print axioms ToE.RatAffineSlopes.lift
+#print axioms ToE.RatAffineSlopes.chain_to_sub
+#print axioms ToE.RatAffineSlopes.chain_of_sub
+#print axioms ToE.RatAffineSlopes.robust_iff_sub
+#print axioms ToE.RatAffineSlopes.robust_iff_all
