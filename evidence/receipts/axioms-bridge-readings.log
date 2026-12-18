@@ -1,0 +1,19 @@
+'ToE.BridgeReadings.r1_coherent' does not depend on any axioms
+'ToE.BridgeReadings.r1_anomaly_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.w_invariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.constTower_futEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r1_H1a_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r1_H1b_not_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.coupling_scale_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.coupling_literal_S_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r2_no_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.closed_iterate' does not depend on any axioms
+'ToE.BridgeReadings.r3_futEq_iff' does not depend on any axioms
+'ToE.BridgeReadings.r3_iff' depends on axioms: [propext, Quot.sound]
+'ToE.BridgeReadings.r3_iff_R' depends on axioms: [propext, Quot.sound]
+'ToE.BridgeReadings.r3_H3_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r4_coherent' does not depend on any axioms
+'ToE.BridgeReadings.r4_H4b_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r4_H4a_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r5_burden_is_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BridgeReadings.r5_every_count' depends on axioms: [propext, Classical.choice, Quot.sound]
