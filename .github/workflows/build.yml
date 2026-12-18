@@ -1,5 +1,9 @@
 name: Build and check
-on: [push, pull_request, workflow_dispatch]
+# Manual only: the required `local-gate` status comes from scripts/local_gate.sh, run on the
+# owner's machine, so pushes and pull requests use no Actions minutes. Start this by hand only
+# when a hosted run is wanted.
+on:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest

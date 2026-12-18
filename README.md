@@ -203,7 +203,7 @@ cd ToE
 ./scripts/check.sh
 ```
 
-The script checks the source hashes, fetches the Mathlib cache, builds everything with Lean 4.34.1 against Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, prints every axiom report and compares it with the reports recorded when the results were first compiled. The GitHub Actions workflow runs the same script on every push.
+The script checks the source hashes, fetches the Mathlib cache, builds everything with Lean 4.34.1 against Mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`, prints every axiom report and compares it with the reports recorded when the results were first compiled. Before a pull request merges, `scripts/local_gate.sh` (run as `main`'s copy, from a clone kept on `main`, with the commit to check) runs the same script on the pushed head on the maintainer's machine and posts the `local-gate` status that `main` requires; the GitHub Actions workflow runs it only when started by hand.
 
 ## Provenance
 
