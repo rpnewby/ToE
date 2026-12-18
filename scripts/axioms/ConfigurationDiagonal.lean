@@ -1,0 +1,4 @@
+import ConfigurationDiagonal
+#print axioms ToE.ConfigurationDiagonal.not_registrable
+#print axioms ToE.ConfigurationDiagonal.config_not_registrable
+#print axioms ToE.ConfigurationDiagonal.subsets_not_registrable
