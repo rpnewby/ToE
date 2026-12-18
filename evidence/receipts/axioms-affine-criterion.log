@@ -1,0 +1,7 @@
+'ToE.AffineCriterion.iterate_affine' depends on axioms: [propext, Quot.sound]
+'ToE.AffineCriterion.chain_ends' does not depend on any axioms
+'ToE.AffineCriterion.covered_of_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AffineCriterion.robust_iff_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AffineCriterion.run_oddPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AffineCriterion.oddPair_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AffineCriterion.binary_not_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
