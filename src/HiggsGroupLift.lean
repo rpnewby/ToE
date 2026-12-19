@@ -44,8 +44,8 @@ theorem pow_intertwine (A : Matrix m m ℂ) (C : Matrix n n ℂ) (M : Matrix m n
     (h : A * M = M * C) (k : ℕ) : A ^ k * M = M * C ^ k := by
   induction k with
   | zero => simp
-  | succ k ih => rw [pow_succ', Matrix.mul_assoc, h, ← Matrix.mul_assoc, ih, Matrix.mul_assoc,
-      ← pow_succ]
+  | succ k ih => rw [pow_succ', Matrix.mul_assoc, ih, ← Matrix.mul_assoc, h, Matrix.mul_assoc,
+      ← pow_succ']
 
 theorem exp_intertwine (A : Matrix m m ℂ) (C : Matrix n n ℂ) (M : Matrix m n ℂ)
     (h : A * M = M * C) : NormedSpace.exp A * M = M * NormedSpace.exp C := by
