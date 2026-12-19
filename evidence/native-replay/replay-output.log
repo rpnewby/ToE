@@ -1,0 +1,2 @@
+'native_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'admitted_native_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
