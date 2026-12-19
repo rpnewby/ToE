@@ -46,7 +46,8 @@ theorem relabel_on_range {x : E (Fin 4)} (hx : x ∈ LinearMap.range J4) :
     module
   rw [Aσ_eq σ4 σ4_cube]
   simp only [LinearMap.add_apply, Module.End.one_apply, LinearMap.smul_apply,
-    Module.End.mul_apply, hTT, hT]
+    Module.End.mul_apply]
+  rw [hTT, hT, LinearMap.smul_apply]
   module
 
 /-- **The block mean on the lasting sector.** -/
@@ -67,8 +68,10 @@ theorem block_angle_deriv : HasDerivAt angle (Real.sqrt 3 / 2) 0 := by
   have hnum : HasDerivAt (fun p : ℝ => p * Real.sqrt 3 / 2) (Real.sqrt 3 / 2) 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).mul_const (Real.sqrt 3)).div_const 2
   have hden : HasDerivAt (fun p : ℝ => 1 - 3 * p / 2) (-(3 / 2)) 0 := by
-    have := ((hasDerivAt_id (0 : ℝ)).const_mul 3).div_const 2
-    simpa using (hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub this
+    have h := (hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub ((hasDerivAt_id (0 : ℝ)).const_mul (3 / 2 : ℝ))
+    convert h using 1
+    · funext p; simp; ring
+    · simp
   have hq := hnum.div hden (by norm_num)
   have ha := hq.arctan
   unfold angle
