@@ -1,0 +1,4 @@
+'ToE.SigmaProfile.sigma_not_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SigmaProfile.refSys_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SigmaProfile.same_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SigmaProfile.profile_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
