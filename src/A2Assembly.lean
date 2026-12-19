@@ -45,6 +45,8 @@ replayed inside the native project, nor admitted to EKOS; D1 is a declared premi
 
 namespace ToE.A2Assembly
 
+open Matrix
+
 noncomputable section
 
 /-! ## Verbatim native definitions -/
