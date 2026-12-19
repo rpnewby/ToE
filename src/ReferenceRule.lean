@@ -90,8 +90,10 @@ theorem h2_latest : IsLatestBefore h2 4 2 := by
 replay 0, where a causal choice of 0 for the first forces 0 for the second, whose latest is 2. -/
 theorem latest_not_causal (R : (ℕ → Prop) → ℕ) (hR : Causal R HasComplete)
     (hpick : R h1 = 0) : R h2 = 0 ∧ ¬ IsLatestBefore h2 4 0 := by
-  refine ⟨hR h1 ⟨0, Or.inl rfl⟩ h2 ⟨0, Or.inl rfl⟩ (fun s hs => ?_), ?_⟩
-  · rw [hpick] at hs
+  refine ⟨?_, ?_⟩
+  · rw [← hpick]
+    refine hR h1 ⟨0, Or.inl rfl⟩ h2 ⟨0, Or.inl rfl⟩ (fun s hs => ?_)
+    rw [hpick] at hs
     have : s = 0 := by omega
     subst this; simp [h1, h2]
   · rintro ⟨-, -, -, -, h⟩
