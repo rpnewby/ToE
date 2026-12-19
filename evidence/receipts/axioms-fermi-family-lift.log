@@ -1,0 +1,6 @@
+'ToE.FermiFamilyLift.pair_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiFamilyLift.no_real_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiFamilyLift.repaired_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiFamilyLift.reverse_gram_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiFamilyLift.reverse_gram_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.FermiFamilyLift.takagi_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
