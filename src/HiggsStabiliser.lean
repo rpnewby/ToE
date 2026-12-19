@@ -151,7 +151,7 @@ theorem pat_cast (s : Fin 4) (fw : Bool) (t : Fin 16) (c : Fin 15) :
         (if fw then (signZ t : ℂ) else (signZ (reverse t) : ℂ)) else 0) else 0 := by
   unfold pat
   by_cases h1 : sector t = s <;> by_cases h2 : t ≠ 12 ∧ forward t = fw ∧ c = source t <;>
-    simp only [h1, h2, true_and, and_true, false_and, and_false, if_true, if_false] <;>
+    simp only [h1, h2, true_and, and_true, false_and, and_false, ite_true, ite_false] <;>
     (try split_ifs) <;> simp_all
 
 theorem sign_cast (t : Fin 16) : sign t = (signZ t : ℂ) := by
@@ -166,13 +166,13 @@ theorem block_decomp (fam : Fin 4 → Family) (f g : Fin 3) :
   ext t c
   simp only [block, Matrix.sum_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, cz,
     Matrix.map_apply, pat_cast, mul_ite, mul_zero, Finset.sum_add_distrib, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   unfold assembleA2
-  simp only [if_true]
+  simp only [ite_true]
   by_cases h12 : t = 12
   · simp [h12]
   · by_cases hc : c = source t
-    · cases hf : forward t <;> simp [h12, hc, hf, sign_cast]
+    · cases hf : forward t <;> simp [h12, hc, hf, sign_cast, mul_comm]
     · simp [h12, hc]
 
 theorem annC_add_right (D : Matrix (Fin 15) (Fin 15) ℂ) (P Q) : AnnC D (P + Q) = AnnC D P + AnnC D Q := by
