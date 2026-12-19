@@ -21,6 +21,7 @@ This repository holds the Lean 4 proofs that back the formal results in Rob Newb
 | The from-birth reading is sufficient but not necessary | `PBirth_imp_Q`, `Q_not_imp_PBirth` | `src/SixConditions.lean` | propext, Classical.choice; propext, Quot.sound | Genesis, §1 |
 | The amendment as the book first wrote it (F only at some replay) is not sufficient | `PAmended_not_imp_Q` | `src/SixConditions.lean` | propext, Quot.sound | Genesis, §1 |
 | The six conditions fix no carrier size: every n ≥ 2 has a model | `carrier_size_not_forced` | `src/SixConditions.lean` | propext, Classical.choice, Quot.sound | Loop 3 |
+| A lasting, complete, finite, readable record forces five of the six and not C; Q is exactly readability with C | `readback_five`, `readback_not_C`, `Q_iff_readback_C` | `src/FaithfulReadback.lean` | see receipt | Genesis, §1 |
 | On ℂ³ ⊕ ℂ², matrices commuting with the 3 + 2 projector are exactly the block-diagonal ones | `commutes_projector_iff` | `src/SplitSymmetry.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | (A, B, z) ↦ (z̄²A, z³B) maps SU(3) × SU(2) × U(1) onto S(U(3) × U(2)) with kernel exactly the sixth roots of unity | `phi_mem`, `phi_surjective`, `phi_kernel` | `src/SplitSymmetry.lean` | propext, Classical.choice, Quot.sound | Loop 4 |
 | Λ²F ⊕ F* is free of the U(1)³ and gravitational anomalies for every traceless charge | `cubic_anomaly_free`, `linear_anomaly_free` | `src/FamilyCharges.lean` | at most propext, Quot.sound | Loop 4 |
