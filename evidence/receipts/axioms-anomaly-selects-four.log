@@ -1,0 +1,4 @@
+'ToE.AnomalySelectsFour.fix_of_three_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalySelectsFour.four_of_dim_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalySelectsFour.anomaly_selects_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AnomalySelectsFour.four_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]

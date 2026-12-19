@@ -1,0 +1,3 @@
+'ToE.ReentryAnchor.settled_identity' depends on axioms: [propext, Quot.sound]
+'ToE.ReentryAnchor.three_cycle_no_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReentryAnchor.reentry_without_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
