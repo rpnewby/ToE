@@ -75,7 +75,7 @@ def originalMatterTable : Matrix MatterRow MatterCol ℂ := fun r c =>
 def matterRow (c : MatterCol) : MatterRow := (c.1, c.2.succ)
 
 /-- The inverse coordinate on a non-singlet matter row. -/
-def matterColOfRow (r : MatterRow) (_h : r.2 ≠ 0) : MatterCol :=
+def matterColOfRow (r : MatterRow) (h : r.2 ≠ 0) : MatterCol :=
   (r.1, ⟨r.2.val - 1, by omega⟩)
 
 /-- Symmetric part of the original admitted table on the 45 by 45 matter
