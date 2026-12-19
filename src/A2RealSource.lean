@@ -75,7 +75,7 @@ def originalMatterTable : Matrix MatterRow MatterCol ℂ := fun r c =>
 def matterRow (c : MatterCol) : MatterRow := (c.1, c.2.succ)
 
 /-- The inverse coordinate on a non-singlet matter row. -/
-def matterColOfRow (r : MatterRow) (h : r.2 ≠ 0) : MatterCol :=
+def matterColOfRow (r : MatterRow) (_h : r.2 ≠ 0) : MatterCol :=
   (r.1, ⟨r.2.val - 1, by omega⟩)
 
 /-- Symmetric part of the original admitted table on the 45 by 45 matter
@@ -156,6 +156,7 @@ theorem a2_matter_symmetric (r c : MatterCol) :
     a2MatterTable fam (matterRow r) c = a2MatterTable fam (matterRow c) r := by
   have h := congrFun (congrFun (a2_d24_fixed fam 0) c) r
   simp only [Matrix.transpose_apply, matterBlock] at h
+  show assembleA2 fam (0, r.1, r.2.succ) (0, c.1, c.2) = assembleA2 fam (0, c.1, c.2.succ) (0, r.1, r.2)
   exact h.symm
 
 /-- **D24 leaves A2 unchanged.** -/
@@ -164,9 +165,10 @@ theorem d24_fixes_a2 : projD24 (a2MatterTable fam) = a2MatterTable fam := by
   by_cases h0 : t = 0
   · subst h0; simp [projD24]
   · obtain ⟨a, rfl⟩ := Fin.exists_succ_eq.2 h0
-    simp only [projD24, dif_neg h0, colOfRow_succ]
+    simp only [projD24, h0, ↓reduceDIte, colOfRow_succ]
     have := a2_matter_symmetric fam (f, a) (g, b)
-    simp only [matterRow] at this
+    change (a2MatterTable fam (f, a.succ) (g, b) + a2MatterTable fam (g, b.succ) (f, a)) / 2 = _
+    change a2MatterTable fam (f, a.succ) (g, b) = a2MatterTable fam (g, b.succ) (f, a) at this
     rw [← this]; ring
 
 /-- **A2 restores the oriented skew part that D24 discards.** -/
@@ -175,16 +177,16 @@ theorem a2_sub_corrected (f g : Fin 3) (a b : Fin 15) :
       (if forward a.succ then 1 else -1) *
         (originalMatterTable fam (f, a.succ) (g, b) - originalMatterTable fam (g, b.succ) (f, a)) / 2 := by
   have h0 : (a.succ : Fin 16) ≠ 0 := Fin.succ_ne_zero a
-  simp only [correctedMatterTable, dif_neg h0, colOfRow_succ, matterRow]
-  simp only [a2MatterTable, originalMatterTable, assembleA2, assemble, if_true]
+  simp only [correctedMatterTable, h0, ↓reduceDIte, colOfRow_succ, matterRow]
+  simp only [a2MatterTable, originalMatterTable, assembleA2, assemble, ↓reduceIte]
   have h12 : ((11 : Fin 15).succ : Fin 16) = 12 := rfl
   by_cases ha : a = 11
   · subst ha
     by_cases hb : b = 11
-    · subst hb; simp [h12]
+    · subst hb; simp only [h12, ↓reduceIte]; ring
     · have hb' : (b.succ : Fin 16) ≠ 12 := fun h => hb (Fin.succ_injective _ (by rw [h]; rfl))
       have h2 : ¬ ((11 : Fin 15) = source b.succ) := fun h => ((pair_iff b 11 hb).1 h.symm).1 rfl
-      simp [h12, hb', h2]
+      simp only [h12, hb', h2, ↓reduceIte]; ring
   have ha' : (a.succ : Fin 16) ≠ 12 := fun h => ha (Fin.succ_injective _ (by rw [h]; rfl))
   by_cases hab : b = source a.succ
   · have hb : b ≠ 11 := ((pair_iff a b ha).1 hab.symm).1
@@ -198,10 +200,11 @@ theorem a2_sub_corrected (f g : Fin 3) (a b : Fin 15) :
       simp only [Bool.false_eq_true, ite_false, ite_true] <;> ring
   · by_cases hb : b = 11
     · subst hb
-      simp [h12, ha', hab]
+      have hab' : ¬ ((11 : Fin 15) = source a.succ) := fun h => hab h
+      simp only [h12, ha', hab', ↓reduceIte]; ring
     · have hb' : (b.succ : Fin 16) ≠ 12 := fun h => hb (Fin.succ_injective _ (by rw [h]; rfl))
       have hba : ¬ (a = source b.succ) := fun h => hab ((pair_iff b a hb).1 h.symm).2.symm
-      simp [ha', hb', hab, hba]
+      simp only [ha', hb', hab, hba, ↓reduceIte]; ring
 
 theorem realifyAntilinear_add (A B : Full) :
     realifyAntilinear (A + B) = realifyAntilinear A + realifyAntilinear B := by
@@ -218,10 +221,13 @@ theorem amended_sub_corrected (P : Full) (r : ℝ) :
   have hsplit : amendedHiggsFull fam = correctedHiggsFull fam +
       flatten (fun x y => spinAntisym x.1 y.1 *
         (a2MatterTable fam x.2 y.2 - correctedMatterTable fam x.2 y.2)) := by
-    rw [correctedHiggsFull, ← flatten_add]
-    congr 1
-    ext x y
-    simp [amendedHiggsTyped, correctedHiggsTyped]; ring
+    funext i j
+    show amendedHiggsTyped fam (rowEquiv.symm i) (colEquiv.symm j) =
+      correctedHiggsTyped fam (rowEquiv.symm i) (colEquiv.symm j) +
+        spinAntisym (rowEquiv.symm i).1 (colEquiv.symm j).1 *
+          (a2MatterTable fam (rowEquiv.symm i).2 (colEquiv.symm j).2 -
+            correctedMatterTable fam (rowEquiv.symm i).2 (colEquiv.symm j).2)
+    simp only [amendedHiggsTyped, correctedHiggsTyped]; ring
   rw [amendedRealSource, correctedRealSource, hsplit, realifyAntilinear_add, smul_add, add_assoc]
 
 /-- At `r = 0` the two sources are equal. -/
