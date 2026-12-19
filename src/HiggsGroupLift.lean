@@ -62,6 +62,7 @@ theorem exp_intertwine (A : Matrix m m ℂ) (C : Matrix n n ℂ) (M : Matrix m n
   · funext k
     simp only [Function.comp, mulRightHom, mulLeftHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
       Matrix.smul_mul, Matrix.mul_smul, pow_intertwine A C M h k]
+  · rfl
 
 theorem group_invariant (D : Matrix (Fin 15) (Fin 15) ℂ) (B : Matrix (Fin 16) (Fin 15) ℂ)
     (h : AnnC D B = 0) :
