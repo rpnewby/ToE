@@ -9,8 +9,10 @@ identities `rlin_mul`, `ranti_left_mul`, `rlin_conjTranspose`, `ranti_mul_transp
 `GM.P17Step8RealificationCovariance` (Step8RealificationCovariance.lean).
 
 For a complex action `V` on the 192 output states and `U` on the 180 input states, write
-`P'` for the primitive with its links transformed. `NativeShape` proves `P' = V * P * Uᴴ`
-for the admitted primitive. Given that relation:
+`P'` for the primitive with its links transformed. For the lifted unitary actions
+`V = Grow ρ`, `U = Gcol ρ` with `ρᴴ ρ = 1`, `NativeShape.admitted_covariant` gives `V P = P' U`,
+and since `U Uᴴ = 1` this yields `P' = V * P * Uᴴ`; that deduction is not formalised here, and the
+theorems below assume the relation for general `V`, `U`. Given that relation:
 
 * `amended_cov`: if `V * H * Uᵀ = H` for the amended Higgs term `H`, the realified amended
   source is covariant: `rlin V * S(P) * (rlin U)ᵀ = S(P')`.
