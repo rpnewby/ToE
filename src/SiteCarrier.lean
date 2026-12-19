@@ -44,15 +44,17 @@ variable {n : Type} [Fintype n] [DecidableEq n]
 def pm (σ : Equiv.Perm n) : Matrix n n ℝ := fun i j => if σ i = j then 1 else 0
 
 theorem pm_one : pm (1 : Equiv.Perm n) = 1 := by
-  ext i j; simp [pm, Matrix.one_apply]
+  ext i j
+  simp only [pm, Matrix.one_apply, Equiv.Perm.one_apply]
+  split_ifs <;> simp_all
 
 /-- **A non-identity permutation matrix differs from the identity by `1` on the diagonal.** -/
 theorem perm_entry_gap {σ : Equiv.Perm n} (h : σ ≠ 1) : ∃ i, |(pm σ - 1) i i| = 1 := by
   obtain ⟨i, hi⟩ : ∃ i, σ i ≠ i := by
     by_contra hc
-    push_neg at hc
+    push Not at hc
     exact h (Equiv.ext hc)
-  exact ⟨i, by simp [pm, hi, Matrix.one_apply]⟩
+  exact ⟨i, by simp [pm, hi]⟩
 
 /-- **A permutation matrix entrywise within `ε < 1` of the identity is the identity.** -/
 theorem close_perm_trivial {σ : Equiv.Perm n} {ε : ℝ} (hε : ε < 1)
