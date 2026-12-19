@@ -9,16 +9,24 @@ proves that the admitted native primitive has exactly that shape, and so is cova
 
 **Source.** The definitions below are copied verbatim, with the namespace adapted, from the
 native section-recovery build on the owner's WSL host
-(`~/.cache/toe-native-d3-o22-20261102/section-recovery-20261102/execution/`):
-`gamma`, `padded`, `coefficient` from `R2NativeCoefficientNorm.lean` (sha256 `635871f199560ef9…`);
-`flatCoefficient` from `R2NativeCoefficientBinding.lean` (`4794dd56119fc903…`); `threeFamilies`
-from `native-coefficient-norm-build-03/R2NativeCoefficientBinding.lean`; `rowEquiv`, `colEquiv`
-from `R2Root1NativeCoefficientApplication.lean` (`93d9f29fdeee4319…`); `familyLift` (its
-`toFun`) from `R2Root1FullGeometrySupplier.lean` (`c1269b42378e4928…`); `tensorJ`, `fullJ` from
-`R2Section8PCWFullBound.lean` (`acac837acae599c6…`); `treeGaugeDifferences` and `Cotree` from
-`R2Root0NonradialNative.lean` (`7b9d1969599ed56e…`); and the form of `nativePrimitive` from
-`R2AllRootNativeRadialApplication.lean` (`2221a9dfce6bfef3…`), with `Matrix.of sourceSmall` and
-`chartCoframe z root` left as arbitrary parameters `M` and `c`.
+(`~/.cache/toe-native-d3-o22-20261102/section-recovery-20261102/execution/`). Files and sha256:
+* `gamma`, `padded`, `coefficient`: `native-coefficient-independent-review-20261113/R2NativeCoefficientNorm.lean`
+  (`635871f199560ef91a8f87ffbbde9108162517d91fc6edc762b44e16a1d72e34`);
+* `flatCoefficient`, `threeFamilies`: `native-coefficient-independent-review-20261113/R2NativeCoefficientBinding.lean`
+  (`4794dd56119fc90312ada77907d66c705cfa1c30bd2bf98021165f602a46cd0c`);
+* `rowEquiv`, `colEquiv`: `native-coefficient-independent-review-20261113/R2Root1NativeCoefficientApplication.lean`
+  (`93d9f29fdeee4319121ed2a1d74f8646410b9b4c36696bfe256c1dc3fdb3cd19`);
+* `familyLift` (its `toFun`; the source packages it as an `ℝ`-linear map):
+  `native-coefficient-norm-build-09/R2Root1FullGeometrySupplier.lean`
+  (`5e20dbd7451b2e164d5762c6c1b50f4e58ad5972f2084fc181ea5de6e17a6bed`);
+* `tensorJ`, `fullJ`: `native-coefficient-norm-build-23/R2Section8PCWFullBound.lean`
+  (`46922434b2dd9a61d2d69f3c6eb27f7b54cdaca16b7692498b659cedc03e7650`);
+* `Cotree`, `treeGaugeDifferences`: `root0-nonradial-native-build-01/R2Root0NonradialNative.lean`
+  (`7b9d1969599ed56e94505f1dc0997736cebb79425cd6fd97f5a93f6046bf6dc9`);
+* the form of `nativePrimitive`: `all-root-radial-R2AllRootNativeRadialApplication-build-02/R2AllRootNativeRadialApplication.lean`
+  (`1c6bbcb4a18e4e169e60116e03788e1f9b039ad087e966d3d0442cb2945f2329`), with `Matrix.of sourceSmall`
+  and `chartCoframe z root` replaced by arbitrary parameters `M` and `c`, so the result holds for
+  every value they take.
 
 **Results.**
 * `row_index`, `col_index`: the family reindexing sends row `(i, m)` (`i = 3·spin + family`) to
@@ -115,14 +123,17 @@ def eR : Fin 12 × Option (Fin 15) ≃ Fin 192 :=
 
 def eC : Fin 12 × Fin 15 ≃ Fin 180 := finProdFinEquiv
 
+/-- The family index of a spin-family label `a = 3·spin + family`. -/
+def fam (a : Fin 12) : Fin 3 := ⟨a.val % 3, by omega⟩
+/-- The spin index of a spin-family label. -/
+def spin (a : Fin 12) : Fin 4 := ⟨a.val / 3, by omega⟩
+
 theorem row_index : ∀ (a : Fin 12) (m : Fin 16),
-    rowEquiv.symm (finProdFinEquiv (a, m)) =
-      (⟨a.val % 3, by omega⟩, finProdFinEquiv (⟨a.val / 3, by omega⟩, m)) := by
+    rowEquiv.symm (finProdFinEquiv (a, m)) = (fam a, finProdFinEquiv (spin a, m)) := by
   decide +kernel
 
 theorem col_index : ∀ (a : Fin 12) (n : Fin 15),
-    colEquiv.symm (finProdFinEquiv (a, n)) =
-      (⟨a.val % 3, by omega⟩, finProdFinEquiv (⟨a.val / 3, by omega⟩, n)) := by
+    colEquiv.symm (finProdFinEquiv (a, n)) = (fam a, finProdFinEquiv (spin a, n)) := by
   decide +kernel
 
 theorem eR_apply (a : Fin 12) (r : Option (Fin 15)) :
@@ -131,8 +142,8 @@ theorem eR_apply (a : Fin 12) (r : Option (Fin 15)) :
 theorem padded_eq (A : Matrix (Fin 15) (Fin 15) ℂ) (r : Option (Fin 15)) (n : Fin 15) :
     padded A ((finSuccEquiv 15).symm r) n = pad A r n := by
   rcases r with _ | k
-  · simp [padded, pad]
-  · simp [padded, pad]
+  · rfl
+  · rfl
 
 /-! ## The shape -/
 
@@ -145,13 +156,13 @@ theorem fullJ_shape (M : Matrix (Fin 12) (Fin 12) ℂ) :
   rw [fullJ, Matrix.submatrix_apply, eR_apply, eC, Equiv.symm_apply_apply,
     Equiv.symm_apply_apply, tensorJ]
   rcases r with _ | k
-  · simp [incl, pad]
-  · simp only [incl, pad, Option.elim, Fin.succ_inj]
-    simp [Matrix.one_apply, Fin.succ_inj]
+  · have := Fin.succ_ne_zero n
+    simp [incl, pad, Ne.symm this]
+  · simp [incl, pad, Matrix.one_apply, Fin.succ_inj]
 
 /-- The spin-family coefficient: `γ μ` on the spin index, identity on the family index. -/
 def Gam (mu : Fin 4) : Matrix (Fin 12) (Fin 12) ℂ := fun i j =>
-  if i.val % 3 = j.val % 3 then gamma mu ⟨i.val / 3, by omega⟩ ⟨j.val / 3, by omega⟩ else 0
+  if fam i = fam j then gamma mu (spin i) (spin j) else 0
 
 theorem familyLift_shape (mu : Fin 4) (A : Matrix (Fin 15) (Fin 15) ℂ) :
     familyLift (flatCoefficient mu A) = (kronecker (Gam mu) (pad A)).submatrix eR.symm eC.symm := by
@@ -160,7 +171,7 @@ theorem familyLift_shape (mu : Fin 4) (A : Matrix (Fin 15) (Fin 15) ℂ) :
   obtain ⟨⟨b, n⟩, rfl⟩ := eC.surjective j
   simp only [Matrix.submatrix_apply, Equiv.symm_apply_apply, kronecker, kroneckerMap_apply]
   rw [familyLift, Matrix.submatrix_apply, eR_apply, eC, row_index, col_index, threeFamilies]
-  simp only [flatCoefficient, coefficient, Equiv.symm_apply_apply, Gam, Fin.mk.injEq]
+  simp only [flatCoefficient, coefficient, Equiv.symm_apply_apply, Gam]
   rw [padded_eq]
   split_ifs <;> simp
 
@@ -189,11 +200,11 @@ theorem nativePrimitive_covariant (M : Matrix (Fin 12) (Fin 12) ℂ) (root : Fin
   simp only [nativePrimitive, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sum, Matrix.sum_mul,
     Matrix.mul_smul, Matrix.smul_mul]
   congr 1
-  · rw [fullJ_shape, fullJ_shape]
+  · rw [fullJ_shape]
     exact cov_transport (pcw_covariant M ρ)
   · refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun mu _ => ?_
     congr 1
-    rw [familyLift_shape, familyLift_shape, hl]
+    rw [hl, familyLift_shape, familyLift_shape]
     exact cov_transport (link_covariant (Gam mu) h _)
 
 /-- **Unitary link transformations transform every tree gauge difference.** -/
