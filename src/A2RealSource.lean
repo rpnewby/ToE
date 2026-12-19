@@ -208,7 +208,7 @@ theorem a2_sub_corrected (f g : Fin 3) (a b : Fin 15) :
 
 theorem realifyAntilinear_add (A B : Full) :
     realifyAntilinear (A + B) = realifyAntilinear A + realifyAntilinear B := by
-  ext (i | i) (j | j) <;> simp [realifyAntilinear] <;> ring
+  ext (i | i) (j | j) <;> simp only [realifyAntilinear, Matrix.add_apply, Complex.add_re, Complex.add_im, neg_add]
 
 theorem flatten_add (a b : Matrix Row Col ℂ) : flatten (a + b) = flatten a + flatten b := rfl
 
