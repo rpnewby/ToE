@@ -52,6 +52,8 @@ namespace ToE.NativeShape
 open Matrix Kronecker ToE.NativeLinkCovariance
 open scoped BigOperators
 
+noncomputable section
+
 /-! ## Verbatim definitions -/
 
 def gamma : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ := ![
@@ -221,5 +223,7 @@ theorem admitted_covariant (M : Matrix (Fin 12) (Fin 12) ℂ) (root : Fin 5)
     Grow ρ * nativePrimitive M root c links =
       nativePrimitive M root c (fun k => ρ * links k * ρᴴ) * Gcol ρ :=
   nativePrimitive_covariant M root c links _ hu fun q => tree_transform links ρ root q
+
+end
 
 end ToE.NativeShape
