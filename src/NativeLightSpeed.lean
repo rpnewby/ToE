@@ -14,25 +14,28 @@ Under the bridge a quantity of mass dimension `d` is registered at replay `t` as
 A speed is a length per time: if lengths carry dimension `dL` and times `dT`, a speed carries
 `dL - dT`.
 * `speed_persists_iff`: a nonzero speed persists across replays exactly when `dL = dT`, that is
-  when space and time are measured by the same ruler.
+  when space and time carry the same scaling dimension. (A zero speed persists for any dimensions.)
 * `speed_constant`: then its registered value is the same number at every replay.
 So a limiting speed is a dimensionless constant exactly when there is one ruler (the Single
 Ruler law, `SingleRuler`), and it is a conversion between two readings of that ruler, not a free
 dimensionful parameter.
 
-## The native value: one distinction per replay
+## The birth rate is bounded by the small change, not fixed by the six
 
 * `born_count_le`: if at most `b` possibilities are born at the first replay and at most `b` new
   ones at each later replay (the small change Δ₀), then at most `b (t + 1)` are born by replay
   `t`. The birth order advances at most `b` distinctions per replay.
-* `born_count_minimal`: for the minimal small change, one new distinction per replay, the bound is
-  `t + 1`: the native maximal rate is one distinction per replay, so in units of the one ruler
-  the limiting speed is 1.
+* `born_count_minimal`: if at most one possibility is born per replay, at most `t + 1` are born by
+  replay `t`; `stagger_rate` shows the bound is attained. The cap of one birth per replay is an
+  assumption: the six do not impose it (a model of the six can have two births at replay 0), so a
+  native limiting value of 1 is not derived here. It follows only if the small change Δ₀ is taken
+  to be one distinction per replay.
 
 Not shown here: that the birth rate is the propagation speed of physical signals. That needs
 space, which the six do not give (`SixNoSpace`), and the metric bridge (GEO-3).
-Classification: derivation of the dimension and of the native value, conditional on the bridge's
-scale registration; the physical identification stays open.
+Classification: derivation of the dimension condition, conditional on the bridge's scale
+registration; a conditional bound on the birth rate. The unit cap and the physical identification
+stay open.
 -/
 
 namespace ToE.NativeLightSpeed
