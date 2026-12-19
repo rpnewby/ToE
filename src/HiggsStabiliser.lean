@@ -12,7 +12,10 @@ strictly between `a` and `b`.
 The A2 table (`A2Assembly.assembleA2`) is a sum over the four sectors of a family coefficient
 times a fixed signed pairing pattern (`pat`), forward and reverse. Each pattern is annihilated
 by the nine generators of `{A ⊕ 0 ⊕ (-tr A) : A ∈ gl(3)}`: colour on coordinates `0,1,2`
-together with the charge direction `diag(1,1,1,0,-3)`, coordinate `3` fixed.
+together with the charge direction `H = diag(1,1,1,0,-3)`, coordinate `3` fixed. With the weak
+coordinates `3` and `4` swapped relative to `ElectricCharge`, the conventional Hermitian charge is
+`Q = -H/3`. This is a Lie-algebra statement: it says nothing about components of the stabiliser
+group other than the identity component (`-I₅` also fixes every pattern).
 
 Scope: infinitesimal invariance only; the group-level statement for the connected subgroup
 and the lift to the flattened 192 × 180 carrier are not formalised here. That the wedge
