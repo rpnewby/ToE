@@ -1,0 +1,3 @@
+'ToE.A2RealSourceReplay.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSourceReplay.admitted_amended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSourceReplay.admitted_a2_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
