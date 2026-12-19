@@ -168,24 +168,27 @@ theorem a2_d24_fixed (families : Fin 4 → Family) (s : Fin 4) :
     · subst hb; simp
     · have h1 : ¬ (source b.succ = 11) := by
         intro h; exact ((pair_iff b 11 hb).1 h).1 rfl
-      simp [show ((11 : Fin 15).succ : Fin 16) = 12 from rfl, h1]
+      simp [show ((11 : Fin 15).succ : Fin 16) = 12 from rfl]
+      intro _ h; exact absurd h.symm h1
   by_cases hb : b = 11
   · subst hb
     have h1 : ¬ (source a.succ = 11) := by
       intro h; exact ((pair_iff a 11 ha).1 h).1 rfl
-    simp [show ((11 : Fin 15).succ : Fin 16) = 12 from rfl, h1]
+    simp [show ((11 : Fin 15).succ : Fin 16) = 12 from rfl]
+    intro _ h; exact absurd h.symm h1
   have ha' : (a.succ : Fin 16) ≠ 12 := hsa.2 ha
   have hb' : (b.succ : Fin 16) ≠ 12 := hsb.2 hb
-  simp only [ha', hb', if_false, if_true]
+  simp only [ha', hb', ite_false, ite_true, not_false_eq_true]
   by_cases hab : source a.succ = b
   · have hba : source b.succ = a := ((pair_iff a b ha).1 hab).2
-    simp only [hab, hba, if_true]
+    simp only [hab, hba, ite_true]
     subst hab
     have hfw := forward_pair a ha
     have hsec := sector_pair a ha
     have hsg := sign_back a ha
     rw [hfw, hsec, hsg, reverse_succ]
-    cases forward a.succ <;> simp
+    cases hF : forward a.succ <;>
+      simp only [Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_false, ite_true] <;> try rfl
   · have hba : ¬ source b.succ = a := fun h => hab ((pair_iff b a hb).1 h |>.2)
     simp [hab, hba]
 
@@ -206,20 +209,20 @@ theorem a2_unique (families : Fin 4 → Family) (T : Matrix Row Col ℂ)
   have hss : s = s' := by
     by_contra h; exact hz (by simp [assembleA2, h])
   subst hss
-  have ht0 : t ≠ 0 := by intro h; subst h; exact hf (by decide)
+  have ht0 : t ≠ 0 := by intro h; subst h; exact hf (show forward 0 = true by decide)
   obtain ⟨a, rfl⟩ := Fin.exists_succ_eq.2 ht0
-  have ha : a ≠ 11 := by intro h; subst h; exact hf (by decide)
+  have ha : a ≠ 11 := by intro h; subst h; exact hf (show forward (Fin.succ 11) = true by decide)
   have hab : b = source a.succ := by
-    by_contra h; exact hz (by simp [assembleA2, Ne.symm h])
+    by_contra h; exact hz (by simp [assembleA2]; intro _ hb; exact absurd hb h)
   subst hab
   have hrev : forward (source a.succ).succ = true := by
     rw [forward_pair a ha]; simpa using hf
   have key := congrFun (congrFun (hfix s) (g, source a.succ)) (f, a)
   simp only [Matrix.transpose_apply, matterBlock] at key
-  rw [← key, hfw _ _ hrev]
+  rw [key, hfw (s, g, (source a.succ).succ) (s, f, a) hrev]
   have hsym := congrFun (congrFun (a2_d24_fixed families s) (g, source a.succ)) (f, a)
   simp only [Matrix.transpose_apply, matterBlock] at hsym
-  rw [← hsym, a2_forward families _ _ hrev]
+  rw [hsym, a2_forward families (s, g, (source a.succ).succ) (s, f, a) hrev]
 
 /-- **The admitted assembly is not D24-fixed in general.** On the up sector with a non-symmetric
 family, the matter block is not symmetric. -/
@@ -228,8 +231,7 @@ theorem admitted_not_fixed :
   refine ⟨fun _ => Matrix.of fun i j => if i = 0 ∧ j = 1 then 1 else 0, 0, fun h => ?_⟩
   -- target 1 (up) has column state 8 = source 1; target 9 (up) has column state 0 = row of target 1
   have := congrFun (congrFun h ((1 : Fin 3), (8 : Fin 15))) ((0 : Fin 3), (0 : Fin 15))
-  simp [matterBlock, assemble, source, sector, sign] at this
-  revert this; decide
+  simp [matterBlock, assemble, source, sign] at this
 
 end
 
