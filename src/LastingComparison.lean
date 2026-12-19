@@ -28,6 +28,16 @@ Scope: the operator must act on the lasting sector (map `range J` to itself or t
 with a complex structure); an operator on the whole spine space must first be restricted or
 compressed, which is a choice this module does not make.
 
+Independent review (19 Dec, Codex, review.json sha256 e386b2ed, SURVIVES WITH CORRECTION): every
+restricted claim survives and the `n = 4` sector was rechecked by exact arithmetic. The repair is
+the narrower statement: for every real-linear endomorphism of `range J` (under `IsFrame` and
+`hspan`), both parts transport through any pair of restricted comparisons with invertible frame
+matrices. The unrestricted earlier claim stays false (`W = 0` is a comparison map). If an
+operator preserves `range J`, restricting it is canonical; otherwise the hypotheses give the
+canonical orthogonal projection `Phi ∘ chiL = -J²`, and studying the compression loses any
+kernel component of the output, so it does not represent the whole operator; this module does not
+choose it.
+
 Classification: derivation (the restriction step that `AntilinearTransport` assumed).
 -/
 
