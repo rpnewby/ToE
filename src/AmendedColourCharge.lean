@@ -97,11 +97,11 @@ theorem rowAct_block (D : Matrix (Fin 15) (Fin 15) ℂ) (B : Matrix (Fin 16) (Fi
     simp only [Matrix.mul_apply, Fintype.sum_option, rowAct, blockO, b0] at this ⊢
     simp only [finSuccEquiv_symm_none, finSuccEquiv_symm_some, zero_mul, Finset.sum_const_zero,
       add_zero, one_mul]
-    rw [this]
+    simpa only [Matrix.mul_apply] using this
   · have := congrFun (congrFun es i) c
     simp only [Matrix.mul_apply, Fintype.sum_option, rowAct, blockO, Bs] at this ⊢
     simp only [finSuccEquiv_symm_none, finSuccEquiv_symm_some, zero_mul, zero_add]
-    rw [this]
+    simpa only [Matrix.mul_apply] using this
 
 theorem rowAct_block_inv (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X)
     (fam : Fin 4 → Family) (f g : Fin 3) :
@@ -113,6 +113,25 @@ theorem rowAct_block_inv (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X)
     NormedSpace.exp_zero, Matrix.transpose_one, Matrix.mul_one]
 
 /-! ## The flattened carrier -/
+
+/-! ## Kronecker bookkeeping -/
+
+theorem kron_one_mul {m k : Type*} [Fintype m] [DecidableEq m] (R : Matrix m m ℂ)
+    (Y : Matrix (Fin 12 × m) k ℂ) (a : Fin 12) (r : m) (y : k) :
+    (kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) R * Y) (a, r) y = ∑ r2, R r r2 * Y (a, r2) y := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_eq_single a]
+  · simp [kronecker, kroneckerMap_apply, Matrix.one_apply]
+  · intro b _ hb; simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Ne.symm hb]
+  · simp
+
+theorem mul_kron_one_T {n k : Type*} [Fintype n] [DecidableEq n] (ρ : Matrix n n ℂ)
+    (Y : Matrix k (Fin 12 × n) ℂ) (x : k) (a : Fin 12) (c : n) :
+    (Y * (kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) ρ)ᵀ) x (a, c) = ∑ c1, Y x (a, c1) * ρ c c1 := by
+  rw [Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_eq_single a]
+  · simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Matrix.transpose_apply]
+  · intro b _ hb; simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Matrix.transpose_apply, hb]
+  · simp
+
 
 theorem row_bind : ∀ (a : Fin 12) (r : Option (Fin 15)),
     ToE.A2RealSource.rowEquiv.symm (ToE.NativeShape.eR (a, r)) =
@@ -147,15 +166,20 @@ theorem kron_hk (fam : Fin 4 → Family) (R : Matrix (Option (Fin 15)) (Option (
   ext ⟨a, r⟩ ⟨a', c⟩
   have key := congrFun (congrFun (hb (ToE.NativeShape.fam a) (ToE.NativeShape.fam a')) r) c
   simp only [Matrix.mul_apply, Matrix.transpose_apply] at key
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_prod_type, kronecker,
-    kroneckerMap_apply, Matrix.one_apply, hk, ite_mul, one_mul, zero_mul, mul_ite, mul_one,
-    mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
-    Finset.sum_ite_irrel, Finset.sum_const_zero]
-  rw [← key, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun c1 _ => ?_
-  rw [Finset.sum_mul, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun r2 _ => ?_
-  ring
+  rw [mul_kron_one_T]
+  simp only [kron_one_mul, hk]
+  calc ∑ c1, (∑ r2, R r r2 *
+          (ToE.A2RealSource.spinAntisym (ToE.NativeShape.spin a) (ToE.NativeShape.spin a') *
+            blockO (block fam (ToE.NativeShape.fam a) (ToE.NativeShape.fam a')) r2 c1)) * ρ c c1
+      = ToE.A2RealSource.spinAntisym (ToE.NativeShape.spin a) (ToE.NativeShape.spin a') *
+          ∑ c1, (∑ r2, R r r2 *
+            blockO (block fam (ToE.NativeShape.fam a) (ToE.NativeShape.fam a')) r2 c1) * ρ c c1 := by
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun c1 _ => ?_
+        rw [Finset.sum_mul, Finset.sum_mul, Finset.mul_sum]
+        refine Finset.sum_congr rfl fun r2 _ => ?_
+        ring
+    _ = _ := by rw [key]
 
 theorem higgs_invariant (fam : Fin 4 → Family) (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X) :
     ToE.NativeShape.Grow (NormedSpace.exp (L X)) * ToE.A2RealSource.amendedHiggsFull fam *
@@ -186,10 +210,18 @@ theorem amended_colour_charge_covariant (fam : Fin 4 → Family) (X : Matrix (Fi
       simp only [Matrix.conjTranspose_apply, kronecker, kroneckerMap_apply, Matrix.one_apply,
         star_mul', eq_comm (a := a)]
       split_ifs <;> simp
+    have hkk : kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) ρ * kronecker 1 ρᴴ = 1 := by
+      ext ⟨a, x⟩ ⟨a', y⟩
+      rw [kron_one_mul]
+      have := congrFun (congrFun hu' x) y
+      simp only [Matrix.mul_apply] at this
+      by_cases h : a = a'
+      · subst h
+        simpa [kronecker, kroneckerMap_apply, Matrix.one_apply] using this
+      · simp [kronecker, kroneckerMap_apply, Matrix.one_apply, h]
     have : ToE.NativeShape.Gcol ρ * (ToE.NativeShape.Gcol ρ)ᴴ = 1 := by
       rw [ToE.NativeShape.Gcol, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv, hkt,
-        ← Matrix.mul_kronecker_mul, Matrix.one_mul, hu', Matrix.one_kronecker_one,
-        Matrix.submatrix_one_equiv]
+        hkk, Matrix.submatrix_one_equiv]
     rw [this, Matrix.mul_one]
   · exact higgs_invariant fam X hS
 
