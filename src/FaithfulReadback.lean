@@ -17,13 +17,14 @@ without error by one reader D : Λ → Ω.
 * `Q_iff_readback_C`: Q holds exactly when the record is readable and C holds from some
   replay on.
 
-Reading. Of the six, C is the only condition not forced by asking that the record last, be
-complete, be finite and be readable. C says the record is a function. Together with
-`Closure.absorbing_needs_C`, C is also what makes completion absorbing. So C is the one
-genuine choice among the six; the other five are what "a readable lasting record of at least
-two things" means. The prior itself (lasting, complete, finite, readable) is stated, not
-derived. Classification: decomposition. O, A, F and S are restatements of clauses of the
-prior; R is derived; C is shown independent of it.
+Reading. Given the Readback prior, O holds and R, A, F and S hold from some replay on; C alone
+among the six can fail, even eventually. Q is equivalent to Readback together with eventual C.
+C says the record is a function; with persistence and totality it prevents further additions
+while it holds (`Closure.absorbing_needs_C`). The prior is stated, not derived, and is stronger
+than the five it yields taken together: its uniform list of marks and its stabilisation of the
+whole record do not follow from O, R, A, F and S. Classification: decomposition. O and F are
+direct clauses of the prior; A follows from the uniform list and S from stabilisation; R is
+derived; C is shown independent of it.
 -/
 
 namespace ToE.FaithfulReadback
