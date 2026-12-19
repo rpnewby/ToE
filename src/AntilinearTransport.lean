@@ -73,7 +73,7 @@ theorem antiPart_anticomm (hJ : ∀ x, J (J x) = -x) (hJ' : ∀ y, J' (J' y) = -
 
 /-- **Uniqueness.** If `X = A + B` with `A` commuting and `B` anticommuting with the complex
 structures, then `A` and `B` are the linear and antilinear parts. -/
-theorem decomp_unique (hJ : ∀ x, J (J x) = -x) (hJ' : ∀ y, J' (J' y) = -y)
+theorem decomp_unique (_hJ : ∀ x, J (J x) = -x) (hJ' : ∀ y, J' (J' y) = -y)
     {A B : E →ₗ[ℝ] F} (hA : A ∘ₗ J = J' ∘ₗ A) (hB : B ∘ₗ J = -(J' ∘ₗ B)) :
     linPart J J' (A + B) = A ∧ antiPart J J' (A + B) = B := by
   have hA' : ∀ x, J' (A (J x)) = -A x := fun x => by
