@@ -1,0 +1,6 @@
+'ToE.ReassignCost.burden_r1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReassignCost.burden_r2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReassignCost.cost_r1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReassignCost.cost_r2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReassignCost.not_function_of_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ReassignCost.cost_graph' depends on axioms: [propext, Classical.choice, Quot.sound]

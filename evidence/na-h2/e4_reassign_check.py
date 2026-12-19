@@ -23,7 +23,7 @@ def burden(r):
     poss = collections.Counter(a for a, _ in r); marks = collections.Counter(b for _, b in r)
     missing = sum(1 for a in range(3) if poss[a] == 0)
     doubled = sum(1 for a in range(3) if poss[a] >= 2)
-    coll = sum(m * (m - 1) for m in marks.values())
+    coll = len({(a, b) for a, m in r for b, n in r if a != b and m == n})  # ordered pairs sharing a mark (Lean `collisions`)
     return missing, doubled, coll
 
 for w in [(1, 1, 1), (1, 2, 2), (1.5, 1, 1)]:

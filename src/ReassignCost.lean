@@ -22,12 +22,17 @@ the same possibility (cost 1), and every other surplus or missing pair costs 1 t
   exhaustively by the script, not in Lean.)
 
 Exhaustive check (`evidence/na-h2/e4_reassign_check.py`, all 512 records, weightings (reassign, add,
-delete) = (1,1,1), (1,2,2), (1.5,1,1)): the cost is never a function of the burden triple (six to nine
-classes split, including (0,1,2), witnessed here in Lean), and it vanishes exactly on permutation
-graphs.
+delete) = (1,1,1), (1,2,2), (1.5,1,1)): the cost is never a function of the burden triple (eight, nine
+and nine of the eighteen burden classes split, including (0,1,2), witnessed here in Lean), and it
+vanishes exactly on permutation graphs.
 
-Reading: E4, like NA-H1 C5, is a cost on records, not a realisation of the burden family. It does not
-select the Υ weights. Classification: no-go; OPS-1 stays open.
+Reading (independent review 19 Dec, Codex, review.json sha256 134adeeb, SURVIVES WITH CORRECTION):
+minimum repair to a permutation graph with unit moves, additions and deletions is a modelling choice.
+No exact representation by the burden counts exists on the full record domain (the same witnesses
+exclude real weights: with prices R < A + D, `r2` costs D and `r1` costs D + R). E4 does not fix the
+addition and deletion prices and gives no rule for deriving burden weights indirectly, so other
+readings of "selects Υ" are not excluded here. Classification: no-go for exact burden representation;
+OPS-1 stays open.
 -/
 
 namespace ToE.ReassignCost
