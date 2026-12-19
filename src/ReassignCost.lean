@@ -18,7 +18,8 @@ the same possibility (cost 1), and every other surplus or missing pair costs 1 t
   2 and 1.
 * `not_function_of_burden`: so no function of the burden counts (missing, doubled, collisions)
   equals the reassignment cost; in particular no weighting of the burden family realises it.
-* `cost_zero_iff`: the cost vanishes exactly on injective graphs (null separation holds).
+* `cost_graph`: permutation graphs cost nothing. (That the cost vanishes only on them is checked
+  exhaustively in the script below, not in Lean.)
 
 Exhaustive check (all 512 records, unit costs and the weightings (1,2,2) and (1.5,1,1)): the cost is
 never a function of the burden triple; the classes (0,1,2) and (0,2,6) are each split.
@@ -67,8 +68,7 @@ theorem not_function_of_burden :
   rw [cost_r2, burden_r2.1, burden_r2.2.1, burden_r2.2.2] at h2
   omega
 
-/-- **Null separation**: the cost vanishes exactly on permutation graphs. -/
-theorem cost_zero_iff : ∀ r : Rec, reassignCost r = 0 ↔ ∃ σ, r = graph σ := by
-  decide
+/-- Permutation graphs cost nothing. -/
+theorem cost_graph : ∀ σ : Equiv.Perm (Fin 3), reassignCost (graph σ) = 0 := by decide
 
 end ToE.ReassignCost
