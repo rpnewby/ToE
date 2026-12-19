@@ -1,0 +1,4 @@
+'ToE.MaximalLasting.classify4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MaximalLasting.single_frequency4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MaximalLasting.lasting_dim4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.MaximalLasting.lasting_max4' depends on axioms: [propext, Classical.choice, Quot.sound]
