@@ -1,0 +1,3 @@
+'ToE.FaithfulReadback.readback_five' does not depend on any axioms
+'ToE.FaithfulReadback.readback_not_C' depends on axioms: [propext]
+'ToE.FaithfulReadback.Q_iff_readback_C' depends on axioms: [propext, Classical.choice, Quot.sound]
