@@ -102,10 +102,14 @@ theorem cz_eq (M : Matrix m n ℤ) : cz M = M.map (Int.castRingHom ℂ) := rfl
 theorem annC_of_int {D : Matrix (Fin 15) (Fin 15) ℤ} {M : Matrix (Fin 16) (Fin 15) ℤ}
     (h : Annihilates D M) : AnnC (cz D) (cz M) = 0 := by
   unfold Annihilates at h
-  have h' := congrArg (fun A => A.map (Int.castRingHom ℂ)) h
-  simp only [Matrix.map_add, Matrix.map_mul, Matrix.transpose_map, Matrix.map_zero, map_zero] at h'
-  rw [AnnC, ← rowLift_cz, cz_eq, cz_eq, cz_eq]
-  simpa [Matrix.transpose_map] using h'
+  have e : (rowLift D * M + M * Dᵀ).map (Int.castRingHom ℂ) =
+      (0 : Matrix (Fin 16) (Fin 15) ℤ).map (Int.castRingHom ℂ) := by rw [h]
+  rw [Matrix.map_add _ (map_add (Int.castRingHom ℂ)), Matrix.map_mul, Matrix.map_mul,
+    Matrix.map_zero _ (map_zero (Int.castRingHom ℂ))] at e
+  have ht : (Dᵀ).map (Int.castRingHom ℂ) = (cz D)ᵀ := by ext i j; rfl
+  rw [ht] at e
+  rw [AnnC, ← rowLift_cz]
+  exact e
 
 /-! ## Every element of `{A ⊕ 0 ⊕ (-tr A)}` annihilates every pattern -/
 
