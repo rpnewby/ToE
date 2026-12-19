@@ -40,3 +40,21 @@ Oleans: `R2QHSourceReconstructionApplication.olean` from `qh-kernel-build-74`, s
 `qh-kernel-build-55`, sha256 `b7d0c9c84a842490e58f410702e3ec2f9f8940a595b105b3908ab46fea8758a4`;
 `A2Assembly.olean` from the verify tree, sha256
 `b5feb59824e77a7875345818a8493e262a521a1ccc5c8910714732e642504dca`.
+
+## A2 against the chain-built corrected source (19 December 2026)
+
+`A2RealSourceReplay.lean` checks the generic `ToE.A2RealSource` definitions against the chain-built
+`GM.P17Step8CorrectedRealSource` (file `execution/DEEP/step8-native-chart-numer~771d/Step8CorrectedRealSource.lean`,
+sha256 `e75f0d58b978b1dff149e98a84054899fe93e999ad42421c831529f664fcfc1f`). No olean of that file exists
+and its first import, `P17OriginalDPQFamilyBinding`, is absent from the recovery tree, so the file was
+compiled against the admitted native oleans with that one line replaced by
+`import R2QHFullAssemblyError` and `import R2AllRootNativeRadialApplication` (resulting olean sha256
+`cd020a4a1493487d4224adda5ca5d1d6b8eba9a16120d9d3eedbd72a704777c2`); the rest of the file is unchanged and
+its own axiom reports are standard. By `rfl`: `flatten`, `originalMatterTable`, `correctedMatterTable`,
+and `correctedRealSource root z links r` equal the generic definitions at `exactFamilies` and
+`nativePrimitive root z links`. Then `admitted_amended`: the A2-amended admitted source equals the
+chain-built corrected source plus `r` times the realified oriented skew Higgs term, at every root,
+coframe, cotree and radius; `admitted_a2_sub`: on the admitted families A2 minus the chain-built
+corrected table is the oriented skew part. Output in `A2RealSourceReplay-output.log` (standard axioms). The binding holds in this replay environment;
+certifying the original import environment needs `P17OriginalDPQFamilyBinding` restored (review 4bbec38b).
+`A2RealSource.olean` sha256 `69f7e10544b268d638939e6c42e3f7a339442d7d11b3086fbe26efb875124261`.
