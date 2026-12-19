@@ -2,7 +2,7 @@ import Mathlib
 import LeastDisturbance
 
 /-!
-# NA-H1 candidate C3: least disturbance is least burden of the history
+# NA-H1 candidate C3: least disturbance is least endpoint burden
 
 Protocol: rpnewby/GRA `docs/NA_H1_PROTOCOL.md` (PR #179), Part B, candidate C3 ("endpoint economy:
 the economy that characterises the six, least burden, applied to the pair of endpoint
@@ -18,14 +18,23 @@ of distinct registered pairs across both.
 * `economy_iff_three_cycle`: on at least three possibilities, a non-involution has least endpoint
   burden among all non-involutions exactly when it is a three-cycle.
 
-Reading. Least disturbance (P2) is the same least-burden principle that characterises the six
-(`EconomicalRecord`, `DistinctRows`, `LocalStability`), applied to the history's two endpoint
-registrations instead of the settled record alone. So C3 unifies P2 with economy: one principle,
-least burden, read on records and on histories. It is not a derivation from the six: that economy
-should extend from the settled record to the history is itself the premise. Under the protocol's
-rule this is a relocation (P2 becomes "economy applies to histories"), not a derivation.
+Reading. Least disturbance (P2) is, exactly, global minimisation of the distinct pairs registered
+across the two endpoint registrations, among non-involutions on a fixed carrier. So C3 restates P2
+as an endpoint-economy principle. It is not a derivation from the six: a four-cycle in a model of
+the six satisfies P1 and fails P2, and without the restriction to non-involutions the identity is
+the minimiser.
 
-Classification: relocation and unification (C3: P2 equals least burden of the history).
+Independent review (19 Dec, Codex, review.json sha256 cfa4dbf4, SURVIVES WITH CORRECTION; every
+permutation checked up to eight possibilities): the counting theorems and the relocation survive,
+as an exact reformulation conditional on P1, a fixed carrier and global minimisation of distinct
+pairs across the two endpoints (the protocol does not independently justify deduplicating or
+minimising over this class, and the count is not a cost of the whole history). The reading that
+this is literally the economy of `EconomicalRecord` and `LocalStability` FAILS: those concern a
+single readable record with different admissible alternatives (for `(0 1 2)` the endpoint rows
+`{0,1}, {1,2}, {2,0}` are improved by `LocalStable`'s moves), so only a shared counting objective, an
+analogy, remains.
+
+Classification: relocation (C3: P2 equals least endpoint burden among non-involutions).
 -/
 
 namespace ToE.EndpointEconomy

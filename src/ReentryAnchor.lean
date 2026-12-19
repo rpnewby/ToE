@@ -21,11 +21,20 @@ so a law about re-entry cannot see whether σ fixes anything.
   no fixed point and whose settled registration, hence its re-entry, is the identity. So re-entry
   exists with no possibility left unchanged by settlement.
 
-Reading. C1 fails as a derivation: the re-entry law needs no retained point. P3 and P4 remain
-premises (or, by `AnomalySelectsFour`, equivalent to the matter-content premise given least
-disturbance). This is a no-go for C1.
+Reading. C1 fails for the settled inverse: inverting the settled registration needs no
+possibility left unchanged by settlement.
 
-Classification: no-go (C1).
+Independent review (19 Dec, Codex, review.json sha256 cfa4dbf4, SURVIVES WITH CORRECTION): the
+theorems survive and refute necessity for the settled inverse. As an unconditional no-go for OPS-2
+or for any replay anchor it FAILS: `ReentryDerived.reentry_exists` assumes persistence at every
+replay, which `refSys c3` violates at replay 0, and under global persistence and single-valuedness
+the first complete registration already equals the settled one, so σ = 1 and P1 fails. A
+cross-time anchor `ρ (k x) = x` is exactly `σ x = x`; imposing that some anchor exists is a
+postulate, and even with P1 and P2 a three-cycle on five possibilities has two anchors, so
+existence does not give P4; uniqueness of the anchor is P3 itself. So C1 relocates P3 to "the
+replay has exactly one anchor" and derives nothing.
+
+Classification: no-go for the settled inverse; relocation for a cross-time anchor (C1).
 -/
 
 namespace ToE.ReentryAnchor
