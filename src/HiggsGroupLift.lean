@@ -13,9 +13,9 @@ algebra, and every family block `B` of the A2 table. Exponentiating:
 * `a2_block_group_invariant`: every family block of the A2 table is fixed by
   `exp (rowLift (L X))` on rows and `exp (L X)` on columns, for every `X` in the algebra.
 
-Scope: this covers the elements `exp X` of the identity component; it does not identify
-`exp (rowLift D)` with the `1 ⊕ ρ` form used by `NativeShape`, and does not lift to the flattened
-192 × 180 carrier with the spin factor.
+Scope: this covers the elements `exp X` of the identity component. The `1 ⊕ ρ` form used by
+`NativeShape` and the flattened 192 × 180 carrier with the spin factor are handled in
+`AmendedColourCharge`.
 -/
 
 noncomputable section
