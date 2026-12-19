@@ -1,0 +1,4 @@
+'ToE.BlockRotation.relabel_on_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BlockRotation.block_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BlockRotation.block_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.BlockRotation.block_angle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'ToE.SiteCarrier.pm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SiteCarrier.perm_entry_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SiteCarrier.close_perm_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SiteCarrier.continuum_links_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SiteCarrier.induced_connection_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.SiteCarrier.eventually_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]

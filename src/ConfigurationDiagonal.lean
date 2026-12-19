@@ -18,9 +18,14 @@ reaches every configuration.
 
 All three use no axioms, not even `propext`: the diagonal argument is constructive.
 
-What this does not settle: whether GM's generators form the completed function space `ℕ → Bool`
-as an object. Lean's type theory takes function types as given; that formation step is the open
-premise, and the cardinal hierarchy of Cantor follows from it with this result.
+Where this sits: it is the elementary core of results already in the repository.
+`GenerativeCondition` takes the generator space as the completed collection of
+isomorphism-invariant predicates and proves it uncountable, with finite combinations of a countable
+base missing some condition. `ConditionLattice` (GCPU-05) locates GM's two infinities: the six
+conditions give exactly ℵ₀ eventual universes; dropping S or C makes which replays change the
+registration a free two-state choice at every step, the configuration space here, and gives exactly
+𝔠; dropping R, A or F gives more than any set within `Type`. Like every module, this one uses
+Lean's function types and a countably infinite replay index; it adds no premise.
 -/
 
 namespace ToE.ConfigurationDiagonal

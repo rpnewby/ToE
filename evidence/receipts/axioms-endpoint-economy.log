@@ -1,0 +1,5 @@
+'ToE.EndpointEconomy.endpoint_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EndpointEconomy.diag_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EndpointEconomy.endpoint_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EndpointEconomy.burden_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EndpointEconomy.economy_iff_three_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'ToE.EditBurden.burden_rShare2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.burden_rShare3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.collisions_rShare2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.collisions_rShare3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.edit_rShare2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.edit_rShare3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.no_linear_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EditBurden.edit_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+'ToE.A2RealSource.corrected_eq_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.a2_singlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.a2_matter_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.d24_fixes_a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.a2_sub_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.realifyAntilinear_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.amended_sub_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSource.amended_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
