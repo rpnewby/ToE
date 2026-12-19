@@ -93,8 +93,7 @@ theorem count_contingent (n : ℕ) : Contingent fun s => Nat.card s.Ω = n := by
   intro T hT
   have h2 := hT (canon (n + 2)) fun c _ => canon_all (n + 2) (by omega) c
   have h3 := hT (canon (n + 3)) fun c _ => canon_all (n + 3) (by omega) c
-  simp at h2 h3
-  omega
+  simp at h2 h3 <;> omega
 
 /-! ## Onset relations -/
 
