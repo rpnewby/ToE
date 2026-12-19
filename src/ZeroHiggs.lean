@@ -3,17 +3,19 @@ import Mathlib
 /-!
 # The zero-Higgs boundary of a gauge-covariant source (P17-4)
 
-The amended native source has the form `S r = P + r • H`: the gauge-covariant primitive `P`
-(`NativeLinkCovariance`: it intertwines every gauge element once the links are transformed,
-`P ↦ P'`) plus the Higgs term `H` scaled by the radial value `r`. The Higgs table is invariant only
+Conditionally on the primitive's shape (below), the amended native source has the form
+`S r = P + r • H`: the primitive `P` (which `NativeLinkCovariance` shows intertwines a gauge element
+when the links are transformed with it, `P ↦ P'`) plus the Higgs term `H` scaled by the radial
+value `r`. The Higgs table is invariant only
 under a subgroup (colour and electric charge, recorded in EKOS 8 December). Everything here is over
 the reals, so the conjugate-linear Higgs term enters as a real-linear matrix after realification.
 
 * `covariant_iff`: for a gauge element `(Lr, Lc)` under which `P` is covariant, the source at
   radius `r` is covariant exactly when `r = 0` or the element preserves the Higgs term.
-* `symmetry_at_zero`, `symmetry_off_zero`: so at `r = 0` the residual symmetry is every gauge element
-  under which `P` is covariant, and at every `r ≠ 0` it is exactly the stabiliser of `H`. The
-  symmetry enhances at the boundary and is constant on each side.
+* `symmetry_at_zero`, `symmetry_off_zero`: so, among the actions for which `P` is covariant, at
+  `r = 0` every one is a symmetry and at every `r ≠ 0` exactly those that also preserve `H`. The
+  symmetry is constant on `r ≠ 0`; it strictly enhances at `r = 0` exactly when some such action
+  fails to preserve `H` (the EKOS-recorded Higgs stabiliser says weak SU(2) and hypercharge do).
 * `source_continuous`, `source_zero`: the source depends continuously (affinely) on `r` and equals
   the primitive at `r = 0`, so the `r = 0` sector is the continuous limit of the `r ≠ 0` sector.
 * `gram_continuous`: the Gram matrix `Sᵀ S`, whose eigenvalues are the squared masses, is continuous
@@ -24,7 +26,10 @@ source has this form by definition: `nativeRadialSource root z links r = nativeP
 + r • reconstructedQH` (`R2AllRootNativeRadialApplication.lean`, sha256 2221a9df, in the native
 section-recovery build). What stays open is that `nativePrimitive` has the covariant shape of
 `NativeLinkCovariance` (the identity recorded under P17-1), and the Higgs stabiliser is the
-EKOS-recorded result, not proved here.
+EKOS-recorded result, not proved here. Not characterised here: the conjugate-linear Higgs block
+and any Nambu doubling or constraints in the physical state count (this is a real-matrix theorem
+after realification), and any universal mass multiplicity or massless mode at `r = 0` (the Gram
+spectrum at zero is whatever `P` gives). Corrected after independent review, 19 December 2026.
 -/
 
 namespace ToE.ZeroHiggs
