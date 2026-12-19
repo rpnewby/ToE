@@ -97,11 +97,11 @@ theorem rowAct_block (D : Matrix (Fin 15) (Fin 15) ℂ) (B : Matrix (Fin 16) (Fi
     simp only [Matrix.mul_apply, Fintype.sum_option, rowAct, blockO, b0] at this ⊢
     simp only [finSuccEquiv_symm_none, finSuccEquiv_symm_some, zero_mul, Finset.sum_const_zero,
       add_zero, one_mul]
-    simpa only [Matrix.mul_apply] using this
+    exact this
   · have := congrFun (congrFun es i) c
     simp only [Matrix.mul_apply, Fintype.sum_option, rowAct, blockO, Bs] at this ⊢
     simp only [finSuccEquiv_symm_none, finSuccEquiv_symm_some, zero_mul, zero_add]
-    simpa only [Matrix.mul_apply] using this
+    exact this
 
 theorem rowAct_block_inv (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X)
     (fam : Fin 4 → Family) (f g : Fin 3) :
@@ -129,7 +129,8 @@ theorem mul_kron_one_T {n k : Type*} [Fintype n] [DecidableEq n] (ρ : Matrix n 
     (Y * (kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) ρ)ᵀ) x (a, c) = ∑ c1, Y x (a, c1) * ρ c c1 := by
   rw [Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_eq_single a]
   · simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Matrix.transpose_apply]
-  · intro b _ hb; simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Matrix.transpose_apply, hb]
+  · intro b _ hb; simp [kronecker, kroneckerMap_apply, Matrix.one_apply, Matrix.transpose_apply, hb,
+      Ne.symm hb]
   · simp
 
 
