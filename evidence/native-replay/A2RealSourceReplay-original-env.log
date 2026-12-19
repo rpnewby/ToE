@@ -1,0 +1,13 @@
+== P17Section8CurvedPCWSourceBridge (0, '547bb92ea6b7e05404fe0d7458cecce6c34b0b4cd7e5ed14b89eb9555cfbfc47')
+== P17ExteriorHodgeUnitBasisGenerator (0, 'f074d85695035b5c0fa5c1c8243e4f30edcab372f64058c5fe6a4897c0a881ef')
+== P17ExteriorHodgeHiggsGenerator (0, '172f71601980719bdb73ca97fc348a1131fa4544e510a0f90bb4d3ce63a96dd8')
+== P17RetainedPolarFamilyAction (0, 'fb55edd908e8c4016fcb10cf9076f5af870d0eeab510fa9823dab8aaffb26e64')
+== P17OriginalDPQFamilyBinding (0, 'b666e44e7113e7d8ec11c44425789d0d15a5ffda0fd515d2a67fa9e9bcb3f51c')
+== Step8CorrectedRealSource (0, 'e75f0d58b978b1dff149e98a84054899fe93e999ad42421c831529f664fcfc1f')
+STEP8 BUILT True
+REPLAY<<<
+'ToE.A2RealSourceReplay.source_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSourceReplay.admitted_amended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2RealSourceReplay.admitted_a2_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+>>> 0
+step8 olean 5c312b06a95bfca8957f0be6623f82f8f39da71f2d1be370a1049caa8ceaa22c

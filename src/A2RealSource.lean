@@ -40,9 +40,10 @@ review.json sha256 4bbec38b, SURVIVES WITH CORRECTION; every one of 2025 matter 
 family entries rechecked): by `rfl`, the generic definitions at `exactFamilies` and
 `nativePrimitive root z links` are the chain-built `GM.P17Step8CorrectedRealSource` ones, so the
 amended source uses the native primitive itself (its PCW section and gauge-link terms), which resolves
-the operand mismatch found in the earlier numerical identification. That binding holds in the replay
-environment, where the Step 8 file's absent import `P17OriginalDPQFamilyBinding` is replaced by the
-modules supplying its names; certifying the original environment needs that module restored.
+the operand mismatch found in the earlier numerical identification. The binding was first
+replayed with the Step 8 file's import `P17OriginalDPQFamilyBinding` swapped for the modules supplying
+its names, and then in the original import environment, rebuilt from unedited sources with the Step 8
+file unchanged (`build_original_environment.py`, `A2RealSourceReplay-original-env.log`).
 
 Scope. For a common primitive and family the two real sources differ exactly when `r ≠ 0` and the
 admitted square matter block has a nonzero skew part (`amended_zero` gives the `r = 0` case). For
