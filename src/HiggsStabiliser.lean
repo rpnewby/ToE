@@ -143,4 +143,50 @@ theorem stab_annihilates (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X) (s : F
     annC_of_int (gen_21 s fw), annC_of_int (gen_diag0 s fw), annC_of_int (gen_diag1 s fw),
     annC_of_int (gen_diag2 s fw), smul_zero, add_zero]
 
+/-! ## The A2 table: family coefficients times patterns -/
+
+theorem pat_cast (s : Fin 4) (fw : Bool) (t : Fin 16) (c : Fin 15) :
+    ((pat s fw t c : ℤ) : ℂ) = if sector t = s then
+      (if t ≠ 12 ∧ forward t = fw ∧ c = source t then
+        (if fw then (signZ t : ℂ) else (signZ (reverse t) : ℂ)) else 0) else 0 := by
+  unfold pat
+  by_cases h1 : sector t = s <;> by_cases h2 : t ≠ 12 ∧ forward t = fw ∧ c = source t <;>
+    simp only [h1, h2, true_and, and_true, false_and, and_false, if_true, if_false] <;>
+    (try split_ifs) <;> simp_all
+
+theorem sign_cast (t : Fin 16) : sign t = (signZ t : ℂ) := by
+  unfold sign signZ; split_ifs <;> simp
+
+/-- One family block of the A2 table. -/
+def block (fam : Fin 4 → Family) (f g : Fin 3) : Matrix (Fin 16) (Fin 15) ℂ :=
+  fun t c => assembleA2 fam (0, f, t) (0, g, c)
+
+theorem block_decomp (fam : Fin 4 → Family) (f g : Fin 3) :
+    block fam f g = ∑ s, (fam s f g • cz (pat s true) + fam s g f • cz (pat s false)) := by
+  ext t c
+  simp only [block, Matrix.sum_apply, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, cz,
+    Matrix.map_apply, pat_cast, mul_ite, mul_zero, Finset.sum_add_distrib, Finset.sum_ite_eq,
+    Finset.mem_univ, if_true]
+  unfold assembleA2
+  simp only [if_true]
+  by_cases h12 : t = 12
+  · simp [h12]
+  · by_cases hc : c = source t
+    · cases hf : forward t <;> simp [h12, hc, hf, sign_cast]
+    · simp [h12, hc]
+
+theorem annC_add_right (D : Matrix (Fin 15) (Fin 15) ℂ) (P Q) : AnnC D (P + Q) = AnnC D P + AnnC D Q := by
+  simp only [AnnC, Matrix.mul_add, Matrix.add_mul]; abel
+
+theorem annC_smul_right (D : Matrix (Fin 15) (Fin 15) ℂ) (c : ℂ) (P) : AnnC D (c • P) = c • AnnC D P := by
+  simp only [AnnC, Matrix.mul_smul, Matrix.smul_mul, smul_add]
+
+/-- **The A2 Higgs table is infinitesimally invariant under colour and charge.** For every `X`
+in `{A ⊕ 0 ⊕ (-tr A) : A ∈ gl(3)}` and every pair of families, the family block of the A2
+table satisfies `rowLift (L X) * B + B * (L X)ᵀ = 0`, whatever the family matrices are. -/
+theorem a2_block_annihilated (fam : Fin 4 → Family) (X : Matrix (Fin 5) (Fin 5) ℂ)
+    (hS : InStab X) (f g : Fin 3) : AnnC (L X) (block fam f g) = 0 := by
+  rw [block_decomp, Fin.sum_univ_four]
+  simp only [annC_add_right, annC_smul_right, stab_annihilates X hS, smul_zero, add_zero]
+
 end ToE.HiggsStabiliser
