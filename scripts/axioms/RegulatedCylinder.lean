@@ -1,0 +1,4 @@
+import RegulatedCylinder
+#print axioms ToE.RegulatedCylinder.summable_of_finite_cells
+#print axioms ToE.RegulatedCylinder.regulated_cylinder_tendsto
+#print axioms ToE.RegulatedCylinder.regulated_ratio_tendsto

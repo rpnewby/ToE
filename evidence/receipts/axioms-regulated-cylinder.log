@@ -1,0 +1,3 @@
+'ToE.RegulatedCylinder.summable_of_finite_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RegulatedCylinder.regulated_cylinder_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.RegulatedCylinder.regulated_ratio_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
