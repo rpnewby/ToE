@@ -36,6 +36,8 @@ namespace ToE.LastingComparison
 open ToE.NativeComplex ToE.NativeComparison ToE.AntilinearTransport
 open scoped InnerProductSpace Matrix
 
+noncomputable section
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {d : ℕ} {J : E →ₗ[ℝ] E} {e : Fin d → E}
 
@@ -151,5 +153,7 @@ theorem lasting_anti4 (W W' : Matrix (Fin 5) (Fin 5) ℂ) (hW : IsUnit W.det)
       antiPart (iMul 5) (iMul 5)
         (transport (matEquiv frame4 span4 W hW) (matEquiv frame4 span4 W' hW') X) :=
   lasting_anti frame4 span4 W W' hW hW' X
+
+end
 
 end ToE.LastingComparison
