@@ -34,13 +34,23 @@ the admitted entry.
   family (so the forward blocks are the admitted principal roots: D3).
 * `a2_d24_fixed`: for every family, the matter block of A2 is symmetric under exchanging the
   (family, state) indices, so the D24 symmetrisation leaves A2 unchanged and loses nothing.
-* `a2_unique`: A2 is the only table with the admitted support that agrees with the admitted assembly
-  on forward and singlet targets and is fixed by D24.
-* `admitted_not_fixed`: the admitted assembly is not D24-fixed for a non-symmetric family, so the
-  D24 symmetrisation of the admitted table loses information.
+* `a2_unique`: any table whose support lies in the support of A2, that agrees with the admitted
+  assembly on forward and singlet targets and whose matter block is symmetric, is A2 (the support
+  hypothesis is stated literally and includes accidental zeros of the families).
+* `admitted_not_fixed`: for some (non-symmetric) families the admitted assembly is not D24-fixed. This
+  is failure in general; it is not a test on the admitted principal-root families.
 
-Scope. This is the amendment as a Lean definition on the copied native conventions. It is not yet
-replayed inside the native project, nor admitted to EKOS; D1 is a declared premise, not derived.
+Native replay (`evidence/native-replay/A2AssemblyReplay.lean`): the copied definitions are the
+admitted ones by `rfl`, the admitted Higgs block is `flatten (assemble reconstructedFamilies)`, and A2
+on those families is D24-fixed and keeps the admitted forward entries. Independent review 19 Dec
+(Codex, review.json sha256 4f8b50a0, SURVIVES WITH CORRECTION) checked all fifteen columns and the
+reverse coefficient against `d24_two.py`.
+
+Scope. D1 is a declared premise and is not formalised here: for a family `F` the reverse Gram is
+`conj (F Fᴴ)` while D1 asks for `conj (Fᴴ F)`, which agree when `F` is normal (true of the Hermitian
+principal roots). The test script's full operator uses `S ⊗ A` while the typed assembly pairs equal
+spin indices; this file does not identify the two full operators. No equality with the chain-built
+object and no EKOS admission follows.
 -/
 
 namespace ToE.A2Assembly
