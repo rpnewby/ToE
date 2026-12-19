@@ -18,18 +18,30 @@ Abstraction. A history is read here only through which replays are complete: `c 
 * `latest_not_causal`: no causal rule picks, on every history, the latest complete replay before
   the first replay from which every replay is complete (settling): two histories agree up to
   replay 0, yet their latest pre-settling complete replays are 0 and 2.
-* `second_causal`: the second complete replay is also a causal rule, and it differs from the first
-  on a history with two complete replays (`second_ne_first`). So causality does not single out
-  the earliest rule.
+* `second_causal`: the second complete replay is a causal rule on histories with two complete
+  replays, and differs from the first there (`second_ne_first`).
 * `first_least`: the earliest rule is the least of all rules that return a complete replay.
 
-Reading. The causality requirement (the reference must be fixed by the record available when it
-is chosen) rules out the "latest" rule the earlier review raised, but not every alternative;
-what selects the earliest rule is minimality (choose as soon as the record allows). So C6
-relocates the OPS-3 stipulation to "the reference is fixed causally and as early as possible".
-That is a principle, not a theorem of the six.
+* `causal_forces_first`: on all histories with some complete replay, every causal rule that
+  returns a complete replay is the earliest rule (added after independent review, which found the
+  first reading, "causality does not select the earliest", false on this domain).
 
-Classification: relocation (C6, OPS-3) with a no-go for the latest rule.
+Reading. Relative to the supplied completeness bits, causality alone singles out the earliest
+rule on the full domain; the second-complete rule is causal only on the narrower domain of
+histories with two complete replays.
+
+Independent review (19 Dec, Codex, review.json sha256 df5c241a, SURVIVES WITH CORRECTION): the
+abstract results survive. Two readings FAIL and are withdrawn: (1) native causality is not
+established, because completeness onto the settled marks is not determined by a prefix of the
+record (identical initial injections can continue on the same marks or switch to new ones), so
+this is causality relative to supplied completeness bits, and a native version needs either a
+proof that equal record prefixes fix those bits or the settled marks supplied in advance as a
+premise; (2) permanent completeness is not native settling (complete registrations can permute
+the same marks; `refSys` with a swap at replay 0 is complete from 0 but settles at 1), so the
+latest no-go is abstract. The registered C6 target (closure as the first invariant replay, C0)
+and OPS-3 stay unresolved: no C0 predicate or bridge from invariance to the reference is given.
+
+Classification: conditional derivation of the earliest rule from causality (relative to completeness bits); OPS-3 unresolved.
 -/
 
 namespace ToE.ReferenceRule
@@ -66,6 +78,27 @@ theorem first_causal : Causal first HasComplete := by
 theorem first_least (R : (ℕ → Prop) → ℕ) (hR : ∀ c, HasComplete c → c (R c)) (c : ℕ → Prop)
     (hc : HasComplete c) : first c ≤ R c :=
   first_min hc (hR c hc)
+
+/-- The history complete only at replay `m`. -/
+def only (m : ℕ) (t : ℕ) : Prop := t = m
+
+/-- **Causality forces the earliest rule** (on all histories with some complete replay). Any
+causal rule that always returns a complete replay is the earliest rule. -/
+theorem causal_forces_first (R : (ℕ → Prop) → ℕ) (hC : Causal R HasComplete)
+    (hR : ∀ c, HasComplete c → c (R c)) (c : ℕ → Prop) (hc : HasComplete c) :
+    R c = first c := by
+  have hd : HasComplete (only (first c)) := ⟨first c, rfl⟩
+  have hRd : R (only (first c)) = first c := hR _ hd
+  have hag : ∀ s ≤ R (only (first c)), (only (first c) s ↔ c s) := by
+    intro s hs
+    rw [hRd] at hs
+    constructor
+    · intro h; rw [only] at h; rw [h]; exact first_spec hc
+    · intro h
+      have := first_min hc h
+      show s = first c
+      omega
+  rw [hC _ hd c hc hag, hRd]
 
 /-- Two histories: complete at 0 only before settling at 2, and complete at 0 and 2 before
 settling at 4. -/
