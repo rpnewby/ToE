@@ -178,7 +178,7 @@ theorem a2_d24_fixed (families : Fin 4 → Family) (s : Fin 4) :
     intro _ h; exact absurd h.symm h1
   have ha' : (a.succ : Fin 16) ≠ 12 := hsa.2 ha
   have hb' : (b.succ : Fin 16) ≠ 12 := hsb.2 hb
-  simp only [ha', hb', ite_false, ite_true, not_false_eq_true]
+  simp only [ha', hb', ite_false, ite_true]
   by_cases hab : source a.succ = b
   · have hba : source b.succ = a := ((pair_iff a b ha).1 hab).2
     simp only [hab, hba, ite_true]
@@ -190,7 +190,7 @@ theorem a2_d24_fixed (families : Fin 4 → Family) (s : Fin 4) :
     cases hF : forward a.succ <;>
       simp only [Bool.not_true, Bool.not_false, Bool.false_eq_true, ite_false, ite_true] <;> try rfl
   · have hba : ¬ source b.succ = a := fun h => hab ((pair_iff b a hb).1 h |>.2)
-    simp [hab, hba]
+    rw [if_neg hba, if_neg hab]
 
 /-- **A2 is the unique D24-fixed table with the admitted support agreeing on forward targets.** -/
 theorem a2_unique (families : Fin 4 → Family) (T : Matrix Row Col ℂ)
