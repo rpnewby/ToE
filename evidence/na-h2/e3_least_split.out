@@ -1,0 +1,7 @@
+3 (3,) lasting_complex_dim=3 LK_real_dim=2 T_invariant=True split=True blocks=(1,2)
+4 (3, 1) lasting_complex_dim=5 LK_real_dim=6 T_invariant=True split=True blocks=(3,2)
+4 (4,) lasting_complex_dim=4 LK_real_dim=4 T_invariant=True split=True blocks=(2,2)
+5 (3, 1, 1) lasting_complex_dim=7 LK_real_dim=10 T_invariant=True split=True blocks=(5,2)
+5 (4, 1) lasting_complex_dim=6 LK_real_dim=8 T_invariant=True split=True blocks=(4,2)
+5 (3, 2) lasting_complex_dim=7 LK_real_dim=10 T_invariant=True split=True blocks=(5,2)
+5 (5,) lasting_complex_dim=10 LK_real_dim=12 T_invariant=True split=True blocks=(6,4)
