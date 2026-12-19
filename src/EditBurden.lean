@@ -1,0 +1,88 @@
+import Mathlib
+
+/-!
+# NA-H1 candidate C5: least edits as the realised norm Υ (OPS-1)
+
+Protocol: rpnewby/GRA `docs/NA_H1_PROTOCOL.md` (PR #179), Part B, candidate C5 ("least burden of the
+norm selector over the burden family"), target OPS-1. `UpsilonNorm.norm_not_unique` shows the stated
+admissibility conditions do not fix the weights of a linear Υ over the burden triple
+(|Δ_M|, |Δ_X|, |Δ_E|). The economy principle that characterises the six measures cost by registered
+pairs. Its natural reading for Υ: the least number of pair edits (additions and deletions) that
+turn the record into the graph of an injective κ.
+
+Model: three possibilities and three marks; a record is a set of pairs; the targets are the graphs
+of the six permutations.
+
+* `editDist`: the least size of the symmetric difference between a record and an injective graph.
+* `rShare2`, `rShare3`: two records with no missing or doubled possibilities (Δ_M = Δ_E = 0), in
+  which two possibilities, respectively three, share one mark. Their ordered collision counts are
+  2 and 6 (`collisions_rShare2`, `collisions_rShare3`), and their edit distances are 2 and 4
+  (`edit_rShare2`, `edit_rShare3`).
+* `no_linear_weight`: no weight `w` on the collision count gives the edit distance on both
+  (`2w = 2` and `6w = 4` are incompatible).
+
+Reading. Least edits is a null-separating cost that comes from the same pair-counting economy as
+the six, but it is not a linear function of the burden triple's counts: collisions cost `k − 1`
+reassignments for `k` possibilities on one mark, not one per ordered pair. So C5 does not fix L9's
+linear form; it replaces it by a different, non-linear candidate (least edits), which agrees with
+the linear unit form exactly when at most two possibilities share any mark. Under persistence from
+birth only Δ_E is nonzero (`Upsilon.upsilon_eq_E`), where both give |Δ_E| plus the cost of the
+marks used, so the difference matters only in the pre-persistence epoch, as `Upsilon` already noted.
+
+Classification: no-go for a linear Υ from least edits; least edits offered as the economy
+candidate for OPS-1.
+-/
+
+namespace ToE.EditBurden
+
+abbrev Rec := Finset (Fin 3 × Fin 3)
+
+/-- The graph of a permutation. -/
+def graph (σ : Equiv.Perm (Fin 3)) : Rec := Finset.univ.image fun x => (x, σ x)
+
+/-- Least number of pair edits to reach some injective graph. -/
+def editDist (r : Rec) : ℕ :=
+  (Finset.univ.image fun σ : Equiv.Perm (Fin 3) => (symmDiff r (graph σ)).card).min' (by simp)
+
+/-- Ordered pairs of different possibilities sharing a mark. -/
+def collisions (r : Rec) : ℕ :=
+  (Finset.univ.filter fun p : Fin 3 × Fin 3 =>
+    p.1 ≠ p.2 ∧ ∃ l, (p.1, l) ∈ r ∧ (p.2, l) ∈ r).card
+
+/-- Possibilities with no mark, and with two marks. -/
+def missing (r : Rec) : ℕ := (Finset.univ.filter fun x : Fin 3 => ∀ l, (x, l) ∉ r).card
+def doubled (r : Rec) : ℕ :=
+  (Finset.univ.filter fun x : Fin 3 => ∃ l m, (x, l) ∈ r ∧ (x, m) ∈ r ∧ l ≠ m).card
+
+/-- Possibilities 0 and 1 share mark 0; possibility 2 has mark 2. -/
+def rShare2 : Rec := {(0, 0), (1, 0), (2, 2)}
+/-- All three possibilities share mark 0. -/
+def rShare3 : Rec := {(0, 0), (1, 0), (2, 0)}
+
+theorem burden_rShare2 : missing rShare2 = 0 ∧ doubled rShare2 = 0 := by decide
+theorem burden_rShare3 : missing rShare3 = 0 ∧ doubled rShare3 = 0 := by decide
+theorem collisions_rShare2 : collisions rShare2 = 2 := by decide
+theorem collisions_rShare3 : collisions rShare3 = 6 := by decide
+theorem edit_rShare2 : editDist rShare2 = 2 := by decide
+theorem edit_rShare3 : editDist rShare3 = 4 := by decide
+
+/-- **No linear weight on the collision count gives the least-edit cost.** -/
+theorem no_linear_weight (w : ℚ) :
+    ¬ (w * collisions rShare2 = editDist rShare2 ∧ w * collisions rShare3 = editDist rShare3) := by
+  rw [collisions_rShare2, collisions_rShare3, edit_rShare2, edit_rShare3]
+  rintro ⟨h1, h2⟩
+  push_cast at h1 h2
+  linarith
+
+/-- Least edits is null-separating on this model: zero exactly on injective graphs. -/
+theorem edit_zero_iff (r : Rec) : editDist r = 0 ↔ ∃ σ, r = graph σ := by
+  constructor
+  · intro h
+    obtain ⟨σ, -, hσ⟩ := Finset.mem_image.1 (h ▸ Finset.min'_mem _ (by simp))
+    exact ⟨σ, symmDiff_eq_bot.1 (Finset.card_eq_zero.1 hσ)⟩
+  · rintro ⟨σ, rfl⟩
+    apply Nat.eq_zero_of_le_zero
+    apply Finset.min'_le
+    exact Finset.mem_image.2 ⟨σ, Finset.mem_univ _, by simp⟩
+
+end ToE.EditBurden
