@@ -7,35 +7,42 @@ import LeastDisturbance
 
 Protocol: rpnewby/GRA `docs/NA_H2_PROTOCOL.md` (PR #181), committed before these tests.
 
-**E1, self-oriented history (target P1).** A history is self-oriented when reversing the compared
-order changes what it records: σ⁻¹ ≠ σ.
+**E1, self-oriented history (target P1).** For a fixed labelled comparison, reversal is inversion,
+and a history is self-oriented when σ⁻¹ ≠ σ.
 * `self_oriented_iff`: σ⁻¹ ≠ σ exactly when σ² ≠ 1.
 * `reversal_changes_J`: the native complex structure of the reversed history is `−J`
   (`NativeComplexOrientation.polarJ_inv`), so reversal changes `J` exactly when `J ≠ 0`, which by
-  `NativeComplex.spine_J_ne_zero_iff` is lasting motion.
-Reading: P1 (lasting motion) is equivalent to the history being distinguishable from its own
-reversal. Relocation, with a physical reading: a world whose settling history carries its own arrow.
+  `NativeComplex.spine_J_ne_zero_iff` is σ² ≠ 1; lasting replay is `InitialState.lasting_iff_J`
+  (with λ ≠ 0).
+Reading: with labels fixed, P1 is equivalent to the history being distinguishable from its own
+reversal. Relocation: it does not force P1 from the six, and since σ and σ⁻¹ are conjugate, unlabelled
+cycle data cannot tell them apart, so no intrinsic arrow is shown.
 
 **E2, fewest elementary exchanges (target P2).**
-* `swap_involutive`: no exchange or a single exchange gives an involution.
-* `two_swaps`: a product of two exchanges is either an involution or a three-cycle; it is a
-  non-involution exactly when it is a three-cycle.
+* `swap_involutive`: a single exchange gives an involution (and the empty word the identity).
+* `two_swaps`: a product of two exchanges is a non-involution exactly when it is a three-cycle.
 * `overlap_three_cycle`: overlapping exchanges give a three-cycle.
-Reading: among non-involutions, those reached by the fewest exchanges (two) are exactly the
-three-cycles. E2 selects the same σ as least disturbance (P2) and as least endpoint burden (NA-H1
-C3), with a different cost. Relocation, now by three independent costs that agree.
+Reading (with one step not formalised here: every three-cycle `(a b c)` is `(a c)(a b)`): on at least
+three points the fewest exchanges giving a non-involution is two, and the non-involutions so reached
+are exactly the three-cycles, the same class as P2. Word length and the global minimum are not
+formalised. Selects a class, not a unique σ. Relocation.
 
 **F1, block-frame covariance (SYM-3, premise F).**
-* `Aσ_mul`: the relabelling is multiplicative.
+* `Aσ_mul`, `Aσ_one`: the relabelling is a representation.
 * `link_transform`: a change of frame `g_x` at the source and `g_y` at the target sends a native link
   `τ` to `g_y τ g_x⁻¹`, and its relabelling to `A g_y · A τ · (A g_x)⁻¹`.
-* `mean_transform`: so, with frames constant on a block, the block mean of links transforms as a
-  gauge link: `M ↦ A g_y · M · (A g_x)⁻¹`.
-* `commutant_preserves_J`: frame changes that commute with σ commute with its native `J`.
-Reading: under premise F the block mean is a gauge link. That its polar factor transforms the same
-way, and the continuum limit of the phases, are the remaining steps of Part B.
+* `mean_transform`: with frames constant on a block, any weighted block mean of links is a covariant
+  operator, `M ↦ A g_y · M · (A g_x)⁻¹`. It need not be invertible or unitary.
+* `commutant_preserves_J`: frame changes that commute with σ commute with its native `J`
+  (sufficient; the converse for σ of order three is a further argument).
+Reading (independent review, 19 Dec): for a three-cycle on four possibilities, exactly `1, σ, σ²`
+commute with σ, so the native frame group that preserves `J` is `Z3`, acting by cube roots of unity;
+a swap inside the cycle reverses `J`. Premise F with native (permutation) frames therefore gives only a
+discrete `Z3` frame symmetry, not a continuous `U(1)` gauge field. Continuous local frames are a
+further premise beyond `NativeGauge`.
 
-Classification: E1, E2 relocations; F1 conditional derivation (first step of the SYM-3 route).
+Classification: E1, E2 relocations; F1 conditional derivation of covariance, and a no-go for a native
+continuous `U(1)` from premise F alone.
 -/
 
 namespace ToE.RoundTwo
