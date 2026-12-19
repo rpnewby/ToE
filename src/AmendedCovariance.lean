@@ -27,7 +27,7 @@ open Matrix
 
 namespace ToE.AmendedCovariance
 
-open ToE.A2RealSource
+open ToE.A2Assembly ToE.A2RealSource
 
 variable {m n p : Type*} [Fintype m] [DecidableEq m]
   [Fintype n] [DecidableEq n] [Fintype p] [DecidableEq p]
