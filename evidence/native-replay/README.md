@@ -80,4 +80,5 @@ up root, whose entries `(0,1)` and `(1,0)` are read off by `rfl` and have imagin
 (target 1, state 8) ↔ (target 9, state 0) (`admitted_skew_nonzero`); A2 differs from the chain-built
 corrected table there (`admitted_a2_ne_corrected`); and for every primitive and every `r ≠ 0` the
 A2-amended source differs from the chain-built corrected source (`admitted_sources_differ`). Output in
-`A2SkewReplay-output.log`, standard axioms only.
+`A2SkewReplay-output.log`, standard axioms only. Independent review 19 Dec (Codex, review.json sha256
+`f37bac85…`, SURVIVES): stored entries, the margin (about 0.142 against 2.2e-14) and every index rechecked.
