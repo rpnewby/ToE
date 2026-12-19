@@ -1,0 +1,5 @@
+'ToE.LocalStability.free_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LocalStability.localStable_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LocalStability.localStable_iff_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LocalStability.stable_iff_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LocalStability.economy_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
