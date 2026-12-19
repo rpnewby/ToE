@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# NA-H1 Part C: native permutation transport has no continuum connection (SYM-3)
+# NA-H1 Part C: direct native permutation transport has no continuum connection (SYM-3)
 
 Protocol: rpnewby/GRA `docs/NA_H1_PROTOCOL.md` (PR #179), Part C, question (1): on the site carrier
 (finitely many sites, each with a copy of the native record, native permutation gauge on the links
@@ -22,16 +22,27 @@ that is, links within `C a` of the identity for small `a`.
 * `induced_connection_zero`: so the induced connection `(U a x - 1) / a` is zero for all small
   `a`: native permutation transport induces only the trivial continuum connection.
 
-Reading. On the pre-registered site carrier, local continuous gauge structure cannot arise from
-native transport: the native gauge group is finite, its non-identity elements stay a fixed distance
-from the identity, and a continuum limit of links forces them to the identity. This is the
-"proof that it cannot arise" branch of SYM-3's criterion, for this carrier and for any carrier whose
-links are native permutations. A continuous connection needs links valued in the continuous
-lasting symmetry, which `NativeGauge` showed is not a redundancy of the record; admitting such
-links is a new premise. The non-trivial native content survives only as discrete holonomy
-(curvature on the pre-settling transient), not as a field.
+Reading. Direct native transport in a common frame cannot carry a continuous connection: links
+whose difference quotient `(U - 1) / a` stays bounded are eventually the identity, so the
+difference quotient is zero. This also holds along any refinement sequence `a_k → 0` with any edge
+sets (apply `close_perm_trivial` edge by edge once `C a_k < 1`).
 
-Classification: no-go (SYM-3, native permutation transport).
+Independent review (19 Dec, Codex, review.json sha256 adb32368, SURVIVES WITH CORRECTION): the
+theorems survive. The broader readings FAIL: (1) a uniform `O(a)` bound is not the only meaning of
+"inducing a connection", and the result is frame-dependent (independent relabellings at the
+endpoints, allowed by `NativeGauge`, turn identity transport into swaps on every edge without
+changing loop data); (2) coarse-grained or statistical limits are not excluded: for a three-cycle
+acting by `ω = exp(2πi/3)` on the plane orthogonal to `(1, 1, 1)`, a block of links in which a
+fraction `p = λ a + o(a)` are the cycle and the rest identities has mean `1 + p(ω − 1)`, whose polar
+rotation has difference quotient tending to `i λ √3 / 2`, a nonzero effective rotation at fixed fibre
+size; (3) growing cyclic groups approximate `U(1)` phases. So this module is a conditional no-go for
+direct local transport in a common frame; it does not close SYM-3. The reviewer's block-statistics
+construction is a positive lead: an effective continuous connection can emerge from native
+three-cycle links, projected onto the lasting complex structure, if common frames, block
+statistics, the projection and a local gauge law are justified. No carrier adjacency, ruler or
+refinement is constructed here.
+
+Classification: conditional no-go (direct transport in a common frame); SYM-3 stays open.
 -/
 
 namespace ToE.SiteCarrier
