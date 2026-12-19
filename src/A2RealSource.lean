@@ -157,7 +157,7 @@ theorem a2_matter_symmetric (r c : MatterCol) :
   have h := congrFun (congrFun (a2_d24_fixed fam 0) c) r
   simp only [Matrix.transpose_apply, matterBlock] at h
   show assembleA2 fam (0, r.1, r.2.succ) (0, c.1, c.2) = assembleA2 fam (0, c.1, c.2.succ) (0, r.1, r.2)
-  exact h.symm
+  exact h
 
 /-- **D24 leaves A2 unchanged.** -/
 theorem d24_fixes_a2 : projD24 (a2MatterTable fam) = a2MatterTable fam := by
@@ -194,8 +194,8 @@ theorem a2_sub_corrected (f g : Fin 3) (a b : Fin 15) :
     have hb' : (b.succ : Fin 16) ≠ 12 := fun h => hb (Fin.succ_injective _ (by rw [h]; rfl))
     subst hab
     have hsec := sector_pair a ha
-    simp only [ha', hb', ite_false, ite_true, show a = source (source a.succ).succ from hba.symm,
-      hsec, reverse_succ]
+    have hc : (a = source (source a.succ).succ) ↔ True := iff_true_intro hba.symm
+    simp only [ha', hb', ite_false, ite_true, hc, hsec, reverse_succ]
     cases hF : forward a.succ <;>
       simp only [Bool.false_eq_true, ite_false, ite_true] <;> ring
   · by_cases hb : b = 11
