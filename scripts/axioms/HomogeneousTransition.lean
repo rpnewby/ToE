@@ -1,0 +1,4 @@
+import HomogeneousTransition
+#print axioms ToE.HomogeneousTransition.homogeneous_fixes
+#print axioms ToE.HomogeneousTransition.homogeneous_constant
+#print axioms ToE.HomogeneousTransition.homogeneous_sigma_one
