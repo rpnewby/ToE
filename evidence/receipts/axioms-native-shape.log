@@ -1,0 +1,7 @@
+'ToE.NativeShape.row_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.col_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.fullJ_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.familyLift_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.nativePrimitive_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.tree_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeShape.admitted_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]

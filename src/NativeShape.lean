@@ -16,15 +16,17 @@ native section-recovery build on the owner's WSL host
   (`4794dd56119fc90312ada77907d66c705cfa1c30bd2bf98021165f602a46cd0c`);
 * `rowEquiv`, `colEquiv`: `native-coefficient-independent-review-20261113/R2Root1NativeCoefficientApplication.lean`
   (`93d9f29fdeee4319121ed2a1d74f8646410b9b4c36696bfe256c1dc3fdb3cd19`);
-* `familyLift` (its `toFun`; the source packages it as an `ℝ`-linear map):
+* `familyLift` (its `toFun`; the source packages it as an `ℝ`-linear map; every copy of each
+  definition in the recovery tree is identical):
   `native-coefficient-norm-build-09/R2Root1FullGeometrySupplier.lean`
   (`5e20dbd7451b2e164d5762c6c1b50f4e58ad5972f2084fc181ea5de6e17a6bed`);
 * `tensorJ`, `fullJ`: `native-coefficient-norm-build-23/R2Section8PCWFullBound.lean`
   (`46922434b2dd9a61d2d69f3c6eb27f7b54cdaca16b7692498b659cedc03e7650`);
 * `Cotree`, `treeGaugeDifferences`: `root0-nonradial-native-build-01/R2Root0NonradialNative.lean`
   (`7b9d1969599ed56e94505f1dc0997736cebb79425cd6fd97f5a93f6046bf6dc9`);
-* the form of `nativePrimitive`: `all-root-radial-R2AllRootNativeRadialApplication-build-02/R2AllRootNativeRadialApplication.lean`
-  (`1c6bbcb4a18e4e169e60116e03788e1f9b039ad087e966d3d0442cb2945f2329`), with `Matrix.of sourceSmall`
+* the form of `nativePrimitive`: `all-root-radial-R2AllRootNativeRadialApplication-build-03/R2AllRootNativeRadialApplication.lean`
+  (`2221a9dfce6bfef38b62ad0db8c7cc1d7e800a5f12d4fe192edee934389c08bd`, the file `ZeroHiggs` cites;
+  builds 01 and 02 define it identically), with `Matrix.of sourceSmall`
   and `chartCoframe z root` replaced by arbitrary parameters `M` and `c`, so the result holds for
   every value they take.
 
