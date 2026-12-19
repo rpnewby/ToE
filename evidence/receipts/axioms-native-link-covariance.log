@@ -1,0 +1,3 @@
+'ToE.NativeLinkCovariance.pcw_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeLinkCovariance.link_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeLinkCovariance.primitive_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
