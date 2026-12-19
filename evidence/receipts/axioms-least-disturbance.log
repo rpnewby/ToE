@@ -1,0 +1,7 @@
+'ToE.LeastDisturbance.moved_iff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.three_le_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.support_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.threeCycle_not_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.three_cycle_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.lasting_dim_three_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.LeastDisturbance.four_three_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
