@@ -22,12 +22,20 @@ lasting sector on `n` possibilities has real dimension `4n − 6`
 * `four_consistent`: conversely the three-cycle on four possibilities has real lasting dimension ten,
   and `{3, 2}` is anomaly-free, so the hypotheses are satisfiable.
 
-Reading, against the protocol's rule. C4 forces P3 and P4 from P1, P2 and the matter premise
-(exactly one `Λ²F ⊕ F*`, block structure). `AnomalyForcesFive`'s own review records that the
-multiplicity "one F*" is equivalent to `dim F = 5` (`general_family_anomaly_free`), so this is a
-relocation: the retained point is equivalent, given least disturbance, to the matter content being
-one `Λ²F ⊕ F*`. It is not a derivation from the six. It does tie the two premises together: the
-retained point and the Georgi-Glashow matter content are the same assumption.
+Reading, against the protocol's rule. C4 forces P3 and P4 from P1, P2 and further premises: that
+the lasting space models the defining space F of the matter (an interpretation, stated here
+through `hdim`, with real rank read as twice the complex dimension), and that the matter is one
+`Λ²F ⊕ F*` on two non-abelian blocks. So it is a relocation, not a derivation from the six.
+
+Independent review (19 Dec, Codex, review.json sha256 3abdd214, SURVIVES WITH CORRECTION): the four
+theorems survive and the classification as relocation is right. Corrected reading: given a
+three-cycle, P3 holds exactly when P4 holds, exactly when some `p, s` satisfy `hdim`, the bounds and
+`AnomalyFree`; that is numerical compatibility with the `{3, 2}` content, not an equivalence with
+the actual Georgi-Glashow matter (an earlier reading saying the two are "the same assumption"
+FAILED: two copies of a cancelling spectrum also cancel, so the geometry does not fix
+multiplicities). "One F* iff N = 5" holds only within the family of one `Λ²F` and `k` duals with
+cancellation; the hypothesis `h3` is redundant here because `2n − 3` is odd. Existence of the
+three-cycle on four possibilities in a model of the six is `LeastDisturbance.three_cycle_attained`.
 
 Classification: relocation (C4: P3, P4 equivalent to the matter-content premise given P1, P2).
 -/
