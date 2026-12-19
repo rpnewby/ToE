@@ -113,7 +113,7 @@ theorem intertwiner_eq (hspan : ∀ x, J (x - Phi J e (chiL J e x)) = 0)
 theorem colMat_ofMat (h : IsFrame J e) (W : Matrix (Fin d) (Fin d) ℂ) :
     colMat e (ofMat J e W) = W := by
   ext k l
-  simp only [colMat, ofMat_apply, chi_e h, Matrix.mulVec_single, mul_one]
+  simp [colMat, ofMat_apply, chi_e h, Matrix.mulVec_single]
 
 /-- **Comparison maps are exactly the matrices.** -/
 theorem intertwiner_iff (h : IsFrame J e) (hspan : ∀ x, J (x - Phi J e (chiL J e x)) = 0)
