@@ -1,0 +1,3 @@
+'ToE.NativeColour.su3_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeColour.no_su3_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.NativeColour.six_leave_colour_open' depends on axioms: [propext, Classical.choice, Quot.sound]
