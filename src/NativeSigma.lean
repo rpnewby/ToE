@@ -25,11 +25,13 @@ injective registration onto the settled marks.
 * `nativeSigma_any`: every permutation of every n ≥ 2 possibilities is the native σ of some
   model of the six.
 
-Reading. With this rule Δ₀ fixes σ: the completion κ, τ, σ, ω needs no datum beyond the
-history. The six do not fix its value, so σ records how the history settled, not a law. The
-rule itself (earliest complete registration as the reference) is stated; another rule that
-depends only on the history, such as the latest complete pre-settling registration, would give
-another history-determined σ. Classification: construction and separation.
+Reading. We stipulate the earliest complete registration onto the settled marks as the
+reference. Under this rule each history satisfying the six determines one σ. Across those
+histories every permutation of n ≥ 2 possibilities occurs, and any condition admitting all
+these models leaves that range open, so σ records how the history settled, not a law. Other
+history-only reference rules (for example the latest complete pre-settling registration) can
+give a different σ on the same history. Classification: construction under a stated rule, and
+separation.
 -/
 
 namespace ToE.NativeSigma
