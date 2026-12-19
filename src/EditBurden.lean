@@ -42,7 +42,8 @@ def graph (σ : Equiv.Perm (Fin 3)) : Rec := Finset.univ.image fun x => (x, σ x
 
 /-- Least number of pair edits to reach some injective graph. -/
 def editDist (r : Rec) : ℕ :=
-  (Finset.univ.image fun σ : Equiv.Perm (Fin 3) => (symmDiff r (graph σ)).card).min' (by simp)
+  (Finset.univ.image fun σ : Equiv.Perm (Fin 3) => (symmDiff r (graph σ)).card).min'
+    (Finset.univ_nonempty.image _)
 
 /-- Ordered pairs of different possibilities sharing a mark. -/
 def collisions (r : Rec) : ℕ :=
@@ -78,7 +79,12 @@ theorem no_linear_weight (w : ℚ) :
 theorem edit_zero_iff (r : Rec) : editDist r = 0 ↔ ∃ σ, r = graph σ := by
   constructor
   · intro h
-    obtain ⟨σ, -, hσ⟩ := Finset.mem_image.1 (h ▸ Finset.min'_mem _ (by simp))
+    unfold editDist at h
+    have hm := Finset.min'_mem
+      (Finset.univ.image fun σ : Equiv.Perm (Fin 3) => (symmDiff r (graph σ)).card)
+      (Finset.univ_nonempty.image _)
+    rw [h] at hm
+    obtain ⟨σ, -, hσ⟩ := Finset.mem_image.1 hm
     exact ⟨σ, symmDiff_eq_bot.1 (Finset.card_eq_zero.1 hσ)⟩
   · rintro ⟨σ, rfl⟩
     apply Nat.eq_zero_of_le_zero
