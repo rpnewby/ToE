@@ -51,10 +51,10 @@ theorem rho_unitary (X : Matrix (Fin 5) (Fin 5) ℂ) (hX : Xᴴ = -X) :
     rw [L_conjTranspose, hX]; simp [L, Finset.sum_neg_distrib, neg_smul]
   rw [← Matrix.exp_conjTranspose, hL]
   constructor
-  · rw [← Matrix.exp_add_of_commute _ _ (Commute.neg_left (Commute.refl _)), neg_add_cancel,
-      NormedSpace.exp_zero]
-  · rw [← Matrix.exp_add_of_commute _ _ (Commute.neg_right (Commute.refl _)), add_neg_cancel,
-      NormedSpace.exp_zero]
+  · rw [← Matrix.exp_add_of_commute (-L X) (L X) (Commute.neg_left (Commute.refl (L X))),
+      neg_add_cancel, NormedSpace.exp_zero]
+  · rw [← Matrix.exp_add_of_commute (L X) (-L X) (Commute.neg_right (Commute.refl (L X))),
+      add_neg_cancel, NormedSpace.exp_zero]
 
 /-! ## The singlet row on `none` -/
 
@@ -71,24 +71,26 @@ theorem rowAct_block (D : Matrix (Fin 15) (Fin 15) ℂ) (B : Matrix (Fin 16) (Fi
   have hs : D * Bs = Bs * (-D)ᵀ := by
     ext i c
     have := congrFun (congrFun h i.succ) c
-    simp only [AnnC, Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_succ, rowLift,
-      Matrix.zero_apply] at this
-    simp only [Matrix.mul_apply, Bs, Matrix.transpose_apply, Matrix.neg_apply, mul_neg,
-      Finset.sum_neg_distrib]
-    simp at this
+    simp only [AnnC, Matrix.add_apply, Matrix.zero_apply, Matrix.mul_apply,
+      Matrix.transpose_apply] at this
+    rw [Fin.sum_univ_succ] at this
+    simp [rowLift] at this
+    show ∑ j, D i j * B j.succ c = ∑ j, B i.succ j * (-D) c j
+    simp only [Matrix.neg_apply, mul_neg, Finset.sum_neg_distrib]
     linear_combination this
   have h0 : (0 : Matrix (Fin 1) (Fin 1) ℂ) * b0 = b0 * (-D)ᵀ := by
     ext i c
     have := congrFun (congrFun h 0) c
-    simp only [AnnC, Matrix.add_apply, Matrix.mul_apply, rowLift, Matrix.zero_apply] at this
-    simp only [Matrix.zero_mul, Matrix.zero_apply, Matrix.mul_apply, b0, Matrix.transpose_apply,
-      Matrix.neg_apply, mul_neg, Finset.sum_neg_distrib]
-    simp at this
-    linear_combination -this
+    simp only [AnnC, Matrix.add_apply, Matrix.zero_apply, Matrix.mul_apply,
+      Matrix.transpose_apply] at this
+    simp [rowLift] at this
+    rw [Matrix.zero_mul]
+    show (0 : ℂ) = ∑ j, B 0 j * (-D) c j
+    simp only [Matrix.neg_apply, mul_neg, Finset.sum_neg_distrib, this, neg_zero]
   have es := exp_intertwine _ _ _ hs
   have e0 := exp_intertwine _ _ _ h0
-  rw [NormedSpace.exp_zero, Matrix.one_mul, ← Matrix.exp_transpose] at e0
-  rw [← Matrix.exp_transpose] at es
+  rw [NormedSpace.exp_zero, Matrix.one_mul, Matrix.exp_transpose] at e0
+  rw [Matrix.exp_transpose] at es
   ext r c
   rcases r with _ | i
   · have := congrFun (congrFun e0 0) c
@@ -143,14 +145,16 @@ theorem kron_hk (fam : Fin 4 → Family) (R : Matrix (Option (Fin 15)) (Option (
     kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) R * hk fam *
       (kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) ρ)ᵀ = hk fam := by
   ext ⟨a, r⟩ ⟨a', c⟩
-  have := congrFun (congrFun (hb (ToE.NativeShape.fam a) (ToE.NativeShape.fam a')) r) c
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, kronecker, kroneckerMap_apply,
-    Fintype.sum_prod_type, Matrix.one_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq,
-    Finset.sum_ite_eq', Finset.mem_univ, if_true, hk, mul_ite, mul_one, mul_zero] at this ⊢
-  rw [← this, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun c' _ => ?_
+  have key := congrFun (congrFun (hb (ToE.NativeShape.fam a) (ToE.NativeShape.fam a')) r) c
+  simp only [Matrix.mul_apply, Matrix.transpose_apply] at key
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, Fintype.sum_prod_type, kronecker,
+    kroneckerMap_apply, Matrix.one_apply, hk, ite_mul, one_mul, zero_mul, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+    Finset.sum_ite_irrel, Finset.sum_const_zero]
+  rw [← key, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c1 _ => ?_
   rw [Finset.sum_mul, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun r' _ => ?_
+  refine Finset.sum_congr rfl fun r2 _ => ?_
   ring
 
 theorem higgs_invariant (fam : Fin 4 → Family) (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X) :
@@ -177,10 +181,15 @@ theorem amended_colour_charge_covariant (fam : Fin 4 → Family) (X : Matrix (Fi
   obtain ⟨hu, hu'⟩ := rho_unitary X hX
   apply ToE.AmendedCovariance.amended_cov
   · rw [ToE.NativeShape.admitted_covariant M root c links hu, Matrix.mul_assoc]
+    have hkt : (kronecker (1 : Matrix (Fin 12) (Fin 12) ℂ) ρ)ᴴ = kronecker 1 ρᴴ := by
+      ext ⟨a, x⟩ ⟨a', y⟩
+      simp only [Matrix.conjTranspose_apply, kronecker, kroneckerMap_apply, Matrix.one_apply,
+        star_mul', eq_comm (a := a)]
+      split_ifs <;> simp
     have : ToE.NativeShape.Gcol ρ * (ToE.NativeShape.Gcol ρ)ᴴ = 1 := by
-      rw [ToE.NativeShape.Gcol, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv,
-        Matrix.conjTranspose_kronecker, Matrix.mul_kronecker_mul, Matrix.conjTranspose_one,
-        Matrix.mul_one, hu', Matrix.one_kronecker_one, Matrix.submatrix_one_equiv]
+      rw [ToE.NativeShape.Gcol, Matrix.conjTranspose_submatrix, Matrix.submatrix_mul_equiv, hkt,
+        ← Matrix.mul_kronecker_mul, Matrix.one_mul, hu', Matrix.one_kronecker_one,
+        Matrix.submatrix_one_equiv]
     rw [this, Matrix.mul_one]
   · exact higgs_invariant fam X hS
 
