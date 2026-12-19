@@ -49,26 +49,26 @@ theorem pow_intertwine (A : Matrix m m ℂ) (C : Matrix n n ℂ) (M : Matrix m n
 
 theorem exp_intertwine (A : Matrix m m ℂ) (C : Matrix n n ℂ) (M : Matrix m n ℂ)
     (h : A * M = M * C) : NormedSpace.exp A * M = M * NormedSpace.exp C := by
-  letI : NormedRing (Matrix m m ℂ) := Matrix.linftyOpNormedRing
-  letI : NormedAlgebra ℂ (Matrix m m ℂ) := Matrix.linftyOpNormedAlgebra
-  letI : NormedRing (Matrix n n ℂ) := Matrix.linftyOpNormedRing
-  letI : NormedAlgebra ℂ (Matrix n n ℂ) := Matrix.linftyOpNormedAlgebra
+  let _ : NormedRing (Matrix m m ℂ) := Matrix.linftyOpNormedRing
+  let _ : NormedAlgebra ℂ (Matrix m m ℂ) := Matrix.linftyOpNormedAlgebra
+  let _ : NormedRing (Matrix n n ℂ) := Matrix.linftyOpNormedRing
+  let _ : NormedAlgebra ℂ (Matrix n n ℂ) := Matrix.linftyOpNormedAlgebra
   have hA := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) A
   have hC := NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) C
   have h1 := hA.map (mulRightHom M) (continuous_id.matrix_mul continuous_const)
   have h2 := hC.map (mulLeftHom M) (continuous_const.matrix_mul continuous_id)
   refine h1.unique ?_
   convert h2 using 1
-  funext k
-  simp only [Function.comp, mulRightHom, mulLeftHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
-    Matrix.smul_mul, Matrix.mul_smul, pow_intertwine A C M h k]
+  · funext k
+    simp only [Function.comp, mulRightHom, mulLeftHom, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
+      Matrix.smul_mul, Matrix.mul_smul, pow_intertwine A C M h k]
 
 theorem group_invariant (D : Matrix (Fin 15) (Fin 15) ℂ) (B : Matrix (Fin 16) (Fin 15) ℂ)
     (h : AnnC D B = 0) :
     NormedSpace.exp (rowLift D) * B * (NormedSpace.exp D)ᵀ = B := by
   have h' : rowLift D * B = B * (-Dᵀ) := by
     rw [Matrix.mul_neg, eq_neg_iff_add_eq_zero]; exact h
-  rw [exp_intertwine _ _ _ h', ← Matrix.transpose_neg, ← Matrix.exp_transpose, Matrix.mul_assoc,
+  rw [exp_intertwine _ _ _ h', ← Matrix.transpose_neg, Matrix.exp_transpose, Matrix.mul_assoc,
     ← Matrix.transpose_mul, ← Matrix.exp_add_of_commute D (-D) (Commute.neg_right (Commute.refl D)),
     add_neg_cancel, NormedSpace.exp_zero, Matrix.transpose_one, Matrix.mul_one]
 
