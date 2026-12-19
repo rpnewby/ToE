@@ -22,11 +22,29 @@ namespace ToE.A2SkewReplay
 
 open ToE.R2QHFullAssemblyError
 
+/-- The stored up-root entry `(0, 1)`, read off `R2QHUpData.stored` by `rfl`. -/
+theorem frozen_up_01 : frozenFamilies 1 0 1 =
+    ((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) +
+      ((((-1278820348798809 : ℝ) / 18014398509481984) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) *
+        Complex.I := rfl
+
+/-- The stored up-root entry `(1, 0)`, read off `R2QHUpData.stored` by `rfl`. -/
+theorem frozen_up_10 : frozenFamilies 1 1 0 =
+    ((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) +
+      ((((639410174399405 : ℝ) / 9007199254740992) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) *
+        Complex.I := rfl
+
 theorem frozen_up_im_01 : (frozenFamilies 1 0 1).im = -1278820348798809 / 18014398509481984 := by
-  simp [frozenFamilies, ToE.R2QHUpData.stored]
+  rw [frozen_up_01]
+  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
+    Complex.I_im]
+  norm_num
 
 theorem frozen_up_im_10 : (frozenFamilies 1 1 0).im = 639410174399405 / 9007199254740992 := by
-  simp [frozenFamilies, ToE.R2QHUpData.stored]
+  rw [frozen_up_10]
+  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
+    Complex.I_im]
+  norm_num
 
 /-- **The exact up principal root is not symmetric.** -/
 theorem up_entry_asymmetry : exactFamilies 1 0 1 ≠ exactFamilies 1 1 0 := by
@@ -108,3 +126,8 @@ theorem admitted_sources_differ (P : ToE.A2RealSource.Full) {r : ℝ} (hr : r �
   exact this
 
 end ToE.A2SkewReplay
+
+#print axioms ToE.A2SkewReplay.up_entry_asymmetry
+#print axioms ToE.A2SkewReplay.admitted_skew_nonzero
+#print axioms ToE.A2SkewReplay.admitted_a2_ne_corrected
+#print axioms ToE.A2SkewReplay.admitted_sources_differ
