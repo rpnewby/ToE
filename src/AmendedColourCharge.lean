@@ -11,8 +11,9 @@ For every `X` in `{A ⊕ 0 ⊕ (-tr A) : A ∈ gl(3)}` with `Xᴴ = -X` (colour 
 charge direction, real form), let `ρ = exp (L X)` act on the fifteen states. Then:
 
 * `rho_unitary`: `ρᴴ * ρ = 1` and `ρ * ρᴴ = 1`.
-* `rowAct_block`: `rowAct ρ * B * ρᵀ = B` for every family block `B` of the A2 table, with the
-  singlet row on `none` (from `HiggsStabiliser` by exponentiation).
+* `rowAct_block_inv`: `rowAct ρ * B * ρᵀ = B` for every family block `B` of the A2 table, with
+  the singlet row on `none` (from `HiggsStabiliser` by exponentiation; `rowAct_block` is the
+  intertwining form).
 * `higgs_invariant`: `Grow ρ * amendedHiggsFull fam * (Gcol ρ)ᵀ = amendedHiggsFull fam` on the
   flattened 192 × 180 carrier, with the spin factor.
 * `amended_colour_charge_covariant`: with the native primitive and its links transformed as
