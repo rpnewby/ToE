@@ -35,11 +35,21 @@ The amended source replaces only `correctedMatterTable` by the matter table of A
   spin-antisymmetric lift of `A2 − corrected`.
 * `amended_zero`: at `r = 0` the two sources are equal (same primitive).
 
-Scope. This is exact equality between the A2-amended source and the chain-built corrected source up
-to the stated, explicit Higgs-term difference; it does not make them equal (they differ exactly when
-the admitted table has a nonzero skew part, `A2Assembly.admitted_not_fixed`). D1 remains a declared
-premise. Covariance of the full amended source under the physical subgroup (the Higgs term with the
-native primitive and transformed links) is not proved here. Not admitted to EKOS.
+Native replay (`evidence/native-replay/A2RealSourceReplay.lean`; independent review 19 Dec, Codex,
+review.json sha256 4bbec38b, SURVIVES WITH CORRECTION; every one of 2025 matter positions times 36
+family entries rechecked): by `rfl`, the generic definitions at `exactFamilies` and
+`nativePrimitive root z links` are the chain-built `GM.P17Step8CorrectedRealSource` ones, so the
+amended source uses the native primitive itself (its PCW section and gauge-link terms), which resolves
+the operand mismatch found in the earlier numerical identification. That binding holds in the replay
+environment, where the Step 8 file's absent import `P17OriginalDPQFamilyBinding` is replaced by the
+modules supplying its names; certifying the original environment needs that module restored.
+
+Scope. For a common primitive and family the two real sources differ exactly when `r ≠ 0` and the
+admitted square matter block has a nonzero skew part (`amended_zero` gives the `r = 0` case). For
+`exactFamilies` a nonzero skew part is not proved here (the numerical replay of 19 Dec, which found
+D24 losing three of four family Grams, indicates it). D1 remains a declared premise. Covariance of the
+full amended source under the physical subgroup with transformed links is not proved here. Projection
+alone does not select A2; `A2Assembly.a2_unique` gives conditional uniqueness only. Not admitted to EKOS.
 -/
 
 namespace ToE.A2RealSource

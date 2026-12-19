@@ -55,5 +55,6 @@ and `correctedRealSource root z links r` equal the generic definitions at `exact
 `nativePrimitive root z links`. Then `admitted_amended`: the A2-amended admitted source equals the
 chain-built corrected source plus `r` times the realified oriented skew Higgs term, at every root,
 coframe, cotree and radius; `admitted_a2_sub`: on the admitted families A2 minus the chain-built
-corrected table is the oriented skew part. Output in `A2RealSourceReplay-output.log` (standard axioms).
+corrected table is the oriented skew part. Output in `A2RealSourceReplay-output.log` (standard axioms). The binding holds in this replay environment;
+certifying the original import environment needs `P17OriginalDPQFamilyBinding` restored (review 4bbec38b).
 `A2RealSource.olean` sha256 `69f7e10544b268d638939e6c42e3f7a339442d7d11b3086fbe26efb875124261`.
