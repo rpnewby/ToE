@@ -48,10 +48,10 @@ variable {J : E →ₗ[ℝ] E} {J' : F →ₗ[ℝ] F}
 
 theorem lin_add_anti (X : E →ₗ[ℝ] F) : linPart J J' X + antiPart J J' X = X := by
   ext x
-  simp only [linPart, antiPart, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.sub_apply]
-  rw [← smul_add]
-  simp only [LinearMap.add_apply]
-  rw [sub_add_add_cancel, ← two_smul ℝ (X x), smul_smul]
+  simp only [linPart, antiPart, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.sub_apply,
+    LinearMap.comp_apply]
+  rw [← smul_add, show X x - J' (X (J x)) + (X x + J' (X (J x))) = (2 : ℝ) • X x by
+    rw [two_smul]; abel, smul_smul]
   norm_num
 
 theorem linPart_comm (hJ : ∀ x, J (J x) = -x) (hJ' : ∀ y, J' (J' y) = -y) (X : E →ₗ[ℝ] F) :
