@@ -45,6 +45,23 @@ split `ℂ² ⊕ ℂ³`. Then
   `W ∘ chiL J4 e4` with `W ∈ U(2) × U(3)`. The predicate is native (row and column sums), so this
   class does not depend on the frame chosen; only its representative `chiL J4 e4` does.
 
+**Corrections from independent review (19 Dec, Codex, review.json sha256 fda08d19,
+SURVIVES WITH CORRECTION).** The factorisation needs a complete frame (`hspan`, discharged for
+`n = 4` by `span4`). The torsor statement is for isomorphisms: two comparisons with invertible
+matrices differ by one invertible matrix, unitary if both are. "Unitary matrix" is equivalent to
+the comparison being an isometry on `range J` for the Euclidean metric on `ℂ^d` (via
+`inner_Phi_Phi` and polarisation); that equivalence is not stated here, and Lean's plain function
+type `Fin d → ℂ` carries the sup norm, not that metric. `reversed_comparison` is for the same
+frame. `RespectsSplit` uses native row and column data on the source side and is independent of
+`e4`; its target plane, and the requirement to match it, are premises, and dimensions separate
+the blocks without naming colour or weak. Under a change of complete orthonormal frame the matrix
+changes by a unitary, so the class is frame-independent (reviewer's argument, not formalised);
+`split_class` states the `e4` instance. Further native data can cut the freedom: the projected
+row indicators form a triangle on line `0` and the column indicators one on line `1`; matching
+both unordered triangles to given target triangles leaves `ℤ₃ × ℤ₃ × U(3)` (reviewer's
+computation, not formalised), but that may exclude intended weak rotations and should be imposed
+only for independently meaningful target data.
+
 **Reading.** The native data fix the comparison up to `U(2) × U(3)`, not uniquely. That is the
 correct weaker result in the owner's item 6, and it is the freedom of the lasting symmetry left
 by the joint closure constraint (`NativeComplex.joint_unitary`). It is "canonical up to gauge" only
