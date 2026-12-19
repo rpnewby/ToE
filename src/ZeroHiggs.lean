@@ -19,9 +19,12 @@ the reals, so the conjugate-linear Higgs term enters as a real-linear matrix aft
 * `gram_continuous`: the Gram matrix `Sᵀ S`, whose eigenvalues are the squared masses, is continuous
   in `r` too, so the spectrum at `r = 0` is the limit of the spectra at `r ≠ 0`.
 
-Scope. This characterises the boundary for any source of the stated form. That the admitted native
-source has exactly this form is the same open identity as in P17-1 (`nativePrimitive` read from its
-definitions), and the Higgs stabiliser is the EKOS-recorded result, not proved here.
+Scope. This characterises the boundary for any source of the stated form. The admitted radial
+source has this form by definition: `nativeRadialSource root z links r = nativePrimitive root z links
++ r • reconstructedQH` (`R2AllRootNativeRadialApplication.lean`, sha256 2221a9df, in the native
+section-recovery build). What stays open is that `nativePrimitive` has the covariant shape of
+`NativeLinkCovariance` (the identity recorded under P17-1), and the Higgs stabiliser is the
+EKOS-recorded result, not proved here.
 -/
 
 namespace ToE.ZeroHiggs
