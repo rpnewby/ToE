@@ -20,7 +20,7 @@ reversal. Relocation, with a physical reading: a world whose settling history ca
 * `swap_involutive`: no exchange or a single exchange gives an involution.
 * `two_swaps`: a product of two exchanges is either an involution or a three-cycle; it is a
   non-involution exactly when it is a three-cycle.
-* `three_cycle_two_swaps`: every three-cycle is a product of two exchanges.
+* `overlap_three_cycle`: overlapping exchanges give a three-cycle.
 Reading: among non-involutions, those reached by the fewest exchanges (two) are exactly the
 three-cycles. E2 selects the same σ as least disturbance (P2) and as least endpoint burden (NA-H1
 C3), with a different cost. Relocation, now by three independent costs that agree.
@@ -47,6 +47,7 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 /-! ### E1 -/
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem self_oriented_iff (σ : Equiv.Perm ι) : σ⁻¹ ≠ σ ↔ σ * σ ≠ 1 := by
   rw [not_iff_not, inv_eq_iff_mul_eq_one]
 
@@ -62,8 +63,29 @@ theorem reversal_changes_J (σ : Equiv.Perm ι) :
 
 /-! ### E2 -/
 
+omit [Fintype ι] in
 theorem swap_involutive (a b : ι) : Equiv.swap a b * Equiv.swap a b = 1 :=
   Equiv.swap_mul_self a b
+
+/-- Exchanges on disjoint pairs commute. -/
+theorem swap_comm_disjoint {a b c d : ι} (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) :
+    Equiv.swap a b * Equiv.swap c d = Equiv.swap c d * Equiv.swap a b := by
+  ext x
+  simp only [Equiv.Perm.mul_apply]
+  by_cases hxa : x = a
+  · subst hxa; simp [Equiv.swap_apply_of_ne_of_ne hac had, Equiv.swap_apply_of_ne_of_ne hbc hbd]
+  by_cases hxb : x = b
+  · subst hxb; simp [Equiv.swap_apply_of_ne_of_ne hbc hbd, Equiv.swap_apply_of_ne_of_ne hac had]
+  by_cases hxc : x = c
+  · subst hxc
+    simp [Equiv.swap_apply_of_ne_of_ne (Ne.symm hac) (Ne.symm hbc),
+      Equiv.swap_apply_of_ne_of_ne (Ne.symm had) (Ne.symm hbd)]
+  by_cases hxd : x = d
+  · subst hxd
+    simp [Equiv.swap_apply_of_ne_of_ne (Ne.symm had) (Ne.symm hbd),
+      Equiv.swap_apply_of_ne_of_ne (Ne.symm hac) (Ne.symm hbc)]
+  rw [Equiv.swap_apply_of_ne_of_ne hxc hxd, Equiv.swap_apply_of_ne_of_ne hxa hxb,
+    Equiv.swap_apply_of_ne_of_ne hxc hxd]
 
 /-- **A product of two exchanges is a non-involution exactly when it is a three-cycle.** -/
 theorem two_swaps {a b c d : ι} (hab : a ≠ b) (hcd : c ≠ d) :
@@ -71,41 +93,37 @@ theorem two_swaps {a b c d : ι} (hab : a ≠ b) (hcd : c ≠ d) :
       (Equiv.swap a b * Equiv.swap c d).IsThreeCycle := by
   refine ⟨fun h => ?_, fun h => ToE.LeastDisturbance.threeCycle_not_involution h⟩
   by_cases hac : a = c
-  · subst hac
+  · rw [← hac] at h hcd ⊢
     by_cases hbd : b = d
-    · subst hbd; simp at h
+    · rw [← hbd] at h; simp at h
     · exact Equiv.Perm.isThreeCycle_swap_mul_swap_same hab hcd hbd
   by_cases had : a = d
-  · subst had
+  · rw [← had] at h hcd ⊢
+    rw [Equiv.swap_comm c a] at h ⊢
     by_cases hbc : b = c
-    · subst hbc; rw [Equiv.swap_comm c a] at h; simp at h
-    · rw [Equiv.swap_comm c a]
-      exact Equiv.Perm.isThreeCycle_swap_mul_swap_same hab (Ne.symm hcd) hbc
+    · rw [← hbc] at h; simp at h
+    · exact Equiv.Perm.isThreeCycle_swap_mul_swap_same hab (Ne.symm hcd) hbc
   by_cases hbc : b = c
-  · subst hbc
-    rw [Equiv.swap_comm a b]
-    exact Equiv.Perm.isThreeCycle_swap_mul_swap_same (Ne.symm hab) hcd (Ne.symm had)
+  · rw [← hbc] at h hcd ⊢
+    rw [Equiv.swap_comm a b] at h ⊢
+    exact Equiv.Perm.isThreeCycle_swap_mul_swap_same (Ne.symm hab) hcd had
   by_cases hbd : b = d
-  · subst hbd
-    rw [Equiv.swap_comm a b, Equiv.swap_comm c b]
+  · rw [← hbd] at h hcd ⊢
+    rw [Equiv.swap_comm a b, Equiv.swap_comm c b] at h ⊢
     exact Equiv.Perm.isThreeCycle_swap_mul_swap_same (Ne.symm hab) (Ne.symm hcd) hac
   · exfalso
     apply h
-    have hcomm : Equiv.swap a b * Equiv.swap c d = Equiv.swap c d * Equiv.swap a b :=
-      Equiv.swap_mul_swap_mul_swap_of_disjoint hac had hbc hbd |>.symm ▸ by
-        exact (Equiv.Perm.Disjoint.commute (Equiv.Perm.disjoint_iff_disjoint_support.2
-          (by
-            rw [Equiv.Perm.support_swap hab, Equiv.Perm.support_swap hcd]
-            simp [Finset.disjoint_left, hac, had, hbc, hbd]))).eq
+    have hcomm := swap_comm_disjoint hac had hbc hbd
     calc (Equiv.swap a b * Equiv.swap c d) * (Equiv.swap a b * Equiv.swap c d)
-        = Equiv.swap a b * (Equiv.swap c d * Equiv.swap a b) * Equiv.swap c d := by group
+        = Equiv.swap a b * (Equiv.swap c d * Equiv.swap a b) * Equiv.swap c d := by
+          simp only [mul_assoc]
       _ = Equiv.swap a b * (Equiv.swap a b * Equiv.swap c d) * Equiv.swap c d := by rw [hcomm]
-      _ = 1 := by simp [← mul_assoc]
+      _ = 1 := by simp only [← mul_assoc, Equiv.swap_mul_self, one_mul]
 
-theorem three_cycle_two_swaps {σ : Equiv.Perm ι} (h : σ.IsThreeCycle) :
-    ∃ a b c, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ σ = Equiv.swap a b * Equiv.swap a c := by
-  obtain ⟨a, b, c, hab, hac, hbc, rfl⟩ := h.exists_swap_mul_swap_same
-  exact ⟨a, b, c, hab, hac, hbc, rfl⟩
+/-- Every product `swap a b * swap a c` of overlapping exchanges is a three-cycle (Mathlib). -/
+theorem overlap_three_cycle {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    (Equiv.swap a b * Equiv.swap a c).IsThreeCycle :=
+  Equiv.Perm.isThreeCycle_swap_mul_swap_same hab hac hbc
 
 /-! ### F1 -/
 
@@ -118,7 +136,7 @@ theorem Aσ_mul (σ τ : Equiv.Perm ι) : Aσ σ * Aσ τ = Aσ (σ * τ) := by
 theorem Aσ_one : Aσ (1 : Equiv.Perm ι) = 1 := by
   refine LinearMap.ext fun x => ?_
   ext p
-  simp [Aσ_apply]
+  rfl
 
 /-- **A change of frame at both ends transforms a link's relabelling as a gauge link.** -/
 theorem link_transform (gx gy τ : Equiv.Perm ι) :
@@ -133,22 +151,20 @@ theorem mean_transform (gx gy : Equiv.Perm ι) {k : ℕ} (τ : Fin k → Equiv.P
 /-- **Frame changes commuting with σ commute with its native `J`.** -/
 theorem commutant_preserves_J (σ g : Equiv.Perm ι) (h : g * σ = σ * g) :
     Aσ g * polarJ (skew_Tσ σ) = polarJ (skew_Tσ σ) * Aσ g := by
+  have c1 : σ⁻¹ * g⁻¹ = g⁻¹ * σ⁻¹ := by rw [← mul_inv_rev, ← mul_inv_rev, h]
+  have c2 : σ * g⁻¹ = g⁻¹ * σ := by
+    rw [mul_inv_eq_iff_eq_mul, mul_assoc, ← h, ← mul_assoc, inv_mul_cancel, one_mul]
+  have e1 : ∀ q : ι × ι, (σ.prodCongr σ).symm ((g.prodCongr g).symm q) =
+      (g.prodCongr g).symm ((σ.prodCongr σ).symm q) := fun q =>
+    Prod.ext (congrArg (· q.1) c1) (congrArg (· q.2) c1)
+  have e2 : ∀ q : ι × ι, (σ.prodCongr σ) ((g.prodCongr g).symm q) =
+      (g.prodCongr g).symm ((σ.prodCongr σ) q) := fun q =>
+    Prod.ext (congrArg (· q.1) c2) (congrArg (· q.2) c2)
   have hT : Aσ g * Tσ σ = Tσ σ * Aσ g := by
     refine LinearMap.ext fun x => ?_
     ext p
     simp only [Module.End.mul_apply, Aσ_apply, Tσ_apply]
-    have h1 : ∀ q : ι × ι, (σ.prodCongr σ) ((g.prodCongr g).symm q) =
-        (g.prodCongr g).symm ((σ.prodCongr σ) q) := by
-      intro q
-      have hs : σ * g⁻¹ = g⁻¹ * σ := by
-        rw [mul_inv_eq_iff_eq_mul, mul_assoc, ← h, ← mul_assoc, inv_mul_cancel, one_mul]
-      ext <;> simp [Equiv.Perm.mul_apply] <;> [exact congrArg (· q.1) hs; exact congrArg (· q.2) hs]
-    rw [Tσ_apply, Tσ_apply]
-    congr 1
-    · simp only [Equiv.prodCongr_symm, Equiv.prodCongr_apply]
-      congr 1
-      ext <;> simp [← Equiv.Perm.mul_apply, h]
-    · rw [h1]
+    rw [e1, e2]
   exact cs_comm (skew_Tσ σ) gInv hT
 
 end ToE.RoundTwo
