@@ -20,7 +20,8 @@ family index and any complex coefficients:
   then carries the Gram matrix `conj (A Aᴴ)`; for Hermitian `A` this is `conj H` with
   `H = Aᴴ A`, and for symmetric `A` it is `H` itself.
 * `takagi_exists`: every positive semidefinite `H` has a symmetric `A` with `Aᴴ A = H`
-  (needed where both states of a pair lie in the same multiplet, the up sector).
+  (one option for the up sector; keeping the principal root on the weak-doublet orientation
+  is another).
 
 Classification: the diagnosis and the repair as general matrix algebra. The numerical replay on
 the admitted source, the covariance checks and the CKM invariant are in
