@@ -1,0 +1,8 @@
+'ToE.AntilinearTransport.lin_add_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.linPart_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.antiPart_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.decomp_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.transport_JJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.transport_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.transport_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AntilinearTransport.nambu_comm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -16,17 +16,29 @@ map between spaces with complex structures (`J² = -1`).
 * `transport_lin`, `transport_anti`: if `I : E → M` and `I' : E' → M'` intertwine the complex
   structures, the parts of the transported map `I' ∘ X ∘ I⁻¹` are the transported parts. So the
   antilinear block seen on the matter side is exactly the image of the antilinear part of the
-  native operator, and the complex-linear block likewise: the comparison map neither creates nor
-  destroys antilinear content.
+  native operator, and the complex-linear block likewise: an intertwining equivalence neither
+  creates nor destroys antilinear content.
 * `nambu_comm`: on the doubled space `M × M` with complex structure `J ⊕ -J` (the conjugate copy),
   the operator `(u, v) ↦ (A u + B v, B u + A v)` with `A` linear and `B` antilinear commutes with
   `J ⊕ -J`; so the Nambu-doubled form of `A + B` is complex-linear on the doubled carrier.
 
 Reading. This shows that D24's antilinear block form is forced by the decomposition and is
-carried across by any comparison map, so D24 realises the identified `J` and does not generate it.
+carried across by any intertwining equivalence, so D24 realises the identified `J` and does not generate it.
 It does not show that the admitted Higgs coefficient's antilinear part equals the D24 table entry
 by entry; that needs the admitted coefficient and a chosen comparison map (`NativeComparison`),
 and is numerical work on the native source.
+
+Corrections from independent review (19 Dec, Codex, review.json sha256 efe634cd, SURVIVES WITH
+CORRECTION): the transport theorems need linear equivalences. `NativeComparison` comparison maps
+are defined on the whole spine space and vanish on `ker J`, so they apply here only after
+restriction to the lasting sector with an invertible matrix (or passage to a quotient), with the
+operator acting on that sector; that step is not formalised, and the reading "carried across by
+any comparison map" holds only in that restricted sense. `nambu_comm` is a pointwise identity;
+it does not bundle the doubled operator or prove uniqueness (diag(1, 0) also commutes), and no
+bilinear form, duality, adjoint, fermionic sign or normalisation is fixed, so no particular
+bilinear or Hamiltonian representation is claimed. The construction takes `J` as input: it is
+compatible with a D24 realisation if the concrete identifications hold and does not decide
+whether some other construction recovers `J`. `decomp_unique` does not use the hypothesis on `J`.
 
 Classification: characterisation (structural part of item 5).
 -/
