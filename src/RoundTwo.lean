@@ -68,6 +68,7 @@ theorem swap_involutive (a b : ι) : Equiv.swap a b * Equiv.swap a b = 1 :=
   Equiv.swap_mul_self a b
 
 /-- Exchanges on disjoint pairs commute. -/
+omit [Fintype ι] in
 theorem swap_comm_disjoint {a b c d : ι} (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) :
     Equiv.swap a b * Equiv.swap c d = Equiv.swap c d * Equiv.swap a b := by
   ext x
@@ -127,12 +128,14 @@ theorem overlap_three_cycle {a b c : ι} (hab : a ≠ b) (hac : a ≠ c) (hbc : 
 
 /-! ### F1 -/
 
+omit [DecidableEq ι] in
 theorem Aσ_mul (σ τ : Equiv.Perm ι) : Aσ σ * Aσ τ = Aσ (σ * τ) := by
   refine LinearMap.ext fun x => ?_
   ext p
   simp only [Module.End.mul_apply, Aσ_apply]
   rfl
 
+omit [DecidableEq ι] in
 theorem Aσ_one : Aσ (1 : Equiv.Perm ι) = 1 := by
   refine LinearMap.ext fun x => ?_
   ext p
