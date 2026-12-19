@@ -69,3 +69,15 @@ oleans, every module the Step 8 file needs that has no admitted olean: `P17Secti
 `Step8CorrectedRealSource` itself with no change to its imports (sha256 `e75f0d58…`). `A2RealSourceReplay.lean`
 runs unchanged in that environment; every theorem passes with standard axioms
 (`A2RealSourceReplay-original-env.log`, which records each source hash).
+
+## The admitted families have a nonzero skew part (19 December 2026)
+
+`A2SkewReplay.lean`, run in the original import environment above. From the admitted certified bound
+`family_entry_error` (each exact principal-root entry within `11/10^15` of the stored one) and the stored
+up root, whose entries `(0,1)` and `(1,0)` are read off by `rfl` and have imaginary parts
+`−1278820348798809/2^54` and `639410174399405/2^53`: the exact up root has `F 0 1 ≠ F 1 0`
+(`up_entry_asymmetry`); so the admitted table minus its transpose is nonzero on the up pair
+(target 1, state 8) ↔ (target 9, state 0) (`admitted_skew_nonzero`); A2 differs from the chain-built
+corrected table there (`admitted_a2_ne_corrected`); and for every primitive and every `r ≠ 0` the
+A2-amended source differs from the chain-built corrected source (`admitted_sources_differ`). Output in
+`A2SkewReplay-output.log`, standard axioms only.
