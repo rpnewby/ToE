@@ -16,7 +16,7 @@ charge, weak or any element of U(5)), acting as `1 ⊕ ρ` on rows and `ρ` on c
 * `rowAct_pad`, `pad_mul`: `(1 ⊕ ρ) pad L = pad (ρ L)` and `pad L ρ = pad (L ρ)`.
 * `pcw_covariant`: the PCW part `M ⊗ incl` intertwines the two actions for every `M`: it is
   blind to the gauge, whatever its sign section.
-* `link_covariant`: `Γ ⊗ pad L` intertwines them exactly when the link is transformed,
+* `link_covariant`: `Γ ⊗ pad L` intertwines them when the link is transformed,
   `L ↦ ρ L ρ⁻¹`.
 * `primitive_covariant`: the whole primitive with links transformed by `ρ` intertwines the actions:
   `(1 ⊗ (1 ⊕ ρ)) P(L) = P(ρ L ρ⁻¹) (1 ⊗ ρ)`.
