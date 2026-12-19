@@ -25,3 +25,18 @@ Environment (owner's WSL host):
 Not part of the repository's `lake build` or local gate, because it needs the native oleans,
 which are not in this repository. Scope as in `NativeShape`: one common unitary ρ with every link
 conjugated; per-vertex actions and the physical representation are not established.
+
+## A2 assembly replay (19 December 2026)
+
+`A2AssemblyReplay.lean` imports the admitted native module `R2QHSourceReconstructionApplication`
+and the ToE module `A2Assembly` in one environment, in the same way as above. It proves by `rfl`
+that the copied `source`, `sector`, `sign` and `assemble` are the admitted ones, and that the
+admitted Higgs block `reconstructedQH` is the flattening of `assemble` on the admitted principal-root
+families; then that A2 on those families is fixed by D24 and keeps the admitted entries on forward
+and singlet targets. Output in `A2AssemblyReplay-output.log` (standard axioms only).
+
+Oleans: `R2QHSourceReconstructionApplication.olean` from `qh-kernel-build-74`, sha256
+`0f8cd9e5e57e2218c5259c65358fe17f9187e1d09062cda4e8ef5440208ef3e6`; `R2QHTypedAssembly.olean` from
+`qh-kernel-build-55`, sha256 `b7d0c9c84a842490e58f410702e3ec2f9f8940a595b105b3908ab46fea8758a4`;
+`A2Assembly.olean` from the verify tree, sha256
+`b5feb59824e77a7875345818a8493e262a521a1ccc5c8910714732e642504dca`.

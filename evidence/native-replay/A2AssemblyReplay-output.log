@@ -1,0 +1,4 @@
+'ToE.A2AssemblyReplay.assemble_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2AssemblyReplay.admitted_qh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2AssemblyReplay.admitted_a2_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2AssemblyReplay.admitted_a2_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
