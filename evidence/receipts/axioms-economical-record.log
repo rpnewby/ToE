@@ -1,0 +1,4 @@
+'ToE.EconomicalRecord.finite_of_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EconomicalRecord.single_of_burden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EconomicalRecord.economical_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.EconomicalRecord.economical_iff_P' depends on axioms: [propext, Classical.choice, Quot.sound]
