@@ -67,8 +67,8 @@ omit [Fintype ι] in
 theorem swap_involutive (a b : ι) : Equiv.swap a b * Equiv.swap a b = 1 :=
   Equiv.swap_mul_self a b
 
-/-- Exchanges on disjoint pairs commute. -/
 omit [Fintype ι] in
+/-- Exchanges on disjoint pairs commute. -/
 theorem swap_comm_disjoint {a b c d : ι} (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) :
     Equiv.swap a b * Equiv.swap c d = Equiv.swap c d * Equiv.swap a b := by
   ext x
@@ -141,11 +141,13 @@ theorem Aσ_one : Aσ (1 : Equiv.Perm ι) = 1 := by
   ext p
   rfl
 
+omit [DecidableEq ι] in
 /-- **A change of frame at both ends transforms a link's relabelling as a gauge link.** -/
 theorem link_transform (gx gy τ : Equiv.Perm ι) :
     Aσ (gy * τ * gx⁻¹) = Aσ gy * Aσ τ * Aσ gx⁻¹ := by
   rw [Aσ_mul, Aσ_mul]
 
+omit [DecidableEq ι] in
 /-- **The block mean transforms as a gauge link under block-constant frames.** -/
 theorem mean_transform (gx gy : Equiv.Perm ι) {k : ℕ} (τ : Fin k → Equiv.Perm ι) (w : Fin k → ℝ) :
     (∑ i, w i • Aσ (gy * τ i * gx⁻¹)) = Aσ gy * (∑ i, w i • Aσ (τ i)) * Aσ gx⁻¹ := by
