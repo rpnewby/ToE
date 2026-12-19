@@ -21,6 +21,8 @@ reading of `states` is the physical representation is a premise.
 
 namespace ToE.HiggsStabiliser
 
+variable {m n : Type*}
+
 open ToE.A2Assembly Matrix
 
 /-- Number of elements of `S` strictly between `a` and `b`. -/
@@ -50,6 +52,91 @@ def Annihilates (D : Matrix (Fin 15) (Fin 15) ℤ) (M : Matrix (Fin 16) (Fin 15)
 
 instance (D M) : Decidable (Annihilates D M) := by unfold Annihilates; infer_instance
 
-theorem offdiag_01 : ∀ s fw, Annihilates (dE 0 1) (pat s fw) := by decide
+
+/-! ## The nine generators, checked by the kernel over ℤ -/
+
+theorem gen_01 : ∀ s fw, Annihilates (dE 0 1) (pat s fw) := by decide
+
+theorem gen_02 : ∀ s fw, Annihilates (dE 0 2) (pat s fw) := by decide
+
+theorem gen_10 : ∀ s fw, Annihilates (dE 1 0) (pat s fw) := by decide
+
+theorem gen_12 : ∀ s fw, Annihilates (dE 1 2) (pat s fw) := by decide
+
+theorem gen_20 : ∀ s fw, Annihilates (dE 2 0) (pat s fw) := by decide
+
+theorem gen_21 : ∀ s fw, Annihilates (dE 2 1) (pat s fw) := by decide
+
+theorem gen_diag0 : ∀ s fw, Annihilates (dE 0 0 - dE 4 4) (pat s fw) := by decide
+
+theorem gen_diag1 : ∀ s fw, Annihilates (dE 1 1 - dE 4 4) (pat s fw) := by decide
+
+theorem gen_diag2 : ∀ s fw, Annihilates (dE 2 2 - dE 4 4) (pat s fw) := by decide
+
+/-! ## Complexification and linearity -/
+
+/-- Complexification of an integer matrix. -/
+def cz {m n : Type*} (M : Matrix m n ℤ) : Matrix m n ℂ := M.map (Int.cast)
+
+/-- The complex invariance condition. -/
+def AnnC (D : Matrix (Fin 15) (Fin 15) ℂ) (P : Matrix (Fin 16) (Fin 15) ℂ) : Matrix (Fin 16) (Fin 15) ℂ :=
+  rowLift D * P + P * Dᵀ
+
+theorem rowLift_cz (D : Matrix (Fin 15) (Fin 15) ℤ) : cz (rowLift D) = rowLift (cz D) := by
+  ext i j; simp only [cz, rowLift, Matrix.map_apply]; split_ifs <;> simp
+
+theorem rowLift_add (D E : Matrix (Fin 15) (Fin 15) ℂ) : rowLift (D + E) = rowLift D + rowLift E := by
+  ext i j; simp only [rowLift, Matrix.add_apply]; split_ifs <;> simp
+
+theorem rowLift_smul (c : ℂ) (D : Matrix (Fin 15) (Fin 15) ℂ) : rowLift (c • D) = c • rowLift D := by
+  ext i j; simp only [rowLift, Matrix.smul_apply]; split_ifs <;> simp
+
+theorem annC_add (D E P) : AnnC (D + E) P = AnnC D P + AnnC E P := by
+  simp only [AnnC, rowLift_add, Matrix.add_mul, Matrix.transpose_add, Matrix.mul_add]; abel
+
+theorem annC_smul (c : ℂ) (D P) : AnnC (c • D) P = c • AnnC D P := by
+  simp only [AnnC, rowLift_smul, Matrix.smul_mul, Matrix.transpose_smul, Matrix.mul_smul, smul_add]
+
+theorem cz_eq (M : Matrix m n ℤ) : cz M = M.map (Int.castRingHom ℂ) := rfl
+
+theorem annC_of_int {D : Matrix (Fin 15) (Fin 15) ℤ} {M : Matrix (Fin 16) (Fin 15) ℤ}
+    (h : Annihilates D M) : AnnC (cz D) (cz M) = 0 := by
+  unfold Annihilates at h
+  have h' := congrArg (fun A => A.map (Int.castRingHom ℂ)) h
+  simp only [Matrix.map_add, Matrix.map_mul, Matrix.transpose_map, Matrix.map_zero, map_zero] at h'
+  rw [AnnC, ← rowLift_cz, cz_eq, cz_eq, cz_eq]
+  simpa [Matrix.transpose_map] using h'
+
+/-! ## Every element of `{A ⊕ 0 ⊕ (-tr A)}` annihilates every pattern -/
+
+/-- The state action of a matrix `X` on `F = ℂ⁵`, as a derivation. -/
+def L (X : Matrix (Fin 5) (Fin 5) ℂ) : Matrix (Fin 15) (Fin 15) ℂ := ∑ a, ∑ b, X a b • cz (dE a b)
+
+/-- `X` lies in `{A ⊕ 0 ⊕ (-tr A) : A ∈ gl(3)}`. -/
+structure InStab (X : Matrix (Fin 5) (Fin 5) ℂ) : Prop where
+  zero : ∀ i j : Fin 5, (3 ≤ i.val ∨ 3 ≤ j.val) → ¬ (i = 4 ∧ j = 4) → X i j = 0
+  trace : X 4 4 = -(X 0 0 + X 1 1 + X 2 2)
+
+theorem L_decomp (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X) :
+    L X = X 0 1 • cz (dE 0 1) + X 0 2 • cz (dE 0 2) + X 1 0 • cz (dE 1 0) + X 1 2 • cz (dE 1 2)
+      + X 2 0 • cz (dE 2 0) + X 2 1 • cz (dE 2 1) + X 0 0 • cz (dE 0 0 - dE 4 4)
+      + X 1 1 • cz (dE 1 1 - dE 4 4) + X 2 2 • cz (dE 2 2 - dE 4 4) := by
+  have hX := hS.zero
+  have h44 := hS.trace
+  ext i j
+  simp only [L, Fin.sum_univ_five, hX 0 3 (by decide) (by decide), hX 0 4 (by decide) (by decide), hX 1 3 (by decide) (by decide), hX 1 4 (by decide) (by decide), hX 2 3 (by decide) (by decide), hX 2 4 (by decide) (by decide), hX 3 0 (by decide) (by decide), hX 3 1 (by decide) (by decide), hX 3 2 (by decide) (by decide), hX 3 3 (by decide) (by decide), hX 3 4 (by decide) (by decide), hX 4 0 (by decide) (by decide), hX 4 1 (by decide) (by decide), hX 4 2 (by decide) (by decide), hX 4 3 (by decide) (by decide), h44, Matrix.add_apply, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul, zero_mul, add_zero, zero_add, cz, Matrix.map_apply,
+    Matrix.sub_apply, Int.cast_sub]
+  ring
+
+/-- **Infinitesimal invariance.** Every `X` in the colour-and-charge algebra annihilates every
+signed pairing pattern of the A2 Higgs table. -/
+theorem stab_annihilates (X : Matrix (Fin 5) (Fin 5) ℂ) (hS : InStab X) (s : Fin 4) (fw : Bool) :
+    AnnC (L X) (cz (pat s fw)) = 0 := by
+  rw [L_decomp X hS]
+  simp only [annC_add, annC_smul, annC_of_int (gen_01 s fw), annC_of_int (gen_02 s fw),
+    annC_of_int (gen_10 s fw), annC_of_int (gen_12 s fw), annC_of_int (gen_20 s fw),
+    annC_of_int (gen_21 s fw), annC_of_int (gen_diag0 s fw), annC_of_int (gen_diag1 s fw),
+    annC_of_int (gen_diag2 s fw), smul_zero, add_zero]
 
 end ToE.HiggsStabiliser
