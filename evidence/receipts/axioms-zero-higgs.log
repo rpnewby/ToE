@@ -1,0 +1,5 @@
+'ToE.ZeroHiggs.covariant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ZeroHiggs.symmetry_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ZeroHiggs.symmetry_off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ZeroHiggs.source_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.ZeroHiggs.gram_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
