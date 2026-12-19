@@ -23,6 +23,8 @@ families, does not fix which `(V, U)` form the physical subgroup, and changes no
 
 noncomputable section
 
+set_option linter.unusedSectionVars false
+
 open Matrix
 
 namespace ToE.AmendedCovariance
