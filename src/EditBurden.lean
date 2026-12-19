@@ -21,16 +21,23 @@ of the six permutations.
 * `no_linear_weight`: no weight `w` on the collision count gives the edit distance on both
   (`2w = 2` and `6w = 4` are incompatible).
 
-Reading. Least edits is a null-separating cost that comes from the same pair-counting economy as
-the six, but it is not a linear function of the burden triple's counts: collisions cost `k − 1`
-reassignments for `k` possibilities on one mark, not one per ordered pair. So C5 does not fix L9's
-linear form; it replaces it by a different, non-linear candidate (least edits), which agrees with
-the linear unit form exactly when at most two possibilities share any mark. Under persistence from
-birth only Δ_E is nonzero (`Upsilon.upsilon_eq_E`), where both give |Δ_E| plus the cost of the
-marks used, so the difference matters only in the pre-persistence epoch, as `Upsilon` already noted.
+Reading. Least edits is a null-separating cost on registration records that comes from the same
+pair-counting economy as the six, and no fixed linear weighting of the collision count equals it.
 
-Classification: no-go for a linear Υ from least edits; least edits offered as the economy
-candidate for OPS-1.
+Independent review (19 Dec, Codex, review.json sha256 406e381a, SURVIVES WITH CORRECTION; all 512
+records enumerated): the four values, the linear no-go and the zero set survive (for n
+possibilities and at least n marks the cost is `|r| + n − 2ν`, ν a maximum matching). Three earlier
+readings FAIL and are withdrawn: (1) agreement with the unit sum exactly when at most two
+possibilities share a mark is false in general (with Δ_M empty and enough marks the difference is
+`Σ (k − 1)(k − 2)` over marks with `k` users, but doubled rows break it, as `({0,1,2}, {}, {})`
+shows); (2) least edits is not a function of the residual triple at all (`({0,1}, {}, {})` and
+`({0,1,2}, {}, {})` have the same residual sets and cost 3 and 4), so it is not a non-linear
+realisation of the burden family but a cost on records; (3) under persistence from birth with
+eventual C and R both costs equal |Δ_E| alone. C5 does not select an Υ: equal unit cost for
+additions and deletions is itself a premise, and in the weakly admissible class no least member
+exists. OPS-1 stays open.
+
+Classification: no-go (least edits is not linear in, nor a function of, the burden counts); OPS-1 open.
 -/
 
 namespace ToE.EditBurden
