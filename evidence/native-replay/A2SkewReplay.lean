@@ -22,29 +22,25 @@ namespace ToE.A2SkewReplay
 
 open ToE.R2QHFullAssemblyError
 
-/-- The stored up-root entry `(0, 1)`, read off `R2QHUpData.stored` by `rfl`. -/
+/-- The stored up-root entry `(0, 1)`, copied from `R2QHUpData.stored` and checked by `rfl`. -/
 theorem frozen_up_01 : frozenFamilies 1 0 1 =
-    ((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) +
-      ((((-1278820348798809 : ℝ) / 18014398509481984) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) *
-        Complex.I := rfl
+    (((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3) : ℂ) +
+      ((((-1278820348798809 : ℝ) / 18014398509481984) + ((0 : ℝ) / 1) * Real.sqrt 3) : ℂ) *
+        Complex.I) := rfl
 
-/-- The stored up-root entry `(1, 0)`, read off `R2QHUpData.stored` by `rfl`. -/
+/-- The stored up-root entry `(1, 0)`, copied from `R2QHUpData.stored` and checked by `rfl`. -/
 theorem frozen_up_10 : frozenFamilies 1 1 0 =
-    ((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) +
-      ((((639410174399405 : ℝ) / 9007199254740992) + ((0 : ℝ) / 1) * Real.sqrt 3 : ℝ) : ℂ) *
-        Complex.I := rfl
+    (((((-1494499703827747 : ℝ) / 4503599627370496) + ((0 : ℝ) / 1) * Real.sqrt 3) : ℂ) +
+      ((((639410174399405 : ℝ) / 9007199254740992) + ((0 : ℝ) / 1) * Real.sqrt 3) : ℂ) *
+        Complex.I) := rfl
 
 theorem frozen_up_im_01 : (frozenFamilies 1 0 1).im = -1278820348798809 / 18014398509481984 := by
   rw [frozen_up_01]
-  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
-    Complex.I_im]
-  norm_num
+  norm_num [Complex.div_re, Complex.div_im]
 
 theorem frozen_up_im_10 : (frozenFamilies 1 1 0).im = 639410174399405 / 9007199254740992 := by
   rw [frozen_up_10]
-  simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_re,
-    Complex.I_im]
-  norm_num
+  norm_num [Complex.div_re, Complex.div_im]
 
 /-- **The exact up principal root is not symmetric.** -/
 theorem up_entry_asymmetry : exactFamilies 1 0 1 ≠ exactFamilies 1 1 0 := by
