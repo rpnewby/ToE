@@ -564,9 +564,12 @@ structure NativeSemantics (C : DRContinuation S A K) (M X E : Type)
 
 /-! ## Bound admissibility interface (r7 item 6, r9) -/
 
-/-- Gate 1 admissibility under Rob's rulings, judged against independently
-supplied native semantics `N`. -/
-structure Gate1Admissible (C : DRContinuation S A K) {M X E : Type}
+/-- NATIVE Gate 1 admissibility (Rob, 12:56): the conditions under Rob's
+rulings, judged against independently supplied native semantics `N`, WITHOUT
+A4. Non-scalar, operationally relevant burden is not an established
+consequence of GM, so A4 is not a native admissibility condition; it is the
+explicit premise added in `Gate1A4Admissible`. -/
+structure Gate1NativeAdmissible (C : DRContinuation S A K) {M X E : Type}
     [PartialOrder M] [PartialOrder X] [PartialOrder E] (N : NativeSemantics C M X E) where
   genesis : GenesisFaithful C
   /-- Ruling 5: no merge of distinct attempts at a state. -/
@@ -579,9 +582,7 @@ structure Gate1Admissible (C : DRContinuation S A K) {M X E : Type}
     N.sameEvent x y → C.attemptLabel x.1 x.2 = C.attemptLabel y.1 y.2
   /-- Ruling 4: equivalence never collapses a mandatory distinction. -/
   reqRespected : ∀ s t, Equivalent C s t → N.req s = N.req t
-  /-- Ruling 1: A4 witnessed through the native burden interpretation. -/
-  a4 : A4Premise C M X E
-  a4read : a4.read = N.burden
+  -- Rob, 12:56: A4 (`a4`, `a4read`) moved to `Gate1A4Admissible`.
   -- Rob, 12:06 (ruling 4): burden sufficiency is removed from admissibility.
   -- It is the optional stronger property `BurdenSufficient` below, needing its
   -- own proof. Operational relevance (a native burden distinction demonstrably
@@ -604,12 +605,26 @@ structure Gate1Admissible (C : DRContinuation S A K) {M X E : Type}
   infoComplete : ∀ s t, N.stateInfo s = N.stateInfo t → Equivalent C s t
   restartEquiv : RestartFaithful C (Equivalent C)
 
+/-- A4-CONDITIONED admissibility (Rob, 12:56): native admissibility plus the
+explicit conditional premise A4. What `a4` witnesses is exactly: two reached
+attempts whose native burden readings are incomparable and whose attempts are
+not equivalent. It does NOT establish that the burden difference accounts for
+the inequivalence (operational relevance stays an open obligation), and it is
+not certified-frontier non-scalarity (`NativeNonScalar`). Any result using this
+structure depends on A4 and must say so. -/
+structure Gate1A4Admissible (C : DRContinuation S A K) {M X E : Type}
+    [PartialOrder M] [PartialOrder X] [PartialOrder E] (N : NativeSemantics C M X E)
+    extends Gate1NativeAdmissible C N where
+  /-- A4 premise, witnessed through the native burden interpretation. -/
+  a4 : A4Premise C M X E
+  a4read : a4.read = N.burden
+
 /-- Under admissibility, equivalent states have identical observable futures,
 including the mandatory native distinctions of every successor and terminal,
 in both directions. -/
 theorem admissible_ftraceV {C : DRContinuation S A K} {M X E : Type}
     [PartialOrder M] [PartialOrder X] [PartialOrder E] {N : NativeSemantics C M X E}
-    (adm : Gate1Admissible C N) {s t : S} (h : Equivalent C s t) (w e) :
+    (adm : Gate1NativeAdmissible C N) {s t : S} (h : Equivalent C s t) (w e) :
     FTraceV C N.req s w e ↔ FTraceV C N.req t w e := by
   obtain ⟨R, hR, hst⟩ := h
   have hr : ∀ x y, R x y → N.req x = N.req y :=
@@ -621,7 +636,7 @@ theorem admissible_ftraceV {C : DRContinuation S A K} {M X E : Type}
 future. -/
 theorem admissible_a6 {C : DRContinuation S A K} {M X E : Type}
     [PartialOrder M] [PartialOrder X] [PartialOrder E] {N : NativeSemantics C M X E}
-    (adm : Gate1Admissible C N) {s : S} {a : A s} {r}
+    (adm : Gate1NativeAdmissible C N) {s : S} {a : A s} {r}
     (hr : runObserved C.P (C.toGenesis ⟨s, a⟩) = .lawful r)
     {s'} (hs : step C s a none s') : N.stateFuture s' = N.recipientFuture r := by
   obtain ⟨b, hb, hb'⟩ := lawful_is_reentry C hs
@@ -761,10 +776,10 @@ theorem burdenSufficient_inert {C : DRContinuation S A K} {N : NativeSemantics C
       exact ⟨(x₀, s.2), (step_inert C G s a l (x₀, s.2)).2 ⟨hx₀, rfl⟩,
         (equivalent_inert_iff C G _ _).2 he₀⟩
 
-/-- Gate 1 admissibility survives adding an inert coordinate. -/
-def admissible_inert {C : DRContinuation S A K} {N : NativeSemantics C M X E}
-    (adm : Gate1Admissible C N) (G : Type) (γ₀ : G) :
-    Gate1Admissible (inertExt C G) (liftN N G) where
+/-- Native Gate 1 admissibility survives adding an inert coordinate. -/
+theorem nativeAdmissible_inert {C : DRContinuation S A K} {N : NativeSemantics C M X E}
+    (adm : Gate1NativeAdmissible C N) (G : Type) :
+    Gate1NativeAdmissible (inertExt C G) (liftN N G) where
   genesis := by
     obtain ⟨dec, hd⟩ := adm.genesis
     refine ⟨fun p => ⟨((dec p.1).1, p.2), (dec p.1).2⟩, ?_⟩
@@ -776,28 +791,6 @@ def admissible_inert {C : DRContinuation S A K} {N : NativeSemantics C M X E}
   eventCompatible := fun x y h => adm.eventCompatible ⟨x.1.1, x.2⟩ ⟨y.1.1, y.2⟩ h
   eventFaithful := fun x y h => adm.eventFaithful ⟨x.1.1, x.2⟩ ⟨y.1.1, y.2⟩ h
   reqRespected := fun s t h => adm.reqRespected s.1 t.1 ((equivalent_inert_iff C G s t).1 h)
-  a4 :=
-    { read := fun b => adm.a4.read b.1
-      s₁ := (adm.a4.s₁, γ₀)
-      a₁ := adm.a4.a₁
-      s₂ := (adm.a4.s₂, γ₀)
-      a₂ := adm.a4.a₂
-      b₁ := (adm.a4.b₁, γ₀)
-      b₂ := (adm.a4.b₂, γ₀)
-      reached₁ := by
-        show KTSO.Gate1Retained.burdenAt (extP C.P G)
-          (C.toGenesis ⟨adm.a4.s₁, adm.a4.a₁⟩, γ₀) = _
-        rw [burdenAt_ext, adm.a4.reached₁]; rfl
-      reached₂ := by
-        show KTSO.Gate1Retained.burdenAt (extP C.P G)
-          (C.toGenesis ⟨adm.a4.s₂, adm.a4.a₂⟩, γ₀) = _
-        rw [burdenAt_ext, adm.a4.reached₂]; rfl
-      incomparable := adm.a4.incomparable
-      differ := fun h => adm.a4.differ (attemptEquiv_inert h) }
-  a4read := by
-    funext b
-    show adm.a4.read b.1 = N.burden b.1
-    rw [adm.a4read]
   futureSound := fun s t h => adm.futureSound s.1 t.1 ((equivalent_inert_iff C G s t).1 h)
   a6law := by
     intro r b s' hr hs
@@ -820,6 +813,34 @@ def admissible_inert {C : DRContinuation S A K} {N : NativeSemantics C M X E}
     | lawful b => exact adm.restartEquiv (.lawful b.1) s₁.1 s₂.1 h₁.1 h₂.1
     | unlawful f =>
       exact adm.restartEquiv (.unlawful ⟨f.1, f.2.1⟩) s₁.1 s₂.1 h₁.1 h₂.1
+
+/-- A4-conditioned admissibility survives an inert coordinate (depends on A4). -/
+def a4Admissible_inert {C : DRContinuation S A K} {N : NativeSemantics C M X E}
+    (adm : Gate1A4Admissible C N) (G : Type) (γ₀ : G) :
+    Gate1A4Admissible (inertExt C G) (liftN N G) where
+  toGate1NativeAdmissible := nativeAdmissible_inert adm.toGate1NativeAdmissible G
+  a4 :=
+    { read := fun b => adm.a4.read b.1
+      s₁ := (adm.a4.s₁, γ₀)
+      a₁ := adm.a4.a₁
+      s₂ := (adm.a4.s₂, γ₀)
+      a₂ := adm.a4.a₂
+      b₁ := (adm.a4.b₁, γ₀)
+      b₂ := (adm.a4.b₂, γ₀)
+      reached₁ := by
+        show KTSO.Gate1Retained.burdenAt (extP C.P G)
+          (C.toGenesis ⟨adm.a4.s₁, adm.a4.a₁⟩, γ₀) = _
+        rw [burdenAt_ext, adm.a4.reached₁]; rfl
+      reached₂ := by
+        show KTSO.Gate1Retained.burdenAt (extP C.P G)
+          (C.toGenesis ⟨adm.a4.s₂, adm.a4.a₂⟩, γ₀) = _
+        rw [burdenAt_ext, adm.a4.reached₂]; rfl
+      incomparable := adm.a4.incomparable
+      differ := fun h => adm.a4.differ (attemptEquiv_inert h) }
+  a4read := by
+    funext b
+    show adm.a4.read b.1 = N.burden b.1
+    rw [adm.a4read]
 
 /-! ## Native burden frontier (inventory follow-up)
 
@@ -869,7 +890,8 @@ end KTSO.Gate1Spec
 
 #print axioms KTSO.Gate1Spec.certified_frontier_incomparable
 #print axioms KTSO.Gate1Spec.scalar_not_nativeNonScalar
-#print axioms KTSO.Gate1Spec.admissible_inert
+#print axioms KTSO.Gate1Spec.nativeAdmissible_inert
+#print axioms KTSO.Gate1Spec.a4Admissible_inert
 #print axioms KTSO.Gate1Spec.not_equiv_of_outcome_label
 #print axioms KTSO.Gate1Spec.equivalent_inert_iff
 #print axioms KTSO.Gate1Spec.ubisim_ftrace

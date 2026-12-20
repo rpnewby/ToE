@@ -4,7 +4,8 @@ import KTSO.Gate2Equivalence
 import KTSO.A56RelCandidate
 import KTSO.A4Candidates
 import KTSO.DepBisimCandidate
-#print axioms KTSO.Gate1Spec.admissible_inert
+#print axioms KTSO.Gate1Spec.nativeAdmissible_inert
+#print axioms KTSO.Gate1Spec.a4Admissible_inert
 #print axioms KTSO.Gate1Spec.admissible_ftraceV
 #print axioms KTSO.Gate1Spec.admissible_a6
 #print axioms KTSO.Gate1Spec.ubisim_ftrace

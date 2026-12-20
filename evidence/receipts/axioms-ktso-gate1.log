@@ -1,4 +1,5 @@
-'KTSO.Gate1Spec.admissible_inert' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.nativeAdmissible_inert' does not depend on any axioms
+'KTSO.Gate1Spec.a4Admissible_inert' depends on axioms: [propext, Quot.sound]
 'KTSO.Gate1Spec.admissible_ftraceV' does not depend on any axioms
 'KTSO.Gate1Spec.admissible_a6' does not depend on any axioms
 'KTSO.Gate1Spec.ubisim_ftrace' does not depend on any axioms
