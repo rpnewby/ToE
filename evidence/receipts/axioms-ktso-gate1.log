@@ -1,0 +1,23 @@
+'KTSO.Gate1Spec.admissible_inert' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.admissible_ftraceV' does not depend on any axioms
+'KTSO.Gate1Spec.admissible_a6' does not depend on any axioms
+'KTSO.Gate1Spec.ubisim_ftrace' does not depend on any axioms
+'KTSO.Gate1Spec.ubisim_ftraceV' does not depend on any axioms
+'KTSO.Gate1Spec.ubisim_ftraceV_back' does not depend on any axioms
+'KTSO.Gate1Spec.a5_recipient_futures' depends on axioms: [propext]
+'KTSO.Gate1Spec.burden_factor' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.a4_difference_from_checkpoints' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.inert_equiv' does not depend on any axioms
+'KTSO.Gate1Spec.equivalent_inert_iff' does not depend on any axioms
+'KTSO.Gate1Spec.gate_not_removable' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.not_equiv_of_outcome_label' depends on axioms: [propext]
+'KTSO.Gate1Spec.stateFutureEq_ubisim' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.keep_ubisim_not_state' depends on axioms: [propext, Quot.sound]
+'KTSO.Gate1Spec.certified_frontier_incomparable' does not depend on any axioms
+'KTSO.Gate1Spec.scalar_not_nativeNonScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KTSO.Gate1Interp.transport_ubisim' depends on axioms: [propext, Quot.sound]
+'KTSO.UniformDepBisim.ubisim_comp' does not depend on any axioms
+'KTSO.UniformDepBisim.counterexample_rejected' does not depend on any axioms
+'GM.NativeLaws.laws_of_constant_trace' does not depend on any axioms
+'GM.NativeRetained.finite_replay' depends on axioms: [propext, Quot.sound]
+'GM.NativeProvenance.op_not_state' depends on axioms: [propext, Quot.sound]
