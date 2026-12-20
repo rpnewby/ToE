@@ -1,4 +1,4 @@
-import KTSO.GMFormalKernel.GenerativePipeline
+import GMFormalKernel.GenerativePipeline
 
 /-!
 # Non-vacuity witness for the canonical GM pipeline
