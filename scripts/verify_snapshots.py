@@ -1,7 +1,7 @@
 """Verify the immutable upstream source snapshots under vendor/.
 
-Each vendor/<snapshot>/ holds a SNAPSHOT.json and a src/ tree. Every file under
-src/ must be listed, and its bytes must match the recorded sha256 (and, where
+Each vendor/<snapshot>/ holds a SNAPSHOT.json and a src/ tree. The set of
+snapshot directories must equal EXPECTED. Every file under src/ must be listed, and its bytes must match the recorded sha256 (and, where
 recorded, the upstream manifest hash). Nothing in a snapshot may be edited; a
 snapshot is changed only by replacing it wholesale from a new pinned archive.
 Python 3, standard library only. Exit status 1 on any mismatch.
@@ -12,10 +12,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# The snapshots this repository requires; a missing or unexpected one fails.
+EXPECTED = {"gm-core-v1.0-20261026", "gm-strategy-completion-20261027"}
 errors = []
 count = 0
+found = {p.name for p in (ROOT / "vendor").iterdir() if p.is_dir()}
+for name in sorted(EXPECTED - found):
+    errors.append(f"{name}: expected snapshot missing")
+for name in sorted(found - EXPECTED):
+    errors.append(f"{name}: unexpected snapshot directory")
 for snap in sorted((ROOT / "vendor").iterdir()):
-    if not snap.is_dir():
+    if not snap.is_dir() or snap.name not in EXPECTED:
         continue
     meta = json.loads((snap / "SNAPSHOT.json").read_text(encoding="utf-8"))
     if meta.get("immutable") is not True:

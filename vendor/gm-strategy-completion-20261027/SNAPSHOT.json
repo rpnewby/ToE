@@ -19,5 +19,6 @@
    "sha256": "fd7453fba1b8e0c96685cf4cc229312629fd09fff8ae4711043057ea088e3d7e",
    "archive_member": "StrategyCompletion.lean"
   }
- ]
+ ],
+ "why_vendored": "GM-Core v1.0 and the strategy-completion result are published only as zip archives whose roots are not Lake packages, and the gate builds offline from the repository checkout. A build-time extraction from externally provisioned archives would make the gate depend on files outside the repository. The snapshot is the byte-exact extract, re-verifiable against the pinned archive hashes recorded here."
 }

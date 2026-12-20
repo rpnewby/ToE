@@ -12,7 +12,7 @@
   "context_manifest_member": "GM-Core-v1.0/CONTEXT-SOURCE-MANIFEST.json",
   "context_manifest_sha256": "3724a441af4c202d88079a5f4b726f3d9e0c16ae82b47247cb4037ab92958ac3"
  },
- "subset": "Minimal import closure of IntegratedOriginalPhaseBirthSlice in the actual-native-model context (GM-Core build order); foundation import Init only.",
+ "subset": "Minimal GM-Core import closure of IntegratedOriginalPhaseBirthSlice in the actual-native-model context (GM-Core build order). External imports are Lean core and Mathlib only; no other GM-Core module is needed.",
  "files": [
   {
    "module": "NativeCorridorFormation",
@@ -133,5 +133,6 @@
    "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/IntegratedOriginalPhaseBirthSlice.lean",
    "manifest_sha256": "1fcafe6de5396887fc82098975619129411530ae6aae82366bcffcb62f234514"
   }
- ]
+ ],
+ "why_vendored": "GM-Core v1.0 and the strategy-completion result are published only as zip archives whose roots are not Lake packages, and the gate builds offline from the repository checkout. A build-time extraction from externally provisioned archives would make the gate depend on files outside the repository. The snapshot is the byte-exact extract, re-verifiable against the pinned archive hashes recorded here."
 }
