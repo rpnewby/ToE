@@ -1,0 +1,24 @@
+{
+ "standard": "TOE.IMMUTABLE-SOURCE-SNAPSHOT.v1",
+ "snapshot": "gm-strategy-completion-20261027",
+ "immutable": true,
+ "policy": "Byte-exact extract of a pinned upstream release. Never edited here. To change it, replace the whole directory from a new pinned archive and update this file. scripts/verify_snapshots.py enforces the hashes.",
+ "upstream": {
+  "name": "GM native strategy completion (GEN2I/J)",
+  "archive": "GM-native-strategy-completion-20261027.zip",
+  "archive_sha256": "398715ee4df773fc60b3b633b73d12118ddd2b7df48086a1118268791fdf610e",
+  "archive_locator": "OneDrive Documents/ChatGPT/GM/native-consequence-programme-20261027/remaining/strategy-completion/",
+  "ekos_object": "gm:formalization:native-strategy-completion:20261027-v1",
+  "ekos_object_content_sha256": "e113b3e56c999834733fe878a379fbbae36fb82fe0e209ba47e86c32096cf100",
+  "ekos_artifact_sha256": "fd7453fba1b8e0c96685cf4cc229312629fd09fff8ae4711043057ea088e3d7e"
+ },
+ "files": [
+  {
+   "module": "StrategyCompletion",
+   "path": "src/StrategyCompletion.lean",
+   "sha256": "fd7453fba1b8e0c96685cf4cc229312629fd09fff8ae4711043057ea088e3d7e",
+   "archive_member": "StrategyCompletion.lean"
+  }
+ ],
+ "why_vendored": "GM-Core v1.0 and the strategy-completion result are published only as zip archives whose roots are not Lake packages, and the gate builds offline from the repository checkout. A build-time extraction from externally provisioned archives would make the gate depend on files outside the repository. The snapshot is the byte-exact extract, re-verifiable against the pinned archive hashes recorded here."
+}
