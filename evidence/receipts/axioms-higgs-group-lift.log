@@ -1,0 +1,3 @@
+'ToE.HiggsGroupLift.exp_intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.HiggsGroupLift.group_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.HiggsGroupLift.a2_block_group_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

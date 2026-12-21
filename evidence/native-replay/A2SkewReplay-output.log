@@ -1,0 +1,4 @@
+'ToE.A2SkewReplay.up_entry_asymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2SkewReplay.admitted_skew_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2SkewReplay.admitted_a2_ne_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.A2SkewReplay.admitted_sources_differ' depends on axioms: [propext, Classical.choice, Quot.sound]

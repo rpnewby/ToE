@@ -1,0 +1,3 @@
+'ToE.HiggsStabiliser.stab_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.HiggsStabiliser.a2_block_annihilated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.HiggsStabiliser.block_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'ToE.AmendedColourCharge.rho_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AmendedColourCharge.rowAct_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AmendedColourCharge.higgs_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ToE.AmendedColourCharge.amended_colour_charge_covariant' depends on axioms: [propext, Classical.choice, Quot.sound]

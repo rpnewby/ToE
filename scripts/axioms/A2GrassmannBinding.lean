@@ -1,0 +1,19 @@
+import A2GrassmannBinding
+#print axioms ToE.A2GrassmannBinding.realGrassmannMetricInner_native_action_invariant
+#print axioms ToE.A2GrassmannBinding.one_add_gram_unit
+#print axioms ToE.A2GrassmannBinding.gram_units
+#print axioms ToE.A2GrassmannBinding.metric_sum_left
+#print axioms ToE.A2GrassmannBinding.metric_sum_right
+#print axioms ToE.A2GrassmannBinding.grassmann_invariant
+#print axioms ToE.A2GrassmannBinding.grassmann_tensor_law
+#print axioms ToE.A2GrassmannBinding.primitive_add
+#print axioms ToE.A2GrassmannBinding.source_shift
+#print axioms ToE.A2GrassmannBinding.linkTangent_sum
+#print axioms ToE.A2GrassmannBinding.linkTangent_transport
+#print axioms ToE.A2GrassmannBinding.link_tensor_law
+#print axioms ToE.A2GrassmannBinding.link_tensor_law'
+#print axioms ToE.A2GrassmannBinding.generator_normalises
+#print axioms ToE.A2GrassmannBinding.native_path_is_shift
+#print axioms ToE.A2GrassmannBinding.native_dir_normalises
+#print axioms ToE.A2GrassmannBinding.geomTangent_transport
+#print axioms ToE.A2GrassmannBinding.assembled_tensor_law
