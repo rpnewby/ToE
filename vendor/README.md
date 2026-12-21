@@ -1,0 +1,10 @@
+# Immutable upstream source snapshots
+
+These directories are byte-exact extracts of pinned upstream GM releases, used only so the five-edge regression (`src/KTSO/FiveEdge.lean`) can import GM's own types unchanged. They are not maintained here.
+
+- `gm-core-v1.0-20261026/`: the 17-module GM-Core import closure of `IntegratedOriginalPhaseBirthSlice` (its other imports are Lean core and Mathlib) from the `actual-native-model` context of GM-Core v1.0 (archive `GM-Core-v1.0-20261026.zip`, sha256 4553ef2412f3ac3af36fbef16d36d43c2828c80c4e352401af3023ebdc5d2fd9). Every file hash equals the hash in GM-Core's own `CONTEXT-SOURCE-MANIFEST.json` (sha256 3724a441...).
+- `gm-strategy-completion-20261027/`: `StrategyCompletion.lean` from `GM-native-strategy-completion-20261027.zip` (sha256 398715ee...), the artifact pinned by EKOS object gm:formalization:native-strategy-completion:20261027-v1.
+
+Rules: never edit a file here. To update, replace the whole snapshot directory from a new pinned archive and rewrite its `SNAPSHOT.json`. `scripts/verify_snapshots.py` (run by `scripts/check.sh`) fails the gate if a required snapshot is missing or an unexpected one appears, or if any file under a snapshot's `src/` is unlisted, missing or altered. Both `SNAPSHOT.json` files and all vendored sources are also pinned in `evidence/SOURCE-SHA256SUMS.txt`. Why vendored: GM-Core and the strategy-completion result are published only as zip archives whose roots are not Lake packages, and the gate builds offline from the checkout; extracting them at build time would make the gate depend on files outside the repository. If GM-Core is published as a fetchable Lake package, these snapshots should be replaced by a pinned dependency.
+
+Note: `src/KTSO/GMFormalKernel/` already carried earlier copies of three GM formal-kernel files under KTSO module names (Factorization byte-identical to the snapshot's; FutureQuotient and GenerativePipeline differing only in import paths). They predate this snapshot, are not imported by the regression, and need a separate consolidation decision.

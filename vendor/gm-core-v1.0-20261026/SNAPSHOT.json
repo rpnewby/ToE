@@ -1,0 +1,138 @@
+{
+ "standard": "TOE.IMMUTABLE-SOURCE-SNAPSHOT.v1",
+ "snapshot": "gm-core-v1.0-20261026",
+ "immutable": true,
+ "policy": "Byte-exact extract of a pinned upstream release. Never edited here. To change it, replace the whole directory from a new pinned archive and update this file. scripts/verify_snapshots.py enforces the hashes.",
+ "upstream": {
+  "name": "GM-Core v1.0",
+  "archive": "GM-Core-v1.0-20261026.zip",
+  "archive_sha256": "4553ef2412f3ac3af36fbef16d36d43c2828c80c4e352401af3023ebdc5d2fd9",
+  "archive_locator": "OneDrive Documents/ChatGPT/GM/theory-completion-execution-20261025/core-publication-20261026/",
+  "context": "actual-native-model",
+  "context_manifest_member": "GM-Core-v1.0/CONTEXT-SOURCE-MANIFEST.json",
+  "context_manifest_sha256": "3724a441af4c202d88079a5f4b726f3d9e0c16ae82b47247cb4037ab92958ac3"
+ },
+ "subset": "Minimal GM-Core import closure of IntegratedOriginalPhaseBirthSlice in the actual-native-model context (GM-Core build order). External imports are Lean core and Mathlib only; no other GM-Core module is needed.",
+ "files": [
+  {
+   "module": "NativeCorridorFormation",
+   "path": "src/NativeCorridorFormation.lean",
+   "sha256": "9dcb959af97c9e4d9c8896ca6f98f1b27d8146616a6a3605fcccd66ef7862976",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/NativeCorridorFormation.lean",
+   "manifest_sha256": "9dcb959af97c9e4d9c8896ca6f98f1b27d8146616a6a3605fcccd66ef7862976"
+  },
+  {
+   "module": "JointPresentationToCompletion",
+   "path": "src/JointPresentationToCompletion.lean",
+   "sha256": "0471400c1934ef4e0fee4a40822d9d41b76d237769e57e6d2ebe6dab86c09910",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/JointPresentationToCompletion.lean",
+   "manifest_sha256": "0471400c1934ef4e0fee4a40822d9d41b76d237769e57e6d2ebe6dab86c09910"
+  },
+  {
+   "module": "AtlasPrimitiveInterpretation",
+   "path": "src/AtlasPrimitiveInterpretation.lean",
+   "sha256": "9e02f28f711c9fe472a82f8e6467aa4cc0eddeb000d0dad7eceb23efc5e1a064",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/AtlasPrimitiveInterpretation.lean",
+   "manifest_sha256": "9e02f28f711c9fe472a82f8e6467aa4cc0eddeb000d0dad7eceb23efc5e1a064"
+  },
+  {
+   "module": "NativeClosureTarget",
+   "path": "src/NativeClosureTarget.lean",
+   "sha256": "e458a3ddab0e7dea5aa4aa432ad167f173db1794d76d5e2441d3877603039018",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/NativeClosureTarget.lean",
+   "manifest_sha256": "e458a3ddab0e7dea5aa4aa432ad167f173db1794d76d5e2441d3877603039018"
+  },
+  {
+   "module": "NativeStaticReplay",
+   "path": "src/NativeStaticReplay.lean",
+   "sha256": "b6045a028ce0137746b49240219998f431d84cf7f6ac99bbb1d9bf015bd09663",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/NativeStaticReplay.lean",
+   "manifest_sha256": "b6045a028ce0137746b49240219998f431d84cf7f6ac99bbb1d9bf015bd09663"
+  },
+  {
+   "module": "NativeJointReplay",
+   "path": "src/NativeJointReplay.lean",
+   "sha256": "0cebc3c83a66fb1d69663516f7cc6acdf8c346e203e422c7ddd892b459fd46d3",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/NativeJointReplay.lean",
+   "manifest_sha256": "0cebc3c83a66fb1d69663516f7cc6acdf8c346e203e422c7ddd892b459fd46d3"
+  },
+  {
+   "module": "NativeLawfulTransport",
+   "path": "src/NativeLawfulTransport.lean",
+   "sha256": "14427fc20fbbf2af758b414ba382d7830fd4ca624953fb845ab63f5fcbb8e9a2",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/NativeLawfulTransport.lean",
+   "manifest_sha256": "14427fc20fbbf2af758b414ba382d7830fd4ca624953fb845ab63f5fcbb8e9a2"
+  },
+  {
+   "module": "SourceRelativeCertificate",
+   "path": "src/SourceRelativeCertificate.lean",
+   "sha256": "015de4ab1bbfff009e08e1260de43f446793be5640c50c8796fe056967da74af",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/SourceRelativeCertificate.lean",
+   "manifest_sha256": "015de4ab1bbfff009e08e1260de43f446793be5640c50c8796fe056967da74af"
+  },
+  {
+   "module": "AtlasNativeValue",
+   "path": "src/AtlasNativeValue.lean",
+   "sha256": "f36b8ab7cd1d2c07821002bf7f363b737388f1d8076e7b3541bf0771863e6977",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/AtlasNativeValue.lean",
+   "manifest_sha256": "f36b8ab7cd1d2c07821002bf7f363b737388f1d8076e7b3541bf0771863e6977"
+  },
+  {
+   "module": "AtlasSourceAction",
+   "path": "src/AtlasSourceAction.lean",
+   "sha256": "728c52cbafa949ea737f99d5969835a0e53b675b80ae32852fac7f76a7dba998",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/AtlasSourceAction.lean",
+   "manifest_sha256": "728c52cbafa949ea737f99d5969835a0e53b675b80ae32852fac7f76a7dba998"
+  },
+  {
+   "module": "OriginalLanguageConclusion",
+   "path": "src/OriginalLanguageConclusion.lean",
+   "sha256": "04bd02bfff17c9c0f5645fd4ba3bca1a1c9e399b329667e7336c4bda48ff3b82",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/OriginalLanguageConclusion.lean",
+   "manifest_sha256": "04bd02bfff17c9c0f5645fd4ba3bca1a1c9e399b329667e7336c4bda48ff3b82"
+  },
+  {
+   "module": "GMFormalKernel.Factorization",
+   "path": "src/GMFormalKernel/Factorization.lean",
+   "sha256": "5a02dc9b7e0f49deae9d6b7fc44c858d2c72f4b06d6ec7938c4c2810bbd9b753",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/GMFormalKernel/Factorization.lean",
+   "manifest_sha256": "5a02dc9b7e0f49deae9d6b7fc44c858d2c72f4b06d6ec7938c4c2810bbd9b753"
+  },
+  {
+   "module": "GMFormalKernel.FutureQuotient",
+   "path": "src/GMFormalKernel/FutureQuotient.lean",
+   "sha256": "4f9bf19d12ce57e787d32849fc2ccd2abb3167d21f42a32cf5edca12e7aa153d",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/GMFormalKernel/FutureQuotient.lean",
+   "manifest_sha256": "4f9bf19d12ce57e787d32849fc2ccd2abb3167d21f42a32cf5edca12e7aa153d"
+  },
+  {
+   "module": "GMFormalKernel.GenerativePipeline",
+   "path": "src/GMFormalKernel/GenerativePipeline.lean",
+   "sha256": "94c91273215f0063e2705567201c5c1cb65543710f75a6e54ebf633379959efd",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/GMFormalKernel/GenerativePipeline.lean",
+   "manifest_sha256": "94c91273215f0063e2705567201c5c1cb65543710f75a6e54ebf633379959efd"
+  },
+  {
+   "module": "RetainedBurdenPipeline",
+   "path": "src/RetainedBurdenPipeline.lean",
+   "sha256": "4ade9debb374adfbc2c45da1f9b9a27ee16481a77b8f87b3dc54785be7f8d027",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/RetainedBurdenPipeline.lean",
+   "manifest_sha256": "4ade9debb374adfbc2c45da1f9b9a27ee16481a77b8f87b3dc54785be7f8d027"
+  },
+  {
+   "module": "IntegratedPinnedRetainedPhaseIndex",
+   "path": "src/IntegratedPinnedRetainedPhaseIndex.lean",
+   "sha256": "eb80803c1840f2b7c96ecb21615fe55c8aa778a55becf285568c1a5855eeaeb1",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/IntegratedPinnedRetainedPhaseIndex.lean",
+   "manifest_sha256": "eb80803c1840f2b7c96ecb21615fe55c8aa778a55becf285568c1a5855eeaeb1"
+  },
+  {
+   "module": "IntegratedOriginalPhaseBirthSlice",
+   "path": "src/IntegratedOriginalPhaseBirthSlice.lean",
+   "sha256": "1fcafe6de5396887fc82098975619129411530ae6aae82366bcffcb62f234514",
+   "archive_member": "GM-Core-v1.0/contexts/actual-native-model/src/IntegratedOriginalPhaseBirthSlice.lean",
+   "manifest_sha256": "1fcafe6de5396887fc82098975619129411530ae6aae82366bcffcb62f234514"
+  }
+ ],
+ "why_vendored": "GM-Core v1.0 and the strategy-completion result are published only as zip archives whose roots are not Lake packages, and the gate builds offline from the repository checkout. A build-time extraction from externally provisioned archives would make the gate depend on files outside the repository. The snapshot is the byte-exact extract, re-verifiable against the pinned archive hashes recorded here."
+}
