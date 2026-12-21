@@ -1,5 +1,5 @@
 name = "ToE"
-defaultTargets = ["ToE"]
+defaultTargets = ["ToE", "FiveModeSelection"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,8 @@ roots = ["NativeCorridorFormation", "JointPresentationToCompletion", "AtlasPrimi
 name = "GMStrategyCompletionSnapshot"
 srcDir = "vendor/gm-strategy-completion-20261027/src"
 roots = ["StrategyCompletion"]
+
+[[lean_lib]]
+name = "FiveModeSelection"
+srcDir = "src"
+roots = ["FiveModeSelection"]
