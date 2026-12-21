@@ -1,5 +1,5 @@
 name = "ToE"
-defaultTargets = ["ToE"]
+defaultTargets = ["ToE", "FiveModeSelection"]
 
 [[require]]
 name = "mathlib"
